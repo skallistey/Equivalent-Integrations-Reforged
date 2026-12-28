@@ -60,10 +60,15 @@ foreach ($mod in $manifest.mods) {
     $tempPath = "$destination.download"
     try {
         if ((Test-Path -LiteralPath $destination) -and -not $Force) {
-            if (Test-ModJar -Path $destination -ExpectedModId $mod.modId) {
-                Write-Host "[OK] $($mod.name) already present and verified." -ForegroundColor Green
-                $installed += $mod
-                continue
+            try {
+                if (Test-ModJar -Path $destination -ExpectedModId $mod.modId) {
+                    Write-Host "[OK] $($mod.name) already present and verified." -ForegroundColor Green
+                    $installed += $mod
+                    continue
+                }
+            } catch {
+                Write-Warning "Existing $($mod.name) file is invalid; downloading a fresh copy."
+                Remove-Item -LiteralPath $destination -Force
             }
         }
 
@@ -97,7 +102,7 @@ foreach ($mod in $manifest.mods) {
         $installed += $mod
     } catch {
         if (Test-Path -LiteralPath $tempPath) { Remove-Item -LiteralPath $tempPath -Force }
-        Write-Error "Failed to install $($mod.name): $($_.Exception.Message)"
+        Write-Warning "Failed to install $($mod.name): $($_.Exception.Message)"
         $failed += $mod
     }
 }
