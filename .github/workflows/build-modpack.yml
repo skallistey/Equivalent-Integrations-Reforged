@@ -56,6 +56,8 @@ jobs:
 
           EI_JAR="$(find build/libs -maxdepth 1 -type f -name '*.jar' ! -name '*-sources.jar' ! -name '*-javadoc.jar' | head -n 1)"
           test -n "$EI_JAR"
+          # Remove stale versions from the checked-in modpack before staging the current build.
+          find "$MODS_DIR" -maxdepth 1 -type f -iname "equivalentintegrations*.jar" -delete
           cp "$EI_JAR" "$MODS_DIR/equivalentintegrations-1.0-beta.jar"
 
           download_cf 226410 4860857 "ProjectE-1.18.2-PE1.0.2.jar"
@@ -91,7 +93,8 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f "Game ModPack/mods/"*.jar
+          # Stage additions, updates, and deletions so obsolete JARs cannot remain in the pack.
+          git add -A -f -- "Game ModPack/mods"
           if git diff --cached --quiet; then
             echo "Mod JARs are already up to date."
           else
