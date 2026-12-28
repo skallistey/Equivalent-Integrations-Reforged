@@ -77,7 +77,7 @@ public final class TransmutationMachineBlock extends BaseEntityBlock {
                 String title = kind == MachineKind.CHAMBER
                         ? "container.equivalentintegrations.transmutation_chamber"
                         : "container.equivalentintegrations.transmutation_disassembler";
-                NetworkHooks.openScreen(serverPlayer,
+                NetworkHooks.openGui(serverPlayer,
                         new SimpleMenuProvider((id, inventory, viewer) ->
                                 new TransmutationMachineMenu(id, inventory, machine),
                                 new TranslatableComponent(title)), pos);
