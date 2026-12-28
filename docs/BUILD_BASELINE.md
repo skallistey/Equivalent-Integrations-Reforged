@@ -11,7 +11,7 @@ This repository now contains the initial Forge project scaffold.
 | Java toolchain | 17 |
 | ProjectE | 1.18.2-PE1.0.2 |
 | ProjectE runtime CurseForge file | 4860857 |
-| ProjectE API CurseForge file | 4860860 |
+| ProjectE API additional-file classifier | `4860857-api-4860860` (paired with main file 4860857) |
 | ForgeGradle | `[5.1,6.0)` |
 | Gradle used by CI | 7.5.1 |
 
