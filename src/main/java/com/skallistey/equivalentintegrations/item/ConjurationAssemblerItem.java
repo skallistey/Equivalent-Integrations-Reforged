@@ -174,7 +174,6 @@ public final class ConjurationAssemblerItem extends Item {
     public static void clearFilter(ItemStack stack) {
         if (stack.hasTag()) {
             stack.getTag().remove(FILTER_TAG);
-            if (stack.getTag().isEmpty()) stack.setTag(null);
         }
     }
 
