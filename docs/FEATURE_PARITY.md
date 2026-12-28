@@ -6,25 +6,26 @@ Target: Minecraft 1.18.2, Forge, Java 17.
 Statuses:
 - `CONFIRMED`: existence/registration is confirmed by upstream source or tracked resources.
 - `AUDIT_PENDING`: feature exists, but exact behavior still needs source tracing.
+- `PARTIAL`: some target code exists, but essential original behavior is still missing.
 - `PORT_PENDING`: required port work; no target implementation is claimed yet.
 
 ## Blocks and machines
 
 | Feature | Upstream evidence | Status | Port requirement |
 |---|---|---|---|
-| Transmutation Chamber | `block/ModBlocks.java`, `block/transmutation_chamber/*` | CONFIRMED / AUDIT_PENDING | Preserve virtual EMC inventory, internal inventory, GUI controls, filters, upgrades, ownership and sided capabilities. |
-| Transmutation Disassembler | Separate registry ID in `ModBlocks.java`; dedicated blockstate/model/recipe/texture/GUI texture; shares `TransmutationChamber` implementation | CONFIRMED / AUDIT_PENDING | Port as a distinct block identity; inspect constructor/GUI differences and exact disassembly rules. Do not invent a separate tile-entity class. |
-| Transmutation Generator | `block/transmutation_generator/*` | CONFIRMED / AUDIT_PENDING | Preserve EMC-to-FE generation, buffers, FE output, neighbor discovery, controls and config formula. |
-| Conjuration Assembler | `item/ConjurationAssembler.java`, item container and custom renderer/model | CONFIRMED / AUDIT_PENDING | Preserve owner binding, filter/inventory, animated/custom appearance, interactions and pickup behavior. |
+| Transmutation Chamber | `block/ModBlocks.java`, `block/transmutation_chamber/*` | PARTIAL | Registered block/entity, talisman-owned 3-slot inventory, server menu and NBT/damage controls exist. Virtual EMC inventory, learning, EMC-priced insertion/extraction and full GUI behavior remain. |
+| Transmutation Disassembler | Separate registry ID in `ModBlocks.java`; dedicated blockstate/model/recipe/texture/GUI texture; shares `TransmutationChamber` implementation | PARTIAL | Registered as a distinct block sharing the machine entity/menu; catalyst slot is disabled. Import-only virtual EMC behavior and original GUI parity remain. |
+| Transmutation Generator | `block/transmutation_generator/*` | PARTIAL | Persistent owner/upgrades, server menu/control, EMC batch accounting, FE capability/output, adjacent handler discovery and catalyst tiers exist. Original config multiplier, exact GUI parity and runtime tests remain. |
+| Conjuration Assembler | `item/ConjurationAssembler.java`, item container and custom renderer/model | PARTIAL | Item registration and owner/filter/color NBT helpers exist. Filter GUI, protected held-slot validation, block-use EMC transaction and pickup capture remain. |
 
 ## Items
 
 | Feature | Upstream evidence | Status | Port requirement |
 |---|---|---|---|
-| Soulbound Talisman | `item/SoulboundTalisman.java`, item model/recipe/texture | CONFIRMED / AUDIT_PENDING | Preserve UUID/name binding, unbound interaction and invalid-owner rules. |
-| Alchemical Algorithms | `item/AlchemicalAlgorithms.java`, recipe/model/texture | CONFIRMED / AUDIT_PENDING | Trace and preserve exact machine effect. |
-| Efficiency Catalyst | `item/EfficiencyCatalyst.java`, recipe/model/texture | CONFIRMED / AUDIT_PENDING | Preserve stack limit and all machine efficiency tiers/effects. |
-| Conjuration Assembler item | `item/ConjurationAssembler.java`, container, GUI, renderer and 0–15/active model assets | CONFIRMED / AUDIT_PENDING | Preserve owner-bound filtered EMC conversion on block placement and matching pickup capture, ghost-slot GUI, 16 colors and animated model; harden menu validation and make conversion transactional. |
+| Soulbound Talisman | `item/SoulboundTalisman.java`, item model/recipe/texture | PARTIAL | Registered, stack-limited and binds UUID/name on right-click; machine slots accept only bound talismans. Tooltip and complete original invalid-owner behavior remain. |
+| Alchemical Algorithms | `item/AlchemicalAlgorithms.java`, recipe/model/texture | PARTIAL | Registered, stack-limited, recipe and model added; knowledge-learning integration remains. |
+| Efficiency Catalyst | `item/EfficiencyCatalyst.java`, recipe/model/texture | PARTIAL | Registered with stack limit 4, recipe/model added; generator tiers are implemented. Chamber thresholds still need to be connected to EMC transactions. |
+| Conjuration Assembler item | `item/ConjurationAssembler.java`, container, GUI, renderer and 0–15/active model assets | PARTIAL | Registered, owner binding/filter/color metadata helpers added. Owner-bound filtered EMC conversion, ghost-slot GUI, 16-color selector and matching pickup capture remain. |
 | Debug Test Items | `item/TestItem.java`, `ModItems.java`, config gate | CONFIRMED / AUDIT_PENDING | Keep disabled by default; preserve debug-only behavior only if still useful. |
 | Builder Bag assets | `models/item/builder_bag.json`, texture | CONFIRMED / AUDIT_PENDING | Determine whether this is a legacy/unused asset or registered gameplay item before deciding parity scope. |
 
@@ -34,7 +35,7 @@ Statuses:
 |---|---|---|---|
 | Managed EMC owner abstraction | `impl/ManagedEMCManager.java`, `OfflineEMCWorldData.java`, Technical Details | CONFIRMED / AUDIT_PENDING | Safe online/offline balance handling and login reconciliation. |
 | EMC change event | `api/events/EMCChangedEvent.java` | CONFIRMED | Preserve event-driven invalidation/updates. |
-| ProjectE adapter | `integrations/projecte/ProjectEWrapper.java`, `DummyKnowledgeProvider.java`; ProjectE `mc1.18.x` API sources | CONFIRMED / AUDIT_PENDING | Use `IEMCProxy.getValue/getSellValue`, `IKnowledgeProvider` BigInteger EMC and Set<ItemInfo> knowledge, `ServerPlayer` sync; handle immutable offline providers with our own persisted balance. |
+| ProjectE adapter | `integrations/projecte/ProjectEWrapper.java`, `DummyKnowledgeProvider.java`; ProjectE `mc1.18.x` API sources | PARTIAL | Item valuation and BigInteger online/offline EMC balance services are implemented. Knowledge mutation/events, cache invalidation and transaction tests remain. |
 | Virtual EMC inventory | `storage/EMCInventory.java`, `EMCItemHandler.java` | CONFIRMED / AUDIT_PENDING | Preserve known-item listing and EMC-priced extraction/insertion; normal Chamber imports/exports, Disassembler imports only. |
 | Slotless automation handler | `storage/SlotlessEMCItemHandler.java`, CommonCapabilities adapter | CONFIRMED / AUDIT_PENDING | Verify exact optional capability behavior and automation compatibility. |
 | Real machine inventory | `TransmutationTileEntityBase.java`, machine stack handlers | CONFIRMED / AUDIT_PENDING | Keep owner talisman/upgrades separate from virtual external inventory. |
