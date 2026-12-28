@@ -33,6 +33,7 @@ public final class VirtualEmcItemHandler implements IItemHandler {
     private final UUID owner;
     private List<ItemInfo> knowledgeCache = new ArrayList<>();
     private boolean knowledgeDirty = true;
+    private BigInteger cachedBalance = BigInteger.valueOf(-1);
 
     public VirtualEmcItemHandler(TransmutationMachineBlockEntity machine, UUID owner) {
         this.machine = machine;
@@ -66,10 +67,11 @@ public final class VirtualEmcItemHandler implements IItemHandler {
     }
 
     private void refreshKnowledge() {
-        if (!knowledgeDirty) return;
-        knowledgeDirty = false;
-        List<ItemInfo> refreshed = new ArrayList<>();
         BigInteger currentBalance = balance();
+        if (!knowledgeDirty && currentBalance.equals(cachedBalance)) return;
+        knowledgeDirty = false;
+        cachedBalance = currentBalance;
+        List<ItemInfo> refreshed = new ArrayList<>();
         for (ItemInfo info : provider().getKnowledge()) {
             ItemStack stack = info.createStack();
             if (stack.isEmpty() || !ProjectEEmcAdapter.hasValue(stack)) continue;
