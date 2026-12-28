@@ -27,6 +27,7 @@ public final class TransmutationMachineBlockEntity extends BlockEntity {
     private boolean forbidDamaged;
     private VirtualEmcItemHandler virtualHandler;
     private LazyOptional<IItemHandler> virtualCapability = LazyOptional.empty();
+    private final LazyOptional<IItemHandler> internalCapability = LazyOptional.of(() -> inventory);
 
     private final ItemStackHandler inventory = new ItemStackHandler(3) {
         @Override
@@ -90,8 +91,8 @@ public final class TransmutationMachineBlockEntity extends BlockEntity {
     @Override
     public <T> LazyOptional<T> getCapability(Capability<T> capability, @Nullable Direction side) {
         if (capability == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY) {
-            if (side == null) return LazyOptional.of(() -> inventory).cast();
-            if (owner == null) return LazyOptional.empty();
+            if (side == null) return internalCapability.cast();
+            if (level == null || level.isClientSide || owner == null) return LazyOptional.empty();
             if (virtualHandler == null) {
                 virtualHandler = new VirtualEmcItemHandler(this, owner);
                 virtualCapability = LazyOptional.of(() -> virtualHandler);
@@ -106,6 +107,7 @@ public final class TransmutationMachineBlockEntity extends BlockEntity {
         super.invalidateCaps();
         if (virtualHandler != null) virtualHandler.close();
         virtualCapability.invalidate();
+        internalCapability.invalidate();
     }
 
     public void setOwner(@Nullable UUID playerId) {
