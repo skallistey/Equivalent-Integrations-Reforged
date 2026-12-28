@@ -27,8 +27,8 @@ This port must retain the original Equivalent Integrations artwork and screen co
 
 ## 1.18.2 implementation requirements
 
-- Use the original PNG artwork byte-for-byte where licensing and packaging permit; preserve the upstream MMPL license and source-distribution obligations.
-- Adapt only rendering/API mechanics (for example, 1.18.2 `GuiGraphics`), not the art, layout, colors, hitboxes, or logical screen size.
+- **Integrated:** the original Chamber and Disassembler GUI PNGs, their dedicated side textures, Chamber active/inactive top textures, and the original Alchemical Algorithms, Efficiency Catalyst, and Soulbound Talisman item icons have been copied byte-for-byte from the upstream reference revision into this project. Preserve the upstream MMPL license and source-distribution obligations.
+- Adapt only rendering/API mechanics for 1.18.2 (the current 1.18.2 screen uses `PoseStack`), not the art, layout, colors, hitboxes, or logical screen size.
 - Keep screen-local coordinates independent from window scaling; let Minecraft scale the 182 × 154 GUI naturally.
 - Keep all displayed strings localized in English, Russian, and Ukrainian.
 - Do not replace missing art with generated gradients, colored rectangles, or generic vanilla backgrounds.
@@ -36,4 +36,4 @@ This port must retain the original Equivalent Integrations artwork and screen co
 
 ## Block artwork
 
-The original block models use a top texture plus dedicated side textures. Preserve the different Chamber and Disassembler side artwork and the Chamber's top-state variants; convert the old Forge blockstate/model declarations to 1.18.2 JSON blockstates/models without flattening the texture distinctions.
+The original block models use a top texture plus dedicated side textures. **Integrated:** modern 1.18.2 block models and `lit=false` / `lit=true` blockstate variants now preserve the distinct Chamber and Disassembler side artwork and the original inactive/active top textures. The block item models use the inactive machine model, matching the upstream inventory appearance.
