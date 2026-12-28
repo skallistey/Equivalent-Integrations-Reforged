@@ -60,7 +60,9 @@ public final class ConjurationAssemblerItem extends Item {
     public static boolean setFilter(ItemStack assembler, ItemStack filter) {
         if (assembler.isEmpty() || filter.isEmpty() || !ProjectEEmcAdapter.hasValue(filter)
                 || filter.hasTag() || filter.isDamaged()) return false;
-        assembler.getOrCreateTag().put(FILTER_TAG, filter.copyWithCount(1).save(new CompoundTag()));
+        ItemStack singleFilter = filter.copy();
+        singleFilter.setCount(1);
+        assembler.getOrCreateTag().put(FILTER_TAG, singleFilter.save(new CompoundTag()));
         return true;
     }
 
