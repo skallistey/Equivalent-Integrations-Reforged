@@ -30,4 +30,6 @@
   "container.equivalentintegrations.transmutation_generator": "Генератор трансмутації"
   "gui.equivalentintegrations.forbid_nbt": "Заборонити предмети з NBT-даними",
   "gui.equivalentintegrations.forbid_damaged": "Заборонити пошкоджені предмети"
+  "gui.equivalentintegrations.efficiency_threshold": "Поріг: %s",
+  "gui.equivalentintegrations.efficiency_unlimited": "Необмежено"
 }
