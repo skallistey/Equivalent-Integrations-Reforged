@@ -2,7 +2,7 @@ package com.skallistey.equivalentintegrations.item;
 
 import java.util.UUID;
 import java.util.function.Consumer;
-import net.minecraftforge.client.extensions.common.IClientItemExtensions;
+import net.minecraftforge.client.IItemRenderProperties;
 import java.math.BigInteger;
 import javax.annotation.Nullable;
 import com.skallistey.equivalentintegrations.emc.ProjectEEmcAdapter;
@@ -38,13 +38,13 @@ public final class ConjurationAssemblerItem extends Item {
     }
 
     @Override
-    public void initializeClient(Consumer<IClientItemExtensions> consumer) {
-        consumer.accept(new IClientItemExtensions() {
+    public void initializeClient(Consumer<IItemRenderProperties> consumer) {
+        consumer.accept(new IItemRenderProperties() {
             private final net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer renderer =
                     new com.skallistey.equivalentintegrations.client.ConjurationAssemblerRenderer();
 
             @Override
-            public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
+            public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getItemStackRenderer() {
                 return renderer;
             }
         });
