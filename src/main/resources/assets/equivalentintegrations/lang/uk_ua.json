@@ -9,4 +9,19 @@
   "item.equivalentintegrations.alchemical_algorithms": "Алхімічні алгоритми",
   "item.equivalentintegrations.efficiency_catalyst": "Каталізатор ефективності",
   "item.equivalentintegrations.conjuration_assembler": "Збирач виклику"
+,
+  "container.equivalentintegrations.conjuration_assembler": "Збирач виклику",
+  "gui.equivalentintegrations.nbt_blocked": "Заборонити NBT: УВІМК",
+  "gui.equivalentintegrations.nbt_allowed": "Заборонити NBT: ВИМК",
+  "gui.equivalentintegrations.damage_blocked": "Заборонити пошкоджені: УВІМК",
+  "gui.equivalentintegrations.damage_allowed": "Заборонити пошкоджені: ВИМК",
+  "gui.equivalentintegrations.generator.enable": "Увімкнути генерацію",
+  "gui.equivalentintegrations.generator.disable": "Вимкнути генерацію",
+  "gui.equivalentintegrations.generator.energy": "FE: %s / %s",
+  "gui.equivalentintegrations.generator.rate": "Виробіток: %s FE/т",
+  "gui.equivalentintegrations.assembler.clear_filter": "Очистити фільтр",
+  "gui.equivalentintegrations.assembler.color": "Колір",
+  "gui.equivalentintegrations.assembler.filter": "Фільтр",
+  "gui.equivalentintegrations.assembler.color_number": "Колір %s",
+  "message.equivalentintegrations.assembler.not_owner": "Цей Збирач виклику належить іншому гравцеві."
 }
