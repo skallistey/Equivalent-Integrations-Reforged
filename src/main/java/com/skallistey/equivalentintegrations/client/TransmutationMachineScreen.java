@@ -47,11 +47,6 @@ public final class TransmutationMachineScreen extends AbstractContainerScreen<Tr
                 ? "container.equivalentintegrations.transmutation_disassembler"
                 : "container.equivalentintegrations.transmutation_chamber");
         font.draw(pose, screenTitle, 8, 6, 0x404040);
-        font.draw(pose, Component.translatable("container.inventory"), 11, 60, 0x404040);
-
-        if (!isDisassembler()) {
-            // The original Chamber places the catalyst at x=119; its tooltip is supplied by the slot/item.
-        }
         if (menu.getMachine().isForbidNbt()) {
             blit(pose, FILTER_X, NBT_Y, 182, 0, FILTER_SIZE, FILTER_SIZE);
         }
