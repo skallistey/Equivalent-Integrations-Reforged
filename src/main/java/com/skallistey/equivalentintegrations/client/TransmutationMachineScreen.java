@@ -100,11 +100,11 @@ public final class TransmutationMachineScreen extends AbstractContainerScreen<Tr
                 ItemStack stack = hovered.getItem();
                 if (!stack.isEmpty() && stack.is(ModContent.EFFICIENCY_CATALYST.get())) {
                     List<Component> tooltip = getTooltipFromItem(stack);
-                    Component efficiency = menu.getMachine().getInventory().getStackInSlot(2).getCount() >= 4
+                    Component efficiency = stack.getCount() >= 4
                             ? Component.translatable("gui.equivalentintegrations.efficiency_unlimited")
                                     .withStyle(ChatFormatting.GOLD)
                             : Component.translatable("gui.equivalentintegrations.efficiency_threshold",
-                                    menu.getMachine().getEfficiencyThreshold()).withStyle(ChatFormatting.GOLD);
+                                    com.skallistey.equivalentintegrations.block.TransmutationMachineBlockEntity.getEfficiencyThreshold(stack.getCount())).withStyle(ChatFormatting.GOLD);
                     tooltip.add(Math.min(1, tooltip.size()), efficiency);
                     renderTooltip(pose, tooltip, Optional.empty(), mouseX, mouseY);
                 }
