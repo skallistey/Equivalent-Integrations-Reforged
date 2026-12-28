@@ -110,6 +110,43 @@ The upstream 1.12.2 build uses ForgeGradle 2.3, Forge 1.12.2-14.23.5.2811, Java 
 
 The upstream `LICENSE.md` is the Minecraft Mod Public License, version 2018-07-16, derived from MMPL 1.0.1. It expressly requires distributions of the mod (including modified sources/binaries and portions containing copied source) to remain under MMPL, and binary distributions must provide access to the complete corresponding source at no cost. Preserve the full upstream license text and notices when adding derived code or distributing builds.
 
+
+## Detailed behavior findings (source-level pass)
+
+### Chamber / Disassembler modes and slots
+
+`TransmutationChamber.createNewTileEntity` creates the shared tile entity with type `0` for the Chamber and `1` for the Disassembler. The tile entity persists this type. The GUI selects a separate background and title based on type.
+
+- Both types have a Soulbound Talisman slot at internal slot 0.
+- Both types have an Alchemical Algorithms slot at internal slot 1.
+- Only normal Chamber type 0 exposes the Efficiency Catalyst slot at internal slot 2.
+- Normal Chamber: an Algorithms item in slot 1 enables learning; an empty slot disables learning.
+- Disassembler: an Algorithms item enables learning; an empty slot selects `SKIP` learning behavior rather than disabling the inventory operation.
+- The tile entity forwards learning mode, efficiency threshold, NBT restriction and damaged-item restriction to its EMC item handler.
+- The two restrictions are persisted as `forbidNbt` and `forbidDamaged`, and the GUI toggles them with buttons/tooltips.
+- Catalyst thresholds are 10, 100, 1,000 and 10,000 for stack counts 0–3; count above 3 returns an effectively infinite threshold. The slot itself is only present in the Chamber GUI/container, not the Disassembler.
+
+The base machine interaction opens the GUI server-side. The GUI dimensions are 182×154 in the legacy client. Player inventory slots are the standard 27 main slots plus 9 hotbar slots.
+
+### Generator behavior
+
+The Generator:
+- Has one Soulbound Talisman slot and one upgrade slot.
+- Exposes Forge Energy capability on all sides; it can extract but cannot receive energy.
+- Defaults to generation disabled and 10 FE/t.
+- Accepts configured power-per-tick only when greater than 0 and less than 50,000.
+- Has a buffer whose reported capacity is at least `powerPerTick * 20 * 10` (or current buffer if larger).
+- Scans all six neighboring faces for energy handlers that can receive, then pushes buffered FE to them.
+- Uses the upgrade stack count to select raw efficiency: 0→0.5, 1→1, 2→2, 3→3, 4+→4. The `generatorEMCMultiplier` config divides this efficiency (clamped to at least 0.01).
+- Calculates EMC cost per generated FE from the effective efficiency. It withdraws EMC into an internal buffer in batches based on `ceil(powerPerTick * 20 / efficiency)`; disabling generation refunds remaining internal EMC to the owner.
+- Persists enabled state, output buffer, power-per-tick, previous-tick generation state and internal EMC buffer.
+
+These are compatibility targets, not an endorsement of the old implementation's edge cases. The port must preserve intended behavior while making extraction/refund and FE transfer atomic and safe.
+
+### Network security requirements
+
+The old `PacketHandlerServer` schedules changes on the server thread and supports generator on/off, generator power delta, Chamber NBT restriction, and Chamber damaged-item restriction. However, the old handler only checks the tile entity type at the supplied position; it does not visibly validate dimension, player distance, owner UUID, or whether the sender is authorized to control that machine. The 1.18.2 port must not reproduce that trust model: validate dimension, loaded block position, distance, machine owner/access policy, and bounded values server-side before applying any packet.
+
 ## Remaining audit work
 
 - [ ] Read every machine, storage, ProjectE, item, event, packet, command, and integration class in full.
