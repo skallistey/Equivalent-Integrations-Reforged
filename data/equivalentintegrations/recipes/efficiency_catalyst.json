@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["e e", "ele", "eee"],
+  "key": {
+    "e": { "tag": "forge:gems/emerald" },
+    "l": { "tag": "forge:gems/lapis" }
+  },
+  "result": { "item": "equivalentintegrations:efficiency_catalyst" }
+}
