@@ -5,10 +5,16 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.skallistey.equivalentintegrations.block.TransmutationMachineBlock;
 import com.skallistey.equivalentintegrations.menu.TransmutationMachineMenu;
 import com.skallistey.equivalentintegrations.network.ModNetwork;
+import com.skallistey.equivalentintegrations.registry.ModContent;
 import com.skallistey.equivalentintegrations.network.ToggleMachineFilterPacket;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.ChatFormatting;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.inventory.Slot;
+import java.util.List;
+import java.util.Optional;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 
@@ -86,6 +92,22 @@ public final class TransmutationMachineScreen extends AbstractContainerScreen<Tr
                 renderTooltip(pose, Component.translatable("gui.equivalentintegrations.forbid_nbt"), mouseX, mouseY);
             } else if (localY >= DAMAGE_Y && localY < DAMAGE_Y + FILTER_SIZE) {
                 renderTooltip(pose, Component.translatable("gui.equivalentintegrations.forbid_damaged"), mouseX, mouseY);
+            }
+        }
+        if (!isDisassembler()) {
+            Slot hovered = getSlotUnderMouse();
+            if (hovered != null) {
+                ItemStack stack = hovered.getItem();
+                if (!stack.isEmpty() && stack.is(ModContent.EFFICIENCY_CATALYST.get())) {
+                    List<Component> tooltip = getTooltipFromItem(stack);
+                    Component efficiency = menu.getMachine().getInventory().getStackInSlot(2).getCount() >= 4
+                            ? Component.translatable("gui.equivalentintegrations.efficiency_unlimited")
+                                    .withStyle(ChatFormatting.GOLD)
+                            : Component.translatable("gui.equivalentintegrations.efficiency_threshold",
+                                    menu.getMachine().getEfficiencyThreshold()).withStyle(ChatFormatting.GOLD);
+                    tooltip.add(Math.min(1, tooltip.size()), efficiency);
+                    renderTooltip(pose, tooltip, Optional.empty(), mouseX, mouseY);
+                }
             }
         }
     }
