@@ -194,7 +194,11 @@ public final class VirtualEmcItemHandler implements IItemHandler {
         if (value <= 0) return ItemStack.EMPTY;
 
         BigInteger available = cachedBalance;
-        int count = Math.min(amount, ModCommonConfig.MAXIMUM_EXPOSED_STACK_SIZE.get());
+        // Forge IItemHandler requires each extraction result to fit within
+        // the item's normal max stack size. AE2 may request a larger amount
+        // and will call extractItem repeatedly (or use its simulation heuristic).
+        int count = Math.min(amount, desired.getMaxStackSize());
+        count = Math.min(count, ModCommonConfig.MAXIMUM_EXPOSED_STACK_SIZE.get());
         BigInteger unitValue = BigInteger.valueOf(value);
         count = Math.min(count, available.divide(unitValue).min(BigInteger.valueOf(Integer.MAX_VALUE)).intValue());
 
