@@ -25,7 +25,7 @@ No gameplay implementation has been declared complete yet. See:
 
 Original project: https://github.com/pkmnfrk/equivalentintegrations
 
-The upstream project is licensed under a modified MMPLv1.0.1. This port must preserve the applicable license notices and comply with the upstream license. See [LICENSE.md](https://github.com/pkmnfrk/equivalentintegrations/blob/1.12.2/LICENSE.md) before distributing builds or source.
+The upstream project is licensed under the Minecraft Mod Public License (MMPL), version 2018-07-16 (derived from MMPL 1.0.1). This port retains the upstream license text in [LICENSE.md](LICENSE.md). All distributions of this mod and copied/modified source sections must remain under MMPL; binary distributions must provide the complete corresponding source at no cost.
 
 ## Development principles
 
