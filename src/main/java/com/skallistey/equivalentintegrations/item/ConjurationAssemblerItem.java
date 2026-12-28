@@ -25,6 +25,9 @@ import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.network.chat.Component;
+import java.util.List;
 import net.minecraft.world.level.Level;
 
 /** Owner-bound EMC filter tool. Its filter and colour are stored on the stack. */
@@ -35,6 +38,16 @@ public final class ConjurationAssemblerItem extends Item {
 
     public ConjurationAssemblerItem(Properties properties) {
         super(properties.stacksTo(1));
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, Level level, List<Component> tooltip, TooltipFlag flag) {
+        tooltip.add(new TranslatableComponent("tooltip.equivalentintegrations.conjuration_assembler"));
+        ItemStack filter = getFilter(stack);
+        if (!filter.isEmpty()) {
+            tooltip.add(new TranslatableComponent("tooltip.equivalentintegrations.assembler_filter", filter.getHoverName())
+                    .withStyle(net.minecraft.ChatFormatting.GRAY));
+        }
     }
 
     @Override

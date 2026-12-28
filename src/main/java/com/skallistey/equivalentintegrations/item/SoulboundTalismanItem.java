@@ -20,12 +20,33 @@ public final class SoulboundTalismanItem extends Item {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        if (!level.isClientSide && !isBound(stack)) {
-            CompoundTag tag = stack.getOrCreateTag();
-            tag.putUUID(OWNER_UUID, player.getUUID());
-            tag.putString(OWNER_NAME, player.getGameProfile().getName());
+        if (!level.isClientSide) {
+            if (!isBound(stack)) {
+                CompoundTag tag = stack.getOrCreateTag();
+                tag.putUUID(OWNER_UUID, player.getUUID());
+                tag.putString(OWNER_NAME, player.getGameProfile().getName());
+            }
+            player.sendMessage(new TranslatableComponent(
+                    "message.equivalentintegrations.talisman.bound", getOwnerName(stack))
+                    .withStyle(ChatFormatting.LIGHT_PURPLE), player.getUUID());
         }
-        return InteractionResultHolder.pass(stack);
+        return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+    }
+
+    @Override
+    public boolean isFoil(ItemStack stack) {
+        return isBound(stack);
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, @javax.annotation.Nullable Level level,
+                                List<net.minecraft.network.chat.Component> tooltip, TooltipFlag flag) {
+        tooltip.add(new TranslatableComponent("tooltip.equivalentintegrations.soulbound_talisman")
+                .withStyle(ChatFormatting.GRAY));
+        if (isBound(stack)) {
+            tooltip.add(new TranslatableComponent("tooltip.equivalentintegrations.talisman_owner", getOwnerName(stack))
+                    .withStyle(ChatFormatting.DARK_PURPLE));
+        }
     }
 
     public static boolean isBound(ItemStack stack) {
