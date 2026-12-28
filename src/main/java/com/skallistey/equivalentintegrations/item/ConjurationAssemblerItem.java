@@ -116,7 +116,7 @@ public final class ConjurationAssemblerItem extends Item {
             ItemStack afterUse = player.getItemInHand(context.getHand());
             // Match the upstream getDelta rule: item identity/count determine
             // consumption; durability changes on tools must not charge the whole offer.
-            int remaining = afterUse.isEmpty() || !ItemStack.isSameItem(afterUse, filter)
+            int remaining = afterUse.isEmpty() || afterUse.getItem() != filter.getItem()
                     ? 0 : afterUse.getCount();
             usedCount = Math.max(0, Math.min(offeredCount, offeredCount - remaining));
         } catch (RuntimeException exception) {
