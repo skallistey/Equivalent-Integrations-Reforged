@@ -83,7 +83,10 @@ public final class TransmutationMachineBlockEntity extends BlockEntity {
     }
 
     public int getEfficiencyThreshold() {
-        int catalystCount = inventory.getStackInSlot(2).getCount();
+        return getEfficiencyThreshold(inventory.getStackInSlot(2).getCount());
+    }
+
+    public static int getEfficiencyThreshold(int catalystCount) {
         if (catalystCount > 3) return Integer.MAX_VALUE;
         return (int) (10 * Math.pow(10, catalystCount));
     }
