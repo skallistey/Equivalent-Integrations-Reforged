@@ -75,8 +75,8 @@ public final class VirtualEmcItemHandler implements IItemHandler {
     }
 
     private void refreshKnowledge() {
+        if (!knowledgeDirty) return;
         BigInteger currentBalance = balance();
-        if (!knowledgeDirty && currentBalance.equals(cachedBalance)) return;
         knowledgeDirty = false;
         cachedBalance = currentBalance;
         List<ItemInfo> refreshed = new ArrayList<>();
