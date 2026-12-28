@@ -114,7 +114,9 @@ public final class ConjurationAssemblerItem extends Item {
             blockResult = level.getBlockState(context.getClickedPos())
                     .use(level, player, context.getHand(), hit);
             ItemStack afterUse = player.getItemInHand(context.getHand());
-            int remaining = afterUse.isEmpty() || !ItemStack.isSame(afterUse, filter)
+            // Match the upstream getDelta rule: item identity/count determine
+            // consumption; durability changes on tools must not charge the whole offer.
+            int remaining = afterUse.isEmpty() || !ItemStack.isSameItem(afterUse, filter)
                     ? 0 : afterUse.getCount();
             usedCount = Math.max(0, Math.min(offeredCount, offeredCount - remaining));
         } catch (RuntimeException exception) {
