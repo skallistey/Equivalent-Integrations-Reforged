@@ -63,7 +63,8 @@ repositories {
 dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
 
-    // Required ProjectE runtime dependency. Public 1.18.2 Forge release PE1.0.2.
+    // ProjectE API is a separate compile-time artifact; the main jar is the runtime mod.
+    compileOnly fg.deobf("curse.maven:projecte-226410:${projecte_api_file_id}")
     implementation fg.deobf("curse.maven:projecte-226410:${projecte_file_id}")
 }
 
