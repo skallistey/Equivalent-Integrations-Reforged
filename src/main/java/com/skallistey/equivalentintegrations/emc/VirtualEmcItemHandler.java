@@ -154,16 +154,20 @@ public final class VirtualEmcItemHandler implements IItemHandler {
         BigInteger credit = gross.subtract(efficiencyCost).max(BigInteger.ZERO);
 
         ServerPlayer onlinePlayer = server.getPlayerList().getPlayer(owner);
-        if (!known && onlinePlayer == null) return stack;
-        if (simulate) return ItemStack.EMPTY;
-
         if (!known) {
             // ProjectE's offline provider is immutable: learning requires the owner to be online.
+            if (onlinePlayer == null) return stack;
             PlayerAttemptLearnEvent event = new PlayerAttemptLearnEvent(onlinePlayer,
                     ItemInfo.fromStack(single), persistent);
-            if (MinecraftForge.EVENT_BUS.post(event) || !knowledge.addKnowledge(persistent)) return stack;
+            // The upstream handler fires the learn event during simulation too. This
+            // keeps automation's simulated remainder consistent with the real insert.
+            if (MinecraftForge.EVENT_BUS.post(event)) return stack;
+            if (simulate) return ItemStack.EMPTY;
+            if (!knowledge.addKnowledge(persistent)) return stack;
             knowledge.syncKnowledgeChange(onlinePlayer, persistent, true);
             invalidateKnowledge();
+        } else if (simulate) {
+            return ItemStack.EMPTY;
         }
 
         EmcService.deposit(server, owner, credit);
