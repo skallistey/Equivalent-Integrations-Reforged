@@ -69,9 +69,12 @@ public final class VirtualEmcItemHandler implements IItemHandler {
         if (!knowledgeDirty) return;
         knowledgeDirty = false;
         List<ItemInfo> refreshed = new ArrayList<>();
+        BigInteger currentBalance = balance();
         for (ItemInfo info : provider().getKnowledge()) {
             ItemStack stack = info.createStack();
             if (stack.isEmpty() || !ProjectEEmcAdapter.hasValue(stack)) continue;
+            long emcValue = ProjectEEmcAdapter.getValue(single(stack));
+            if (emcValue <= 0 || currentBalance.compareTo(BigInteger.valueOf(emcValue)) < 0) continue;
             if (machine.isForbidNbt() && info.hasNBT()) continue;
             if (machine.isForbidDamaged() && stack.isDamaged()) continue;
             refreshed.add(info);
