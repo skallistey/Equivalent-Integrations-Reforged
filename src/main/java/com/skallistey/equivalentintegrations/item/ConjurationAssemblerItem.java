@@ -86,20 +86,15 @@ public final class ConjurationAssemblerItem extends Item {
         BigInteger balance = EmcService.getBalance(serverPlayer.getServer(), owner);
         int offeredCount = balance.divide(unitCost).min(BigInteger.valueOf(64)).intValue();
         if (offeredCount <= 0) return InteractionResult.FAIL;
-        BigInteger reservedCost = unitCost.multiply(BigInteger.valueOf(offeredCount));
-        if (reservedCost.compareTo(BigInteger.valueOf(Integer.MAX_VALUE)) >= 0) {
-            while (offeredCount > 0) {
-                reservedCost = unitCost.multiply(BigInteger.valueOf(offeredCount))
-                        .add(BigInteger.valueOf(offeredCount));
-                if (reservedCost.compareTo(balance) <= 0) break;
-                offeredCount--;
-            }
-        }
-        if (offeredCount <= 0) return InteractionResult.FAIL;
-        reservedCost = unitCost.multiply(BigInteger.valueOf(offeredCount));
-        if (reservedCost.compareTo(BigInteger.valueOf(Integer.MAX_VALUE)) >= 0) {
+        BigInteger baseOfferCost = unitCost.multiply(BigInteger.valueOf(offeredCount));
+        BigInteger reservedCost = baseOfferCost;
+        // The upstream virtual inventory chooses the offered count from base EMC,
+        // then clamps the efficiency surcharge to the remaining balance. Do not
+        // reduce the offered stack merely because the surcharge crosses the balance.
+        if (baseOfferCost.compareTo(BigInteger.valueOf(Integer.MAX_VALUE)) >= 0) {
             reservedCost = reservedCost.add(BigInteger.valueOf(offeredCount));
         }
+        reservedCost = reservedCost.min(balance);
         if (!EmcService.withdraw(serverPlayer.getServer(), owner, reservedCost)) return InteractionResult.FAIL;
 
         ItemStack originalHand = player.getItemInHand(context.getHand());
@@ -127,10 +122,12 @@ public final class ConjurationAssemblerItem extends Item {
             player.getInventory().setChanged();
         }
 
-        BigInteger usedCost = unitCost.multiply(BigInteger.valueOf(usedCount));
-        if (usedCost.compareTo(BigInteger.valueOf(Integer.MAX_VALUE)) >= 0) {
+        BigInteger usedBaseCost = unitCost.multiply(BigInteger.valueOf(usedCount));
+        BigInteger usedCost = usedBaseCost;
+        if (usedBaseCost.compareTo(BigInteger.valueOf(Integer.MAX_VALUE)) >= 0) {
             usedCost = usedCost.add(BigInteger.valueOf(usedCount));
         }
+        usedCost = usedCost.min(balance);
         BigInteger refund = reservedCost.subtract(usedCost).max(BigInteger.ZERO);
         if (refund.signum() > 0) EmcService.deposit(serverPlayer.getServer(), owner, refund);
 
