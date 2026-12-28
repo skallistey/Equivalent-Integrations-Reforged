@@ -16,6 +16,7 @@ import moze_intel.projecte.api.event.PlayerAttemptLearnEvent;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -87,7 +88,8 @@ public final class VirtualEmcItemHandler implements IItemHandler {
     }
 
     private boolean allowedByMachine(ItemStack stack) {
-        return !(machine.isForbidNbt() && stack.hasTag())
+        CompoundTag tag = stack.getTag();
+        return !(machine.isForbidNbt() && tag != null && !tag.isEmpty())
                 && !(machine.isForbidDamaged() && stack.isDamaged());
     }
 
@@ -112,7 +114,7 @@ public final class VirtualEmcItemHandler implements IItemHandler {
         BigInteger affordable = balance().divide(BigInteger.valueOf(value));
         int count = affordable.min(BigInteger.valueOf(MAX_EXPOSED_STACK)).intValue();
         if (count <= 0) return ItemStack.EMPTY;
-        result.setCount(Math.min(count, result.getMaxStackSize()));
+        result.setCount(count);
         return result;
     }
 
@@ -126,6 +128,8 @@ public final class VirtualEmcItemHandler implements IItemHandler {
         IKnowledgeProvider knowledge = provider();
         boolean known = knowledge.hasKnowledge(persistent);
         boolean canLearn = !machine.getInventory().getStackInSlot(1).isEmpty();
+        MinecraftServer server = machine.getLevel() == null ? null : machine.getLevel().getServer();
+        if (server == null) return stack;
 
         if (!known && !canLearn) return stack;
 
@@ -138,8 +142,7 @@ public final class VirtualEmcItemHandler implements IItemHandler {
 
         if (simulate) return ItemStack.EMPTY;
 
-        MinecraftServer server = machine.getLevel() == null ? null : machine.getLevel().getServer();
-        ServerPlayer onlinePlayer = server == null ? null : server.getPlayerList().getPlayer(owner);
+        ServerPlayer onlinePlayer = server.getPlayerList().getPlayer(owner);
         if (!known) {
             // ProjectE's offline provider is immutable: learning requires the owner to be online.
             if (onlinePlayer == null) return stack;
@@ -150,7 +153,6 @@ public final class VirtualEmcItemHandler implements IItemHandler {
             invalidateKnowledge();
         }
 
-        if (server == null) return stack;
         EmcService.deposit(server, owner, credit);
         return ItemStack.EMPTY;
     }
@@ -181,7 +183,7 @@ public final class VirtualEmcItemHandler implements IItemHandler {
         if (count <= 0) return ItemStack.EMPTY;
 
         ItemStack result = desired.copy();
-        result.setCount(Math.min(count, result.getMaxStackSize()));
+        result.setCount(count);
         BigInteger baseCost = unitValue.multiply(BigInteger.valueOf(result.getCount()));
         BigInteger efficiencyCost = baseCost.compareTo(BigInteger.valueOf(machine.getEfficiencyThreshold()))
                 >= 0 ? BigInteger.valueOf(result.getCount()) : BigInteger.ZERO;
