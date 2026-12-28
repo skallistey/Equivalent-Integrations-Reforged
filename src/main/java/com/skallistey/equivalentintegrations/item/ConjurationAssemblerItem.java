@@ -94,7 +94,8 @@ public final class ConjurationAssemblerItem extends Item {
         int usedCount = 0;
         try {
             player.setItemInHand(context.getHand(), offered);
-            BlockHitResult hit = context.getHitResult();
+            BlockHitResult hit = new BlockHitResult(context.getClickLocation(), context.getClickedFace(),
+                    context.getClickedPos(), context.isInside());
             blockResult = level.getBlockState(context.getClickedPos())
                     .use(level, player, context.getHand(), hit);
             ItemStack afterUse = player.getItemInHand(context.getHand());
