@@ -179,7 +179,7 @@ public final class ConjurationAssemblerItem extends Item {
     }
 
     public static int getColor(ItemStack stack) {
-        if (!stack.hasTag()) return 0;
+        if (!stack.hasTag() || !stack.getTag().contains(COLOR_TAG)) return 9;
         return Math.max(0, Math.min(15, stack.getTag().getInt(COLOR_TAG)));
     }
 

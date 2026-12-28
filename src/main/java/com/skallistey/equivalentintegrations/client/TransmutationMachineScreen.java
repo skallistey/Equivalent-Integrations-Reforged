@@ -10,6 +10,7 @@ import com.skallistey.equivalentintegrations.network.ToggleMachineFilterPacket;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.ChatFormatting;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.inventory.Slot;
@@ -49,16 +50,12 @@ public final class TransmutationMachineScreen extends AbstractContainerScreen<Tr
 
     @Override
     protected void renderLabels(PoseStack pose, int mouseX, int mouseY) {
-        Component screenTitle = Component.translatable(isDisassembler()
+        Component screenTitle = new TranslatableComponent(isDisassembler()
                 ? "container.equivalentintegrations.transmutation_disassembler"
                 : "container.equivalentintegrations.transmutation_chamber");
         font.draw(pose, screenTitle, 8, 6, 0x404040);
-        if (menu.getMachine().isForbidNbt()) {
-            blit(pose, FILTER_X, NBT_Y, 182, 0, FILTER_SIZE, FILTER_SIZE);
-        }
-        if (menu.getMachine().isForbidDamaged()) {
-            blit(pose, FILTER_X, DAMAGE_Y, 182, 20, FILTER_SIZE, FILTER_SIZE);
-        }
+        if (menu.getMachine().isForbidNbt()) blit(pose, FILTER_X, NBT_Y, 182, 0, FILTER_SIZE, FILTER_SIZE);
+        if (menu.getMachine().isForbidDamaged()) blit(pose, FILTER_X, DAMAGE_Y, 182, 20, FILTER_SIZE, FILTER_SIZE);
     }
 
     @Override
@@ -69,13 +66,11 @@ public final class TransmutationMachineScreen extends AbstractContainerScreen<Tr
         if (button == 0 && localX >= FILTER_X && localX < FILTER_X + FILTER_SIZE) {
             BlockPos pos = menu.getMachine().getBlockPos();
             if (localY >= NBT_Y && localY < NBT_Y + FILTER_SIZE) {
-                ModNetwork.CHANNEL.sendToServer(new ToggleMachineFilterPacket(
-                        pos, 0, !menu.getMachine().isForbidNbt()));
+                ModNetwork.CHANNEL.sendToServer(new ToggleMachineFilterPacket(pos, 0, !menu.getMachine().isForbidNbt()));
                 return true;
             }
             if (localY >= DAMAGE_Y && localY < DAMAGE_Y + FILTER_SIZE) {
-                ModNetwork.CHANNEL.sendToServer(new ToggleMachineFilterPacket(
-                        pos, 1, !menu.getMachine().isForbidDamaged()));
+                ModNetwork.CHANNEL.sendToServer(new ToggleMachineFilterPacket(pos, 1, !menu.getMachine().isForbidDamaged()));
                 return true;
             }
         }
@@ -89,9 +84,9 @@ public final class TransmutationMachineScreen extends AbstractContainerScreen<Tr
         if (mouseX >= leftPos + FILTER_X && mouseX < leftPos + FILTER_X + FILTER_SIZE) {
             int localY = mouseY - topPos;
             if (localY >= NBT_Y && localY < NBT_Y + FILTER_SIZE) {
-                renderTooltip(pose, Component.translatable("gui.equivalentintegrations.forbid_nbt"), mouseX, mouseY);
+                renderTooltip(pose, new TranslatableComponent("gui.equivalentintegrations.forbid_nbt"), mouseX, mouseY);
             } else if (localY >= DAMAGE_Y && localY < DAMAGE_Y + FILTER_SIZE) {
-                renderTooltip(pose, Component.translatable("gui.equivalentintegrations.forbid_damaged"), mouseX, mouseY);
+                renderTooltip(pose, new TranslatableComponent("gui.equivalentintegrations.forbid_damaged"), mouseX, mouseY);
             }
         }
         if (!isDisassembler()) {
@@ -101,10 +96,10 @@ public final class TransmutationMachineScreen extends AbstractContainerScreen<Tr
                 if (!stack.isEmpty() && stack.is(ModContent.EFFICIENCY_CATALYST.get())) {
                     List<Component> tooltip = getTooltipFromItem(stack);
                     Component efficiency = stack.getCount() >= 4
-                            ? Component.translatable("gui.equivalentintegrations.efficiency_unlimited")
-                                    .withStyle(ChatFormatting.GOLD)
-                            : Component.translatable("gui.equivalentintegrations.efficiency_threshold",
-                                    com.skallistey.equivalentintegrations.block.TransmutationMachineBlockEntity.getEfficiencyThreshold(stack.getCount())).withStyle(ChatFormatting.GOLD);
+                            ? new TranslatableComponent("gui.equivalentintegrations.efficiency_unlimited").withStyle(ChatFormatting.GOLD)
+                            : new TranslatableComponent("gui.equivalentintegrations.efficiency_threshold",
+                                    com.skallistey.equivalentintegrations.block.TransmutationMachineBlockEntity.getEfficiencyThreshold(stack.getCount()))
+                                    .withStyle(ChatFormatting.GOLD);
                     tooltip.add(Math.min(1, tooltip.size()), efficiency);
                     renderTooltip(pose, tooltip, Optional.empty(), mouseX, mouseY);
                 }

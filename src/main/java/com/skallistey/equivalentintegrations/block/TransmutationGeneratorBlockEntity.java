@@ -36,14 +36,11 @@ public final class TransmutationGeneratorBlockEntity extends BlockEntity {
     private int ticksSinceSync;
 
     private final ItemStackHandler inventory = new ItemStackHandler(2) {
-        @Override
-        protected void onContentsChanged(int slot) {
+        @Override protected void onContentsChanged(int slot) {
             setChanged();
             if (slot == 0) setOwner(SoulboundTalismanItem.getOwner(getStackInSlot(0)));
         }
-
-        @Override
-        public boolean isItemValid(int slot, net.minecraft.world.item.ItemStack stack) {
+        @Override public boolean isItemValid(int slot, net.minecraft.world.item.ItemStack stack) {
             if (slot == 0) return stack.getItem() == ModContent.SOULBOUND_TALISMAN.get()
                     && SoulboundTalismanItem.isBound(stack);
             if (slot == 1) return stack.getItem() == ModContent.EFFICIENCY_CATALYST.get();
@@ -55,10 +52,7 @@ public final class TransmutationGeneratorBlockEntity extends BlockEntity {
         @Override public int receiveEnergy(int maxReceive, boolean simulate) { return 0; }
         @Override public int extractEnergy(int maxExtract, boolean simulate) {
             int extracted = Math.min(Math.max(0, maxExtract), storedEnergy);
-            if (!simulate && extracted > 0) {
-                storedEnergy -= extracted;
-                setChanged();
-            }
+            if (!simulate && extracted > 0) { storedEnergy -= extracted; setChanged(); }
             return extracted;
         }
         @Override public int getEnergyStored() { return storedEnergy; }
@@ -116,25 +110,19 @@ public final class TransmutationGeneratorBlockEntity extends BlockEntity {
             default -> 4.0D;
         };
         double efficiency = Math.max(0.01D, catalystEfficiency / ModCommonConfig.GENERATOR_EMC_MULTIPLIER.get());
-        return BigDecimal.valueOf(powerPerTick * 20.0D / efficiency)
-                .setScale(0, RoundingMode.CEILING).toBigIntegerExact();
+        return BigDecimal.valueOf(powerPerTick * 20.0D / efficiency).setScale(0, RoundingMode.CEILING).toBigIntegerExact();
     }
 
-    public static void serverTick(Level level, BlockPos pos, BlockState state,
-                                  TransmutationGeneratorBlockEntity generator) {
+    public static void serverTick(Level level, BlockPos pos, BlockState state, TransmutationGeneratorBlockEntity generator) {
         if (level.isClientSide) return;
         generator.generateEnergy();
         generator.pushEnergyToNeighbours();
-        if (++generator.ticksSinceSync >= 10) {
-            generator.ticksSinceSync = 0;
-            generator.sync();
-        }
+        if (++generator.ticksSinceSync >= 10) { generator.ticksSinceSync = 0; generator.sync(); }
     }
 
     private void generateEnergy() {
         if (!generationEnabled || owner == null || level == null || level.getServer() == null) return;
         if (storedEnergy >= energyStorage.getMaxEnergyStored()) return;
-
         if (ticksRemaining <= 0) {
             emcBatch = calculateBatchCost();
             if (!EmcService.withdraw(level.getServer(), owner, emcBatch)) {
@@ -145,22 +133,14 @@ public final class TransmutationGeneratorBlockEntity extends BlockEntity {
             emcSpent = BigInteger.ZERO;
             ticksRemaining = 20;
         }
-
         int ticksCompleted = 21 - ticksRemaining;
         BigInteger targetSpent = emcBatch.multiply(BigInteger.valueOf(ticksCompleted))
                 .add(BigInteger.valueOf(19)).divide(BigInteger.valueOf(20));
-        targetSpent.subtract(emcSpent); // Charge the proportional part of this batch for the completed tick.
         emcSpent = targetSpent;
         ticksRemaining--;
-
         int available = energyStorage.getMaxEnergyStored() - storedEnergy;
         storedEnergy += Math.min(powerPerTick, available);
-        // Keep the original batch total stable; emcSpent tracks the cumulative charge.
-
-        if (ticksRemaining == 0) {
-            emcBatch = BigInteger.ZERO;
-            emcSpent = BigInteger.ZERO;
-        }
+        if (ticksRemaining == 0) { emcBatch = BigInteger.ZERO; emcSpent = BigInteger.ZERO; }
         setChanged();
     }
 
@@ -168,39 +148,36 @@ public final class TransmutationGeneratorBlockEntity extends BlockEntity {
         if (level == null || level.isClientSide || storedEnergy <= 0) return;
         for (Direction direction : Direction.values()) {
             if (storedEnergy <= 0) break;
-            BlockPos target = worldPosition.relative(direction);
-            BlockEntity neighbour = level.getBlockEntity(target);
-            if (neighbour != null) {
-                neighbour.getCapability(CapabilityEnergy.ENERGY, direction.getOpposite()).ifPresent(handler -> {
-                    int accepted = handler.receiveEnergy(storedEnergy, false);
-                    if (accepted > 0) {
-                        storedEnergy -= accepted;
-                        setChanged();
-                    }
-                });
-            }
+            BlockEntity neighbour = level.getBlockEntity(worldPosition.relative(direction));
+            if (neighbour != null) neighbour.getCapability(CapabilityEnergy.ENERGY, direction.getOpposite()).ifPresent(handler -> {
+                int accepted = handler.receiveEnergy(storedEnergy, false);
+                if (accepted > 0) { storedEnergy -= accepted; setChanged(); }
+            });
         }
     }
 
     private void refundUnusedEmc() {
-        if (owner != null && level != null && level.getServer() != null && emcBatch.signum() > 0) {
+        if (owner != null && level != null && level.getServer() != null && emcBatch.signum() > 0)
             EmcService.deposit(level.getServer(), owner, emcBatch.subtract(emcSpent).max(BigInteger.ZERO));
-        }
         emcBatch = BigInteger.ZERO;
         emcSpent = BigInteger.ZERO;
         ticksRemaining = 0;
     }
 
-    public void onMachineRemoved() {
-        refundUnusedEmc();
-    }
+    public void onMachineRemoved() { refundUnusedEmc(); }
 
     private void sync() {
-        if (level != null) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
+        if (level == null) return;
+        BlockState state = getBlockState();
+        if (state.hasProperty(TransmutationGeneratorBlock.ACTIVE)
+                && state.getValue(TransmutationGeneratorBlock.ACTIVE) != generationEnabled) {
+            level.setBlock(worldPosition, state.setValue(TransmutationGeneratorBlock.ACTIVE, generationEnabled), 3);
+            state = getBlockState();
+        }
+        level.sendBlockUpdated(worldPosition, state, state, 3);
     }
 
-    @Override
-    public void saveAdditional(CompoundTag tag) {
+    @Override public void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);
         tag.put("Inventory", inventory.serializeNBT());
         if (owner != null) tag.putUUID(OWNER_TAG, owner);
@@ -212,8 +189,7 @@ public final class TransmutationGeneratorBlockEntity extends BlockEntity {
         tag.putInt("TicksRemaining", ticksRemaining);
     }
 
-    @Override
-    public void load(CompoundTag tag) {
+    @Override public void load(CompoundTag tag) {
         super.load(tag);
         inventory.deserializeNBT(tag.getCompound("Inventory"));
         owner = SoulboundTalismanItem.getOwner(inventory.getStackInSlot(0));
@@ -225,44 +201,20 @@ public final class TransmutationGeneratorBlockEntity extends BlockEntity {
         emcSpent = parseNonNegative(tag.getString("EmcSpent"));
         ticksRemaining = Math.max(0, Math.min(20, tag.getInt("TicksRemaining")));
         if (emcSpent.compareTo(emcBatch) > 0) emcSpent = emcBatch;
-        if (ticksRemaining == 0) {
-            emcBatch = BigInteger.ZERO;
-            emcSpent = BigInteger.ZERO;
-        }
+        if (ticksRemaining == 0) { emcBatch = BigInteger.ZERO; emcSpent = BigInteger.ZERO; }
     }
 
     private static BigInteger parseNonNegative(String value) {
-        try {
-            BigInteger parsed = new BigInteger(value);
-            return parsed.signum() < 0 ? BigInteger.ZERO : parsed;
-        } catch (NumberFormatException ignored) {
-            return BigInteger.ZERO;
-        }
+        try { BigInteger parsed = new BigInteger(value); return parsed.signum() < 0 ? BigInteger.ZERO : parsed; }
+        catch (NumberFormatException ignored) { return BigInteger.ZERO; }
     }
 
-    @Override
-    public <T> LazyOptional<T> getCapability(Capability<T> capability, @Nullable Direction side) {
+    @Override public <T> LazyOptional<T> getCapability(Capability<T> capability, @Nullable Direction side) {
         if (capability == CapabilityEnergy.ENERGY) return energyCapability.cast();
         return super.getCapability(capability, side);
     }
-
-    @Override
-    public void invalidateCaps() {
-        super.invalidateCaps();
-        energyCapability.invalidate();
-    }
-
-    @Override
-    public void reviveCaps() {
-        super.reviveCaps();
-        energyCapability = LazyOptional.of(() -> energyStorage);
-    }
-
-    @Override
-    public CompoundTag getUpdateTag() { return saveWithoutMetadata(); }
-
-    @Override
-    public ClientboundBlockEntityDataPacket getUpdatePacket() {
-        return ClientboundBlockEntityDataPacket.create(this);
-    }
+    @Override public void invalidateCaps() { super.invalidateCaps(); energyCapability.invalidate(); }
+    @Override public void reviveCaps() { super.reviveCaps(); energyCapability = LazyOptional.of(() -> energyStorage); }
+    @Override public CompoundTag getUpdateTag() { return saveWithoutMetadata(); }
+    @Override public ClientboundBlockEntityDataPacket getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }
 }

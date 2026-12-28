@@ -1,104 +1,110 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "minecraft:item/clock"
+    "layer0": "equivalentintegrations:items/conjuration_assembler_9"
   },
   "overrides": [
     {
       "predicate": {
-        "custom_model_data": 0
-      },
-      "model": "minecraft:item/white_dye"
-    },
-    {
-      "predicate": {
         "custom_model_data": 1
       },
-      "model": "minecraft:item/orange_dye"
+      "model": "equivalentintegrations:item/conjuration_assembler_0"
     },
     {
       "predicate": {
         "custom_model_data": 2
       },
-      "model": "minecraft:item/magenta_dye"
+      "model": "equivalentintegrations:item/conjuration_assembler_1"
     },
     {
       "predicate": {
         "custom_model_data": 3
       },
-      "model": "minecraft:item/light_blue_dye"
+      "model": "equivalentintegrations:item/conjuration_assembler_2"
     },
     {
       "predicate": {
         "custom_model_data": 4
       },
-      "model": "minecraft:item/yellow_dye"
+      "model": "equivalentintegrations:item/conjuration_assembler_3"
     },
     {
       "predicate": {
         "custom_model_data": 5
       },
-      "model": "minecraft:item/lime_dye"
+      "model": "equivalentintegrations:item/conjuration_assembler_4"
     },
     {
       "predicate": {
         "custom_model_data": 6
       },
-      "model": "minecraft:item/pink_dye"
+      "model": "equivalentintegrations:item/conjuration_assembler_5"
     },
     {
       "predicate": {
         "custom_model_data": 7
       },
-      "model": "minecraft:item/gray_dye"
+      "model": "equivalentintegrations:item/conjuration_assembler_6"
     },
     {
       "predicate": {
         "custom_model_data": 8
       },
-      "model": "minecraft:item/light_gray_dye"
+      "model": "equivalentintegrations:item/conjuration_assembler_7"
     },
     {
       "predicate": {
         "custom_model_data": 9
       },
-      "model": "minecraft:item/cyan_dye"
+      "model": "equivalentintegrations:item/conjuration_assembler_8"
     },
     {
       "predicate": {
         "custom_model_data": 10
       },
-      "model": "minecraft:item/purple_dye"
+      "model": "equivalentintegrations:item/conjuration_assembler_9"
     },
     {
       "predicate": {
         "custom_model_data": 11
       },
-      "model": "minecraft:item/blue_dye"
+      "model": "equivalentintegrations:item/conjuration_assembler_10"
     },
     {
       "predicate": {
         "custom_model_data": 12
       },
-      "model": "minecraft:item/brown_dye"
+      "model": "equivalentintegrations:item/conjuration_assembler_11"
     },
     {
       "predicate": {
         "custom_model_data": 13
       },
-      "model": "minecraft:item/green_dye"
+      "model": "equivalentintegrations:item/conjuration_assembler_12"
     },
     {
       "predicate": {
         "custom_model_data": 14
       },
-      "model": "minecraft:item/red_dye"
+      "model": "equivalentintegrations:item/conjuration_assembler_13"
     },
     {
       "predicate": {
         "custom_model_data": 15
       },
-      "model": "minecraft:item/black_dye"
+      "model": "equivalentintegrations:item/conjuration_assembler_14"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 16
+      },
+      "model": "equivalentintegrations:item/conjuration_assembler_15"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 17
+      },
+      "model": "equivalentintegrations:item/conjuration_assembler_active"
     }
   ]
 }

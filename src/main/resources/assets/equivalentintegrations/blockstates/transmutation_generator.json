@@ -1,1 +1,10 @@
-{"variants":{"":{"model":"equivalentintegrations:block/transmutation_generator"}}}
+{
+  "variants": {
+    "active=false": {
+      "model": "equivalentintegrations:block/transmutation_generator_inactive"
+    },
+    "active=true": {
+      "model": "equivalentintegrations:block/transmutation_generator_active"
+    }
+  }
+}

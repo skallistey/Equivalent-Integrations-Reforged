@@ -25,19 +25,15 @@ public final class ConjurationAssemblerMenu extends AbstractContainerMenu {
         this.assemblerSlot = assemblerSlot;
         this.filterHandler = new AssemblerGhostFilterHandler(inventory, assemblerSlot);
 
-        addSlot(new SlotItemHandler(filterHandler, 0, 118, 35));
-        addPlayerInventory(inventory);
-    }
-
-    private void addPlayerInventory(Inventory inventory) {
+        addSlot(new SlotItemHandler(filterHandler, 0, 83, 32));
         for (int row = 0; row < 3; row++) {
             for (int column = 0; column < 9; column++) {
                 int slotIndex = column + row * 9 + 9;
-                addPlayerSlot(inventory, slotIndex, 8 + column * 18, 140 + row * 18);
+                addPlayerSlot(inventory, slotIndex, 11 + column * 18, 71 + row * 18);
             }
         }
         for (int column = 0; column < 9; column++) {
-            addPlayerSlot(inventory, column, 8 + column * 18, 198);
+            addPlayerSlot(inventory, column, 11 + column * 18, 129);
         }
     }
 
@@ -54,6 +50,7 @@ public final class ConjurationAssemblerMenu extends AbstractContainerMenu {
 
     public int getAssemblerSlot() { return assemblerSlot; }
     public ItemStack getAssembler() { return playerInventory.getItem(assemblerSlot); }
+    public int getAssemblerColor() { return ConjurationAssemblerItem.getColor(getAssembler()); }
 
     @Override
     public ItemStack quickMoveStack(Player player, int index) {

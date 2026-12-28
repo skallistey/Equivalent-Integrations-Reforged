@@ -18,9 +18,9 @@ The goal is a faithful, full-featured port: preserve the original gameplay, EMC 
 
 The latest ForgeGradle compile passed in [GitHub Actions run 52205295195](https://github.com/skallistey/Equivalent-Integrations-Reforged/actions/runs/52205295195). Build baseline: Minecraft 1.18.2, Forge 40.3.0, Java 17, ProjectE 1.18.2-PE1.0.2. See [build baseline](docs/BUILD_BASELINE.md) and [feature parity checklist](docs/FEATURE_PARITY.md).
 
-The original Chamber and Disassembler GUI PNGs, machine side/top textures, and core upgrade item icons are now integrated byte-for-byte from the audited upstream revision. Their 1.18.2 block models and active/inactive blockstates preserve the original texture distinctions. The 182×154 screens now use separate original backgrounds, original slot coordinates, restriction indicators, and the Chamber catalyst efficiency tooltip. See [Original GUI specification](docs/ORIGINAL_GUI_SPEC.md). Remaining visual work includes the Generator and Conjuration Assembler artwork and in-game GUI verification.
+The original artwork is now integrated byte-for-byte from the audited upstream revision for all four player-facing machines: Chamber, Disassembler, Generator, and Conjuration Assembler. This includes their original GUI backgrounds, generator front states, the complete 16-colour animated Assembler frames, its active frame, the original item art, and modern 1.18.2 block/item models. The Generator and Assembler screens now use the original 182×154 composition and slot/control coordinates; the Generator power controls and Assembler colour palette are restored. See [Original GUI specification](docs/ORIGINAL_GUI_SPEC.md). Remaining visual validation is an actual client run at multiple GUI scales; the assets and screen layouts are no longer placeholders.
 
-Major remaining work: integrate original custom textures and block models, complete exact Chamber/Disassembler GUI parity, runtime/gameplay verification, remaining commands and optional integrations, dedicated-server tests, and balance/transaction edge-case tests. See:
+Major remaining work: runtime visual/gameplay verification, remaining commands and optional integrations, dedicated-server tests, and balance/transaction edge-case tests. See:
 
 - [Porting plan](docs/PORTING_PLAN.md)
 - [Original source audit](docs/ORIGINAL_AUDIT.md)

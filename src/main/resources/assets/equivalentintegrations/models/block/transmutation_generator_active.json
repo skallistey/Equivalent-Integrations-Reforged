@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "equivalentintegrations:blocks/transmutation_chamber_top",
+    "bottom": "equivalentintegrations:blocks/transmutation_chamber_side",
+    "side": "equivalentintegrations:blocks/transmutation_generator_front_a",
+    "particle": "equivalentintegrations:blocks/transmutation_generator_front_a"
+  }
+}

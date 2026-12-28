@@ -25,15 +25,15 @@ public final class TransmutationGeneratorMenu extends AbstractContainerMenu {
         this.generator = generator;
         this.pos = generator.getBlockPos();
 
-        addSlot(new SlotItemHandler(generator.getInventory(), 0, 62, 35));
-        addSlot(new SlotItemHandler(generator.getInventory(), 1, 98, 35));
+        addSlot(new SlotItemHandler(generator.getInventory(), 0, 29, 27));
+        addSlot(new SlotItemHandler(generator.getInventory(), 1, 61, 27));
         for (int row = 0; row < 3; row++) {
             for (int column = 0; column < 9; column++) {
-                addSlot(new Slot(playerInventory, column + row * 9 + 9, 8 + column * 18, 84 + row * 18));
+                addSlot(new Slot(playerInventory, column + row * 9 + 9, 11 + column * 18, 71 + row * 18));
             }
         }
         for (int column = 0; column < 9; column++) {
-            addSlot(new Slot(playerInventory, column, 8 + column * 18, 142));
+            addSlot(new Slot(playerInventory, column, 11 + column * 18, 129));
         }
     }
 
@@ -58,8 +58,8 @@ public final class TransmutationGeneratorMenu extends AbstractContainerMenu {
 
     @Override
     public boolean stillValid(Player player) {
-        return !generator.isRemoved() && generator.canAccess(player.getUUID()) && player.distanceToSqr(pos.getX() + 0.5D, pos.getY() + 0.5D,
-                pos.getZ() + 0.5D) <= 64.0D
+        return !generator.isRemoved() && generator.canAccess(player.getUUID())
+                && player.distanceToSqr(pos.getX() + 0.5D, pos.getY() + 0.5D, pos.getZ() + 0.5D) <= 64.0D
                 && player.level.getBlockEntity(pos) == generator;
     }
 }

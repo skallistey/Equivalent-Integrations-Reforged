@@ -19,24 +19,19 @@ public final class ModNetwork {
         if (registered) return;
         registered = true;
         CHANNEL.messageBuilder(ToggleGeneratorPacket.class, 0, NetworkDirection.PLAY_TO_SERVER)
-                .encoder(ToggleGeneratorPacket::encode)
-                .decoder(ToggleGeneratorPacket::decode)
-                .consumer(ToggleGeneratorPacket::handle)
-                .add();
+                .encoder(ToggleGeneratorPacket::encode).decoder(ToggleGeneratorPacket::decode)
+                .consumer(ToggleGeneratorPacket::handle).add();
         CHANNEL.messageBuilder(ToggleMachineFilterPacket.class, 1, NetworkDirection.PLAY_TO_SERVER)
-                .encoder(ToggleMachineFilterPacket::encode)
-                .decoder(ToggleMachineFilterPacket::decode)
-                .consumer(ToggleMachineFilterPacket::handle)
-                .add();
+                .encoder(ToggleMachineFilterPacket::encode).decoder(ToggleMachineFilterPacket::decode)
+                .consumer(ToggleMachineFilterPacket::handle).add();
         CHANNEL.messageBuilder(SetAssemblerColorPacket.class, 2, NetworkDirection.PLAY_TO_SERVER)
-                .encoder(SetAssemblerColorPacket::encode)
-                .decoder(SetAssemblerColorPacket::decode)
-                .consumer(SetAssemblerColorPacket::handle)
-                .add();
+                .encoder(SetAssemblerColorPacket::encode).decoder(SetAssemblerColorPacket::decode)
+                .consumer(SetAssemblerColorPacket::handle).add();
         CHANNEL.messageBuilder(ClearAssemblerFilterPacket.class, 3, NetworkDirection.PLAY_TO_SERVER)
-                .encoder(ClearAssemblerFilterPacket::encode)
-                .decoder(ClearAssemblerFilterPacket::decode)
-                .consumer(ClearAssemblerFilterPacket::handle)
-                .add();
+                .encoder(ClearAssemblerFilterPacket::encode).decoder(ClearAssemblerFilterPacket::decode)
+                .consumer(ClearAssemblerFilterPacket::handle).add();
+        CHANNEL.messageBuilder(AdjustGeneratorPowerPacket.class, 4, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(AdjustGeneratorPowerPacket::encode).decoder(AdjustGeneratorPowerPacket::decode)
+                .consumer(AdjustGeneratorPowerPacket::handle).add();
     }
 }

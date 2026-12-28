@@ -1,1 +1,3 @@
-{"parent":"equivalentintegrations:block/transmutation_generator"}
+{
+  "parent": "equivalentintegrations:block/transmutation_generator_inactive"
+}
