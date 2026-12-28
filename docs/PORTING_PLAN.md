@@ -4,22 +4,24 @@
 
 Deliver a faithful, full-featured port of upstream Equivalent Integrations from its Minecraft 1.12.2 codebase to Minecraft 1.18.2 on Forge, using Java 17. Preserve the original mechanics and supported compatibility where feasible; document any unavoidable API-driven differences explicitly.
 
-## Phase 0 — Source audit (in progress)
+## Phase 0 — Source audit (substantially complete; final dependency/resource checks remain)
 
 - [x] Identify upstream repository and target source line (1.12.2).
 - [x] Read upstream README, Technical-Details, Gradle properties/build configuration.
 - [x] Locate core EMC manager, ProjectE wrapper, EMC inventory/handler, chamber and generator code, item classes, GUI and network entry points.
-- [ ] Enumerate every source file, resource, recipe, model, texture, localization key, command, config option, and integration.
+- [x] Enumerate registered blocks/items, machine/UI/network/command/config surfaces, recipes, model families, textures and localization keys; remaining unused-resource reconciliation is tracked in the feature matrix.
 - [ ] Trace every dependency on Mike's Mods Library and classify reusable helpers versus code to replace.
-- [ ] Verify exact upstream license text and preserve notices.
-- [ ] Inspect the exact ProjectE 1.18.2 API/version and Forge 1.18.2 APIs before fixing dependency coordinates.
+- [x] Verify and include the complete upstream MMPL license text in `LICENSE.md`.
+- [x] Inspect ProjectE `mc1.18.x` API signatures and registry names; identify PE1.0.2 as the latest 1.18.2 Forge release.
 
 **Exit criteria:** a feature matrix and dependency/API migration map with no unexplained upstream packages or assets.
 
-## Phase 1 — Repository and build foundation
+## Phase 1 — Repository and build foundation (next implementation phase)
 
-- [ ] Establish Gradle wrapper and ForgeGradle setup for Minecraft 1.18.2 / Java 17.
-- [ ] Pin and document the chosen Forge and ProjectE versions.
+Selected baseline: Minecraft 1.18.2, Forge 40.3.0, Java 17, ProjectE 1.18.2-PE1.0.2 (CurseForge file 4860857). ProjectE's own 1.18.x source declares Forge 40.1.16 as its minimum; Forge 40.3.0 is a later 1.18.2 recommended build. Match ForgeGradle/Gradle wrapper versions to the official Forge 40.3.0 MDK template.
+
+- [ ] Establish Gradle wrapper and ForgeGradle setup for Minecraft 1.18.2 / Java 17 using the official Forge 40.3.0 MDK template.
+- [x] Select and document the Forge and ProjectE baseline; final MDK template pins are part of scaffold creation.
 - [ ] Create mod entry point, registries, resources, metadata, config, and run configurations.
 - [ ] Add CI build workflow for compile and test validation.
 - [ ] Confirm clean client and dedicated-server development launches.
