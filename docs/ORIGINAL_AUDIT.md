@@ -162,6 +162,54 @@ The source-level storage pass established additional distinctions:
 
 This insertion-only behavior is a critical Disassembler parity point and must be tested independently from the normal Chamber.
 
+
+## Conjuration Assembler — detailed behavior pass
+
+The Assembler is an item, not a placed block. It is single-stack, owner-bound, and stores a one-item filter plus a 4-bit color value in its NBT.
+
+- Sneak-right-click in the main hand binds it to the current player if needed, then opens its configuration GUI.
+- The GUI has one ghost filter slot. The selected item must have a ProjectE EMC value. It has 16 color choices, persisted in the item's NBT.
+- The player's inventory slot containing the Assembler is protected against taking/swapping while its GUI is open.
+- Right-clicking a block while holding a configured Assembler checks the owner's filtered virtual EMC inventory. If at least one matching item is available, it temporarily places up to 64 items in the player's hand, delegates the block-use action to that real ItemStack, then calculates the consumed quantity and withdraws that quantity from the owner's EMC inventory.
+- Picking up a matching dropped item while carrying the configured Assembler inserts it into the owner's filtered EMC inventory instead of retaining it as a normal pickup.
+- The virtual handler used by the Assembler forbids learning, NBT-bearing items and damaged items, and sets the efficiency threshold to effectively unlimited. The filter is matched ignoring durability.
+- Its custom item model has active/inactive and color properties, with 16 visual states/animation assets.
+
+Security/robustness requirements for the port:
+- The old container reports `canInteractWith=true` without checking that the Assembler is still held, owned by the player, or that the protected inventory slot is unchanged. The new menu must validate these conditions server-side on every relevant action.
+- Item placement and pickup conversion must be transactional. The old implementation simulates the placement using a temporary hand stack and then withdraws the delta; exceptions or changed stack identity/count must not create or destroy items.
+- Validate color index 0–15 and sanitize owner/filter NBT.
+- Avoid client-only classes in common item code; isolate rendering/model properties safely.
+
+## Exact upstream crafting recipes
+
+The seven upstream recipe files were inspected. The target port must reproduce their ingredient intent using 1.18.2 recipe JSON/tags and ProjectE registry names:
+
+| Output | Upstream ingredients and pattern |
+|---|---|
+| Alchemical Algorithms | Writable books around ProjectE Transmutation Table (cross pattern). |
+| Conjuration Assembler | Iron ingots around ProjectE Transmutation Tablet and Alchemical Bag (center/bottom-center pattern; old metadata wildcard). |
+| Efficiency Catalyst | Emeralds with Lapis Lazuli at center. |
+| Soulbound Talisman | ProjectE Repair Talisman around ProjectE Transmutation Table. |
+| Transmutation Chamber | Obsidian corners, iron blocks on side centers, ProjectE Transmutation Tablet center. |
+| Transmutation Disassembler | Obsidian corners, iron ingots on side centers, ProjectE Transmutation Table center. |
+| Transmutation Generator | Furnaces at corners, iron blocks on side centers, ProjectE Transmutation Tablet center. |
+
+Legacy ore dictionary keys must become appropriate Forge/Minecraft tags. Confirm exact ProjectE item registry IDs in the pinned 1.18.2 release before writing final recipe JSON.
+
+## ProjectE 1.18.2 dependency baseline
+
+The latest published Forge release for Minecraft 1.18.2 found in the ProjectE file history is **ProjectE 1.18.2-PE1.0.2**, published 2023-11-12. The corresponding API-only artifact is also published. CurseForge identifies the main file as file ID `4860857` and API file as `4860860`; the Curse Maven coordinates are `curse.maven:projecte-226410:4860857` (runtime/deobfuscated dependency) and `curse.maven:projecte-226410:4860860` (API-only artifact). Use the full ProjectE mod as the runtime dependency and use API artifact only if the build needs a separate compile surface. Verify actual classes/method signatures against the API jar before implementing the adapter.
+
+Forge 1.18.2 has a later recommended build **40.3.0** (2024-06-05) and the Forge download index also lists 40.3.0. Java 17 is the required JDK for Minecraft 1.18–1.19. The baseline candidate for the first build scaffold is therefore:
+- Minecraft 1.18.2
+- Forge 40.3.0
+- Java 17
+- ProjectE 1.18.2-PE1.0.2 (CurseForge file 4860857)
+- ForgeGradle 5.x/6.x selection to be matched to the Forge MDK's own build template; do not guess a plugin version independently.
+
+This is a dependency/version selection, not a claim that a build has already passed.
+
 ## Remaining audit work
 
 - [ ] Read every machine, storage, ProjectE, item, event, packet, command, and integration class in full.
