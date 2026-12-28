@@ -30,4 +30,6 @@
   "container.equivalentintegrations.transmutation_generator": "Transmutation Generator"
   "gui.equivalentintegrations.forbid_nbt": "Forbid items with NBT data",
   "gui.equivalentintegrations.forbid_damaged": "Forbid damaged items"
+  "gui.equivalentintegrations.efficiency_threshold": "Threshold: %s",
+  "gui.equivalentintegrations.efficiency_unlimited": "Unlimited"
 }
