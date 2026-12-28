@@ -200,7 +200,7 @@ public final class VirtualEmcItemHandler implements IItemHandler {
 
         ItemStack desired = knowledgeCache.get(slot).info().createStack();
         if (!allowedByMachine(desired)) return ItemStack.EMPTY;
-        long value = ProjectEEmcAdapter.getValue(single(desired));
+        long value = knowledgeCache.get(slot).emcValue();
         if (value <= 0) return ItemStack.EMPTY;
 
         // Refresh transaction balance without rebuilding the large knowledge index.

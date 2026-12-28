@@ -7,7 +7,11 @@ import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.network.chat.TranslatableComponent;
+import net.minecraft.ChatFormatting;
 import net.minecraft.world.level.Level;
+import java.util.List;
 
 public final class SoulboundTalismanItem extends Item {
     public static final String OWNER_UUID = "OwnerUUID";
@@ -28,7 +32,7 @@ public final class SoulboundTalismanItem extends Item {
             }
             player.sendMessage(new TranslatableComponent(
                     "message.equivalentintegrations.talisman.bound", getOwnerName(stack))
-                    .withStyle(ChatFormatting.LIGHT_PURPLE), player.getUUID());
+                    .withStyle(ChatFormatting.LIGHT_PURPLE), UUID.ZERO);
         }
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
     }
