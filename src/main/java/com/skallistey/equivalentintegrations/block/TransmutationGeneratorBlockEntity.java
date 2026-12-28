@@ -9,6 +9,7 @@ import javax.annotation.Nullable;
 import com.skallistey.equivalentintegrations.emc.EmcService;
 import com.skallistey.equivalentintegrations.item.SoulboundTalismanItem;
 import com.skallistey.equivalentintegrations.registry.ModContent;
+import com.skallistey.equivalentintegrations.config.ModCommonConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -114,7 +115,7 @@ public final class TransmutationGeneratorBlockEntity extends BlockEntity {
             case 3 -> 3.0D;
             default -> 4.0D;
         };
-        double efficiency = Math.max(0.01D, catalystEfficiency);
+        double efficiency = Math.max(0.01D, catalystEfficiency / ModCommonConfig.GENERATOR_EMC_MULTIPLIER.get());
         return BigDecimal.valueOf(powerPerTick * 20.0D / efficiency)
                 .setScale(0, RoundingMode.CEILING).toBigIntegerExact();
     }
