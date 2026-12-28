@@ -7,7 +7,7 @@ import com.skallistey.equivalentintegrations.network.ToggleGeneratorPacket;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.TextComponent;
+import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.world.entity.player.Inventory;
 
 public final class TransmutationGeneratorScreen extends AbstractContainerScreen<TransmutationGeneratorMenu> {
