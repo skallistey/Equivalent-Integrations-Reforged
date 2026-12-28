@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [" i ", "iti", " i "],
+  "key": {
+    "i": { "item": "projecte:repair_talisman" },
+    "t": { "item": "projecte:transmutation_table" }
+  },
+  "result": { "item": "equivalentintegrations:soulbound_talisman" }
+}
