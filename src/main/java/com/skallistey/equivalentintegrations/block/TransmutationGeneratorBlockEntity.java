@@ -4,6 +4,7 @@ import java.util.Objects;
 import java.util.UUID;
 import javax.annotation.Nullable;
 import com.skallistey.equivalentintegrations.registry.ModContent;
+import com.skallistey.equivalentintegrations.item.SoulboundTalismanItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -20,7 +21,18 @@ public final class TransmutationGeneratorBlockEntity extends BlockEntity {
 
     private final ItemStackHandler inventory = new ItemStackHandler(2) {
         @Override
-        protected void onContentsChanged(int slot) { setChanged(); }
+        protected void onContentsChanged(int slot) {
+            setChanged();
+            if (slot == 0) setOwner(SoulboundTalismanItem.getOwner(getStackInSlot(0)));
+        }
+
+        @Override
+        public boolean isItemValid(int slot, net.minecraft.world.item.ItemStack stack) {
+            if (slot == 0) return stack.getItem() == ModContent.SOULBOUND_TALISMAN.get()
+                    && SoulboundTalismanItem.isBound(stack);
+            if (slot == 1) return stack.getItem() == ModContent.EFFICIENCY_CATALYST.get();
+            return false;
+        }
     };
 
     public TransmutationGeneratorBlockEntity(BlockPos pos, BlockState state) {
@@ -79,6 +91,8 @@ public final class TransmutationGeneratorBlockEntity extends BlockEntity {
         super.load(tag);
         inventory.deserializeNBT(tag.getCompound("Inventory"));
         owner = tag.hasUUID(OWNER_TAG) ? tag.getUUID(OWNER_TAG) : null;
+        UUID talismanOwner = SoulboundTalismanItem.getOwner(inventory.getStackInSlot(0));
+        if (talismanOwner != null) owner = talismanOwner;
         generationEnabled = tag.getBoolean("GenerationEnabled");
         int loadedPower = tag.getInt("PowerPerTick");
         powerPerTick = loadedPower > 0 && loadedPower < 50000 ? loadedPower : 10;
