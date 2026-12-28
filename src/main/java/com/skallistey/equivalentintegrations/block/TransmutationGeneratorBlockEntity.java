@@ -147,7 +147,7 @@ public final class TransmutationGeneratorBlockEntity extends BlockEntity {
 
         int available = energyStorage.getMaxEnergyStored() - storedEnergy;
         storedEnergy += Math.min(powerPerTick, available);
-        emcBatch = emcBatch.subtract(thisTickCost);
+        // Keep the original batch total stable; emcSpent tracks the cumulative charge.
 
         if (ticksRemaining == 0) {
             emcBatch = BigInteger.ZERO;
@@ -173,11 +173,15 @@ public final class TransmutationGeneratorBlockEntity extends BlockEntity {
 
     private void refundUnusedEmc() {
         if (owner != null && level != null && level.getServer() != null && emcBatch.signum() > 0) {
-            EmcService.deposit(level.getServer(), owner, emcBatch);
+            EmcService.deposit(level.getServer(), owner, emcBatch.subtract(emcSpent).max(BigInteger.ZERO));
         }
         emcBatch = BigInteger.ZERO;
         emcSpent = BigInteger.ZERO;
         ticksRemaining = 0;
+    }
+
+    public void onMachineRemoved() {
+        refundUnusedEmc();
     }
 
     private void sync() {
@@ -209,6 +213,7 @@ public final class TransmutationGeneratorBlockEntity extends BlockEntity {
         emcBatch = parseNonNegative(tag.getString("EmcBatch"));
         emcSpent = parseNonNegative(tag.getString("EmcSpent"));
         ticksRemaining = Math.max(0, Math.min(20, tag.getInt("TicksRemaining")));
+        if (emcSpent.compareTo(emcBatch) > 0) emcSpent = emcBatch;
         if (ticksRemaining == 0) {
             emcBatch = BigInteger.ZERO;
             emcSpent = BigInteger.ZERO;
