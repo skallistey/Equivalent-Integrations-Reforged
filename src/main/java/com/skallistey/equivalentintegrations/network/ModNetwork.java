@@ -1,0 +1,27 @@
+package com.skallistey.equivalentintegrations.network;
+
+import com.skallistey.equivalentintegrations.EquivalentIntegrationsReforged;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraftforge.network.NetworkDirection;
+import net.minecraftforge.network.NetworkRegistry;
+import net.minecraftforge.network.simple.SimpleChannel;
+
+public final class ModNetwork {
+    private static final String PROTOCOL = "1";
+    public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
+            new ResourceLocation(EquivalentIntegrationsReforged.MOD_ID, "main"),
+            () -> PROTOCOL, PROTOCOL::equals, PROTOCOL::equals);
+    private static boolean registered;
+
+    private ModNetwork() {}
+
+    public static void register() {
+        if (registered) return;
+        registered = true;
+        CHANNEL.messageBuilder(ToggleGeneratorPacket.class, 0, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(ToggleGeneratorPacket::encode)
+                .decoder(ToggleGeneratorPacket::decode)
+                .consumerMainThread(ToggleGeneratorPacket::handle)
+                .add();
+    }
+}
