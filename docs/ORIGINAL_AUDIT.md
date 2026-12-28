@@ -147,6 +147,21 @@ These are compatibility targets, not an endorsement of the old implementation's 
 
 The old `PacketHandlerServer` schedules changes on the server thread and supports generator on/off, generator power delta, Chamber NBT restriction, and Chamber damaged-item restriction. However, the old handler only checks the tile entity type at the supplied position; it does not visibly validate dimension, player distance, owner UUID, or whether the sender is authorized to control that machine. The 1.18.2 port must not reproduce that trust model: validate dimension, loaded block position, distance, machine owner/access policy, and bounded values server-side before applying any packet.
 
+
+### Exact virtual-handler import/export semantics
+
+The source-level storage pass established additional distinctions:
+- A normal Chamber creates its handler with import enabled and export enabled.
+- A Disassembler creates the same handler with import enabled but export disabled. In practice, the Disassembler is the insertion/EMC-conversion-only variant; it does not expose item extraction.
+- The cached virtual inventory is sized as the number of currently materializable known stacks plus 64 compatibility slots. The extra slots are empty; the real materialized stacks have effectively unbounded slot limits, capped per item by `maximumExposedStackSize`.
+- A known stack's displayed count is floor(current EMC / item EMC cost), capped by the config. Zero-value items are omitted.
+- Insertion requires a ProjectE EMC value and respects the NBT/damage restrictions. If learning is enabled and the owner does not already know the item, the handler attempts to learn it (including the ProjectE player-attempt-learn event path). It then deposits the item's ProjectE sell value multiplied by count, less the efficiency cost.
+- Extraction checks item EMC cost and available balance, limits the amount to what can be afforded, applies the efficiency cost, then withdraws EMC.
+- The efficiency cost is a flat one EMC per item in the stack when the transaction total reaches the configured threshold; otherwise it is zero. The threshold is controlled by the Chamber catalyst stack count.
+- `EMCInventory` caches known-item lists and item indexes; it refreshes on knowledge changes/remaps and marks itself dirty after EMC change events rather than rebuilding on every query.
+
+This insertion-only behavior is a critical Disassembler parity point and must be tested independently from the normal Chamber.
+
 ## Remaining audit work
 
 - [ ] Read every machine, storage, ProjectE, item, event, packet, command, and integration class in full.
