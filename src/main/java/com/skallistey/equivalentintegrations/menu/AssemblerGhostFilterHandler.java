@@ -45,7 +45,6 @@ public final class AssemblerGhostFilterHandler implements IItemHandler {
     public boolean isItemValid(int slot, ItemStack stack) {
         return slot == 0 && !stack.isEmpty()
                 && stack.getItem() != ModContent.CONJURATION_ASSEMBLER.get()
-                && ProjectEEmcAdapter.hasValue(stack)
-                && !stack.hasTag() && !stack.isDamaged();
+                && ProjectEEmcAdapter.hasValue(stack);
     }
 }
