@@ -1,6 +1,10 @@
 package com.skallistey.equivalentintegrations.block;
 
 import com.skallistey.equivalentintegrations.registry.ModContent;
+import com.skallistey.equivalentintegrations.menu.TransmutationMachineMenu;
+import net.minecraft.world.SimpleMenuProvider;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraftforge.network.NetworkHooks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.world.InteractionHand;
@@ -69,7 +73,15 @@ public final class TransmutationMachineBlock extends BaseEntityBlock {
                 player.displayClientMessage(new TranslatableComponent("message.equivalentintegrations.machine.not_owner"), true);
                 return InteractionResult.CONSUME;
             }
-            player.displayClientMessage(new TranslatableComponent("message.equivalentintegrations.machine.gui_not_ready"), true);
+            if (player instanceof ServerPlayer serverPlayer) {
+                String title = kind == MachineKind.CHAMBER
+                        ? "container.equivalentintegrations.transmutation_chamber"
+                        : "container.equivalentintegrations.transmutation_disassembler";
+                NetworkHooks.openScreen(serverPlayer,
+                        new SimpleMenuProvider((id, inventory, viewer) ->
+                                new TransmutationMachineMenu(id, inventory, machine),
+                                new TranslatableComponent(title)), pos);
+            }
             return InteractionResult.CONSUME;
         }
         return InteractionResult.PASS;
