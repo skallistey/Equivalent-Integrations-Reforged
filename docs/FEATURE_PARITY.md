@@ -34,7 +34,7 @@ Statuses:
 |---|---|---|---|
 | Managed EMC owner abstraction | `impl/ManagedEMCManager.java`, `OfflineEMCWorldData.java`, Technical Details | CONFIRMED / AUDIT_PENDING | Safe online/offline balance handling and login reconciliation. |
 | EMC change event | `api/events/EMCChangedEvent.java` | CONFIRMED | Preserve event-driven invalidation/updates. |
-| ProjectE adapter | `integrations/projecte/ProjectEWrapper.java`, `DummyKnowledgeProvider.java` | CONFIRMED / AUDIT_PENDING | Reimplement against the exact 1.18.2 ProjectE API. |
+| ProjectE adapter | `integrations/projecte/ProjectEWrapper.java`, `DummyKnowledgeProvider.java`; ProjectE `mc1.18.x` API sources | CONFIRMED / AUDIT_PENDING | Use `IEMCProxy.getValue/getSellValue`, `IKnowledgeProvider` BigInteger EMC and Set<ItemInfo> knowledge, `ServerPlayer` sync; handle immutable offline providers with our own persisted balance. |
 | Virtual EMC inventory | `storage/EMCInventory.java`, `EMCItemHandler.java` | CONFIRMED / AUDIT_PENDING | Preserve known-item listing and EMC-priced extraction/insertion; normal Chamber imports/exports, Disassembler imports only. |
 | Slotless automation handler | `storage/SlotlessEMCItemHandler.java`, CommonCapabilities adapter | CONFIRMED / AUDIT_PENDING | Verify exact optional capability behavior and automation compatibility. |
 | Real machine inventory | `TransmutationTileEntityBase.java`, machine stack handlers | CONFIRMED / AUDIT_PENDING | Keep owner talisman/upgrades separate from virtual external inventory. |
@@ -58,7 +58,7 @@ Statuses:
 
 | Integration | Upstream evidence | Status | Port requirement |
 |---|---|---|---|
-| ProjectE | Required mod metadata and ProjectE wrapper | CONFIRMED / AUDIT_PENDING | Required target dependency; confirm exact supported 1.18.2 release/API. |
+| ProjectE | Required mod metadata; official `mc1.18.x` API source and CurseForge PE1.0.2 release | CONFIRMED | Pin ProjectE 1.18.2-PE1.0.2 (file 4860857); use its API contract and verified registry names. |
 | Mike's Mods Library | Required mod metadata; imports throughout source | CONFIRMED / AUDIT_PENDING | Inventory all usages; replace with small local equivalents where practical. |
 | Better Builders Wands | `integrations/bbw/TabletContainerHandler.java`; conditional registration | CONFIRMED / AUDIT_PENDING | Optional adapter only if compatible 1.18.2 release exists. |
 | CommonCapabilities | `integrations/comcap/CommonCapabilitiesHandler.java` | CONFIRMED / AUDIT_PENDING | Note: method exists but is not invoked by `MainCompatHandler.registerAll()` in current audited source; establish whether it is dead/incomplete before porting. |
