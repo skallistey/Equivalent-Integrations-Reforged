@@ -32,6 +32,7 @@ public final class TransmutationGeneratorBlockEntity extends BlockEntity {
     private BigInteger emcBatch = BigInteger.ZERO;
     private BigInteger emcSpent = BigInteger.ZERO;
     private int ticksRemaining;
+    private int ticksSinceSync;
 
     private final ItemStackHandler inventory = new ItemStackHandler(2) {
         @Override
@@ -122,6 +123,10 @@ public final class TransmutationGeneratorBlockEntity extends BlockEntity {
         if (level.isClientSide) return;
         generator.generateEnergy();
         generator.pushEnergyToNeighbours();
+        if (++generator.ticksSinceSync >= 10) {
+            generator.ticksSinceSync = 0;
+            generator.sync();
+        }
     }
 
     private void generateEnergy() {
