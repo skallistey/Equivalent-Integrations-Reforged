@@ -13,6 +13,8 @@ import moze_intel.projecte.api.ItemInfo;
 import moze_intel.projecte.api.ProjectEAPI;
 import moze_intel.projecte.api.capabilities.IKnowledgeProvider;
 import moze_intel.projecte.api.event.PlayerAttemptLearnEvent;
+import moze_intel.projecte.gameObjs.container.inventory.TransmutationInventory;
+import moze_intel.projecte.utils.EMCHelper;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
@@ -24,19 +26,21 @@ import com.skallistey.equivalentintegrations.block.TransmutationMachineBlock;
 import com.skallistey.equivalentintegrations.block.TransmutationMachineBlockEntity;
 import com.skallistey.equivalentintegrations.config.ModCommonConfig;
 
-/** Server-side virtual inventory backed by a player's ProjectE knowledge and EMC balance. */
+/**
+ * Thin Forge inventory adapter over ProjectE's own transmutation inventory.
+ *
+ * <p>The only retained data is the slot-to-knowledge index required by
+ * IItemHandler's indexed API. EMC values and available EMC are never cached:
+ * every display and transaction reads the live ProjectE transmutation state.</p>
+ */
 public final class VirtualEmcItemHandler implements IItemHandler {
     private static final int EMPTY_COMPATIBILITY_SLOTS = 64;
     private static final Map<UUID, Set<VirtualEmcItemHandler>> INSTANCES = new HashMap<>();
 
     private final TransmutationMachineBlockEntity machine;
     private final UUID owner;
-    private record KnowledgeEntry(ItemInfo info, long emcValue) { }
-
-    private List<KnowledgeEntry> knowledgeCache = new ArrayList<>();
-    private Set<ItemInfo> knownKnowledge = new HashSet<>();
-    private boolean knowledgeDirty = true;
-    private BigInteger cachedBalance = BigInteger.ZERO;
+    private List<ItemInfo> knowledgeIndex = new ArrayList<>();
+    private boolean knowledgeIndexDirty = true;
 
     public VirtualEmcItemHandler(TransmutationMachineBlockEntity machine, UUID owner) {
         this.machine = machine;
@@ -45,7 +49,7 @@ public final class VirtualEmcItemHandler implements IItemHandler {
     }
 
     public void invalidateKnowledge() {
-        knowledgeDirty = true;
+        knowledgeIndexDirty = true;
     }
 
     public void close() {
@@ -65,46 +69,28 @@ public final class VirtualEmcItemHandler implements IItemHandler {
         INSTANCES.values().forEach(handlers -> handlers.forEach(VirtualEmcItemHandler::invalidateKnowledge));
     }
 
-    /** Balance changes affect affordability, not the learned-item index. */
-    public static void updateOwnerBalance(UUID owner, BigInteger balance) {
-        Set<VirtualEmcItemHandler> handlers = INSTANCES.get(owner);
-        if (handlers != null) handlers.forEach(handler -> handler.cachedBalance = balance.max(BigInteger.ZERO));
-    }
-
-    public static void checkExternalBalances() {
-        INSTANCES.values().forEach(handlers -> handlers.forEach(VirtualEmcItemHandler::checkExternalBalance));
-    }
-
-    private void checkExternalBalance() {
-        BigInteger current = balance();
-        if (!current.equals(cachedBalance)) cachedBalance = current;
-    }
-
     private IKnowledgeProvider provider() {
         return ProjectEAPI.getTransmutationProxy().getKnowledgeProviderFor(owner);
     }
 
-    private void refreshKnowledge() {
-        if (!knowledgeDirty) return;
-        knowledgeDirty = false;
-        cachedBalance = balance();
-        List<KnowledgeEntry> refreshed = new ArrayList<>();
-        Set<ItemInfo> refreshedKnowledge = new HashSet<>();
+    private void refreshKnowledgeIndex() {
+        if (!knowledgeIndexDirty) return;
+        knowledgeIndexDirty = false;
+
+        List<ItemInfo> refreshed = new ArrayList<>();
         for (ItemInfo info : provider().getKnowledge()) {
             ItemStack stack = info.createStack();
-            if (stack.isEmpty()) continue;
+            if (stack.isEmpty() || !EMCHelper.doesItemHaveEmc(stack)) continue;
             if (machine.isForbidNbt() && info.hasNBT()) continue;
             if (machine.isForbidDamaged() && stack.isDamaged()) continue;
-            long emcValue = ProjectEEmcAdapter.getValue(single(stack));
-            if (emcValue <= 0) continue;
-            refreshed.add(new KnowledgeEntry(info, emcValue));
-            refreshedKnowledge.add(info);
+            refreshed.add(info);
         }
+        // IItemHandler exposes numeric slots, so a stable index is unavoidable.
+        // Keep only item identities here; ProjectE remains authoritative for EMC.
         refreshed.sort(Comparator
-                .comparing((KnowledgeEntry entry) -> ForgeRegistries.ITEMS.getKey(entry.info().getItem()).toString())
-                .thenComparing(entry -> String.valueOf(entry.info().getNBT())));
-        knowledgeCache = refreshed;
-        knownKnowledge = refreshedKnowledge;
+                .comparing((ItemInfo info) -> ForgeRegistries.ITEMS.getKey(info.getItem()).toString())
+                .thenComparing(info -> String.valueOf(info.getNBT())));
+        knowledgeIndex = refreshed;
     }
 
     private boolean canExport() {
@@ -118,28 +104,45 @@ public final class VirtualEmcItemHandler implements IItemHandler {
                 && !(machine.isForbidDamaged() && stack.isDamaged());
     }
 
-    private BigInteger balance() {
-        MinecraftServer server = machine.getLevel() == null ? null : machine.getLevel().getServer();
-        return server == null ? BigInteger.ZERO : EmcService.getBalance(server, owner);
+    private MinecraftServer server() {
+        return machine.getLevel() == null ? null : machine.getLevel().getServer();
+    }
+
+    private ServerPlayer onlineOwner() {
+        MinecraftServer server = server();
+        return server == null ? null : server.getPlayerList().getPlayer(owner);
+    }
+
+    private TransmutationInventory transmutation(ServerPlayer player) {
+        // This is the same ProjectE inventory used by its Transmutation Table.
+        // It includes EMC stored in Klein Stars and applies ProjectE sync behavior.
+        return new TransmutationInventory(player);
     }
 
     @Override
     public int getSlots() {
-        refreshKnowledge();
-        return knowledgeCache.size() + EMPTY_COMPATIBILITY_SLOTS;
+        refreshKnowledgeIndex();
+        return knowledgeIndex.size() + EMPTY_COMPATIBILITY_SLOTS;
     }
 
     @Override
     public ItemStack getStackInSlot(int slot) {
-        // The original Disassembler is import-only. Do not advertise virtual
-        // extractable stacks to storage networks when extraction is disabled.
         if (!canExport()) return ItemStack.EMPTY;
-        refreshKnowledge();
-        if (slot < 0 || slot >= knowledgeCache.size()) return ItemStack.EMPTY;
-        KnowledgeEntry entry = knowledgeCache.get(slot);
-        ItemStack result = entry.info().createStack();
-        BigInteger affordable = cachedBalance.divide(BigInteger.valueOf(entry.emcValue()));
-        int count = affordable.min(BigInteger.valueOf(ModCommonConfig.MAXIMUM_EXPOSED_STACK_SIZE.get())).intValue();
+        refreshKnowledgeIndex();
+        if (slot < 0 || slot >= knowledgeIndex.size()) return ItemStack.EMPTY;
+
+        ServerPlayer player = onlineOwner();
+        if (player == null) return ItemStack.EMPTY;
+
+        ItemStack result = knowledgeIndex.get(slot).createStack();
+        long itemEmc = EMCHelper.getEmcValue(result);
+        if (itemEmc <= 0) return ItemStack.EMPTY;
+
+        BigInteger available = transmutation(player).getAvailableEmc();
+        int count = available.divide(BigInteger.valueOf(itemEmc))
+                .min(BigInteger.valueOf(result.getMaxStackSize()))
+                .min(BigInteger.valueOf(ModCommonConfig.MAXIMUM_EXPOSED_STACK_SIZE.get()))
+                .intValue();
         if (count <= 0) return ItemStack.EMPTY;
         result.setCount(count);
         return result;
@@ -148,112 +151,102 @@ public final class VirtualEmcItemHandler implements IItemHandler {
     @Override
     public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
         if (stack.isEmpty() || slot < 0 || slot >= getSlots() || !allowedByMachine(stack)
-                || !ProjectEEmcAdapter.hasValue(stack)) return stack;
+                || !EMCHelper.doesItemHaveEmc(stack)) return stack;
+
+        ServerPlayer player = onlineOwner();
+        if (player == null) return stack;
 
         ItemStack single = single(stack);
         ItemInfo persistent = ProjectEEmcAdapter.getPersistentInfo(single);
         IKnowledgeProvider knowledge = provider();
-        boolean known = knownKnowledge.contains(persistent) || knowledge.hasKnowledge(persistent);
+        boolean known = knowledge.hasKnowledge(persistent);
         boolean canLearn = !machine.getInventory().getStackInSlot(1).isEmpty();
-        MinecraftServer server = machine.getLevel() == null ? null : machine.getLevel().getServer();
-        if (server == null) return stack;
-
         if (!known && !canLearn) return stack;
 
-        long sellValue = ProjectEEmcAdapter.getSellValue(single);
-        if (sellValue <= 0) return stack;
-        BigInteger gross = BigInteger.valueOf(sellValue).multiply(BigInteger.valueOf(stack.getCount()));
-        BigInteger efficiencyCost = gross.compareTo(BigInteger.valueOf(machine.getEfficiencyThreshold())) >= 0
-                ? BigInteger.valueOf(stack.getCount()) : BigInteger.ZERO;
-        BigInteger credit = gross.subtract(efficiencyCost).max(BigInteger.ZERO);
+        long sellValue = EMCHelper.getEmcSellValue(stack);
+        BigInteger credit = BigInteger.valueOf(sellValue).multiply(BigInteger.valueOf(stack.getCount()));
 
-        ServerPlayer onlinePlayer = server.getPlayerList().getPlayer(owner);
-        if (!known) {
-            // ProjectE's offline provider is immutable: learning requires the owner to be online.
-            if (onlinePlayer == null) return stack;
-            PlayerAttemptLearnEvent event = new PlayerAttemptLearnEvent(onlinePlayer,
-                    ItemInfo.fromStack(single), persistent);
-            // The upstream handler fires the learn event during simulation too. This
-            // keeps automation's simulated remainder consistent with the real insert.
-            if (MinecraftForge.EVENT_BUS.post(event)) return stack;
-            if (simulate) return ItemStack.EMPTY;
-            if (!knowledge.addKnowledge(persistent)) return stack;
-            knowledge.syncKnowledgeChange(onlinePlayer, persistent, true);
-            invalidateKnowledge();
-        } else if (simulate) {
+        if (simulate) {
+            if (!known) {
+                PlayerAttemptLearnEvent event = new PlayerAttemptLearnEvent(player,
+                        ItemInfo.fromStack(single), persistent);
+                if (MinecraftForge.EVENT_BUS.post(event)) return stack;
+            }
             return ItemStack.EMPTY;
         }
 
-        EmcService.deposit(server, owner, credit);
+        TransmutationInventory table = transmutation(player);
+        // Reuse ProjectE's exact learning event, persistent-NBT normalization,
+        // knowledge mutation, Klein Star charging and EMC synchronization.
+        table.handleKnowledge(single);
+        table.addEmc(credit);
+        if (!known) invalidateKnowledge();
         return ItemStack.EMPTY;
     }
 
     @Override
     public ItemStack extractItem(int slot, int amount, boolean simulate) {
         if (!canExport() || amount <= 0) return ItemStack.EMPTY;
-        // Storage networks may poll this handler between the periodic EMC
-        // invalidation ticks. Rebuild affordability from ProjectE's live
-        // balance before calculating the output amount, otherwise a stale
-        // cache can turn a partially affordable extraction into a total failure.
-        refreshKnowledge();
-        if (slot < 0 || slot >= knowledgeCache.size()) return ItemStack.EMPTY;
+        refreshKnowledgeIndex();
+        if (slot < 0 || slot >= knowledgeIndex.size()) return ItemStack.EMPTY;
 
-        ItemStack desired = knowledgeCache.get(slot).info().createStack();
+        ServerPlayer player = onlineOwner();
+        if (player == null) return ItemStack.EMPTY;
+
+        ItemStack desired = knowledgeIndex.get(slot).createStack();
         if (!allowedByMachine(desired)) return ItemStack.EMPTY;
-        long value = knowledgeCache.get(slot).emcValue();
-        if (value <= 0) return ItemStack.EMPTY;
+        long itemEmc = EMCHelper.getEmcValue(desired);
+        if (itemEmc <= 0) return ItemStack.EMPTY;
 
-        // Refresh transaction balance without rebuilding the large knowledge index.
-        BigInteger available = balance();
-        cachedBalance = available;
-        // Forge IItemHandler requires each extraction result to fit within
-        // the item's normal max stack size. AE2 may request a larger amount
-        // and will call extractItem repeatedly (or use its simulation heuristic).
+        TransmutationInventory table = transmutation(player);
+        BigInteger available = table.getAvailableEmc();
+        BigInteger unitValue = BigInteger.valueOf(itemEmc);
         int count = Math.min(amount, desired.getMaxStackSize());
         count = Math.min(count, ModCommonConfig.MAXIMUM_EXPOSED_STACK_SIZE.get());
-        BigInteger unitValue = BigInteger.valueOf(value);
         count = Math.min(count, available.divide(unitValue).min(BigInteger.valueOf(Integer.MAX_VALUE)).intValue());
 
+        // Preserve the chamber's efficiency surcharge, but never create an item
+        // unless the full ProjectE EMC cost (including the surcharge) is payable.
+        while (count > 0) {
+            BigInteger baseCost = unitValue.multiply(BigInteger.valueOf(count));
+            BigInteger surcharge = baseCost.compareTo(BigInteger.valueOf(machine.getEfficiencyThreshold())) >= 0
+                    ? BigInteger.valueOf(count) : BigInteger.ZERO;
+            if (baseCost.add(surcharge).compareTo(available) <= 0) break;
+            count--;
+        }
         if (count <= 0) return ItemStack.EMPTY;
+
+        BigInteger baseCost = unitValue.multiply(BigInteger.valueOf(count));
+        BigInteger surcharge = baseCost.compareTo(BigInteger.valueOf(machine.getEfficiencyThreshold())) >= 0
+                ? BigInteger.valueOf(count) : BigInteger.ZERO;
+        BigInteger totalCost = baseCost.add(surcharge);
+
+        if (!simulate) {
+            // ProjectE performs the actual withdrawal and drains Klein Stars
+            // using the same rules as its Transmutation Table.
+            table.removeEmc(totalCost);
+        }
 
         ItemStack result = desired.copy();
         result.setCount(count);
-        BigInteger baseCost = unitValue.multiply(BigInteger.valueOf(count));
-        BigInteger efficiencyCost = baseCost.compareTo(BigInteger.valueOf(machine.getEfficiencyThreshold()))
-                >= 0 ? BigInteger.valueOf(count) : BigInteger.ZERO;
-
-        // Match the 1.12.2 handler: first determine the number of items affordable
-        // by their base EMC value, then add the efficiency surcharge. If that
-        // surcharge crosses the available balance, charge the remaining balance
-        // rather than reducing the number of items returned.
-        BigInteger totalCost = baseCost.add(efficiencyCost).min(available);
-
-        if (!simulate) {
-            MinecraftServer server = machine.getLevel() == null ? null : machine.getLevel().getServer();
-            if (server == null || !EmcService.withdraw(server, owner, totalCost)) return ItemStack.EMPTY;
-        }
         return result;
     }
 
     @Override
     public int getSlotLimit(int slot) {
-        refreshKnowledge();
-        return slot >= 0 && slot < knowledgeCache.size() + EMPTY_COMPATIBILITY_SLOTS
+        refreshKnowledgeIndex();
+        return slot >= 0 && slot < knowledgeIndex.size() + EMPTY_COMPATIBILITY_SLOTS
                 ? ModCommonConfig.MAXIMUM_EXPOSED_STACK_SIZE.get() : 0;
     }
 
     @Override
     public boolean isItemValid(int slot, ItemStack stack) {
         if (stack.isEmpty() || slot < 0 || slot >= getSlots() || !allowedByMachine(stack)
-                || !ProjectEEmcAdapter.hasValue(stack)) {
+                || !EMCHelper.doesItemHaveEmc(stack)) {
             return false;
         }
-
-        ItemInfo persistent = ProjectEEmcAdapter.getPersistentInfo(single(stack));
-        boolean known = knownKnowledge.contains(persistent);
-        // Match insertItem's real acceptance rules so AE2/RS do not advertise
-        // unknown items as insertable when the Alchemical Algorithms are absent.
-        return known || !machine.getInventory().getStackInSlot(1).isEmpty();
+        return provider().hasKnowledge(ProjectEEmcAdapter.getPersistentInfo(single(stack)))
+                || !machine.getInventory().getStackInSlot(1).isEmpty();
     }
 
     private static ItemStack single(ItemStack stack) {
