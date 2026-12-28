@@ -24,4 +24,8 @@
   "gui.equivalentintegrations.assembler.filter": "Фильтр",
   "gui.equivalentintegrations.assembler.color_number": "Цвет %s",
   "message.equivalentintegrations.assembler.not_owner": "Этот Сборщик призыва принадлежит другому игроку."
+,
+  "container.equivalentintegrations.transmutation_chamber": "Камера трансмутации",
+  "container.equivalentintegrations.transmutation_disassembler": "Разборщик трансмутации",
+  "container.equivalentintegrations.transmutation_generator": "Генератор трансмутации"
 }
