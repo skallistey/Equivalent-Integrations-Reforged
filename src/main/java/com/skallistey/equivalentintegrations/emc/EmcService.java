@@ -56,6 +56,7 @@ public final class EmcService {
         } else {
             OfflineEmcSavedData.get(server).put(playerId, balance);
         }
+        VirtualEmcItemHandler.invalidateOwner(playerId);
     }
 
     /**
