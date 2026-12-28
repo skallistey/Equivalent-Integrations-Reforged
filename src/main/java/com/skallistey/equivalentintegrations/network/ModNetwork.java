@@ -23,5 +23,10 @@ public final class ModNetwork {
                 .decoder(ToggleGeneratorPacket::decode)
                 .consumer(ToggleGeneratorPacket::handle)
                 .add();
+        CHANNEL.messageBuilder(ToggleMachineFilterPacket.class, 1, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(ToggleMachineFilterPacket::encode)
+                .decoder(ToggleMachineFilterPacket::decode)
+                .consumer(ToggleMachineFilterPacket::handle)
+                .add();
     }
 }
