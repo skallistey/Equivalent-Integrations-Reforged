@@ -71,8 +71,17 @@ public final class ConjurationAssemblerItem extends Item {
         BigInteger balance = EmcService.getBalance(serverPlayer.getServer(), owner);
         int offeredCount = balance.divide(unitCost).min(BigInteger.valueOf(64)).intValue();
         if (offeredCount <= 0) return InteractionResult.FAIL;
-
         BigInteger reservedCost = unitCost.multiply(BigInteger.valueOf(offeredCount));
+        if (reservedCost.compareTo(BigInteger.valueOf(Integer.MAX_VALUE)) >= 0) {
+            while (offeredCount > 0) {
+                reservedCost = unitCost.multiply(BigInteger.valueOf(offeredCount))
+                        .add(BigInteger.valueOf(offeredCount));
+                if (reservedCost.compareTo(balance) <= 0) break;
+                offeredCount--;
+            }
+        }
+        if (offeredCount <= 0) return InteractionResult.FAIL;
+        reservedCost = unitCost.multiply(BigInteger.valueOf(offeredCount));
         if (reservedCost.compareTo(BigInteger.valueOf(Integer.MAX_VALUE)) >= 0) {
             reservedCost = reservedCost.add(BigInteger.valueOf(offeredCount));
         }
@@ -89,8 +98,12 @@ public final class ConjurationAssemblerItem extends Item {
             blockResult = level.getBlockState(context.getClickedPos())
                     .use(level, player, context.getHand(), hit);
             ItemStack afterUse = player.getItemInHand(context.getHand());
-            int remaining = afterUse.isEmpty() ? 0 : afterUse.getCount();
+            int remaining = afterUse.isEmpty() || !ItemStack.isSame(afterUse, filter)
+                    ? 0 : afterUse.getCount();
             usedCount = Math.max(0, Math.min(offeredCount, offeredCount - remaining));
+        } catch (RuntimeException exception) {
+            blockResult = InteractionResult.FAIL;
+            usedCount = 0;
         } finally {
             player.setItemInHand(context.getHand(), originalHand);
             player.getInventory().setChanged();
