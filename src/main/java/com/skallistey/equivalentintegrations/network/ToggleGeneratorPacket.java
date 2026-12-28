@@ -29,7 +29,7 @@ public final class ToggleGeneratorPacket {
         NetworkEvent.Context context = contextSupplier.get();
         context.enqueueWork(() -> {
             ServerPlayer player = context.getSender();
-            if (player == null || player.distanceToSqr(packet.pos.getX() + 0.5D,
+            if (player == null || !player.level.hasChunkAt(packet.pos) || player.distanceToSqr(packet.pos.getX() + 0.5D,
                     packet.pos.getY() + 0.5D, packet.pos.getZ() + 0.5D) > 64.0D) return;
             if (player.level.getBlockEntity(packet.pos) instanceof TransmutationGeneratorBlockEntity generator
                     && generator.canAccess(player.getUUID())) {
