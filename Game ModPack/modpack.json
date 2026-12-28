@@ -1,24 +1,25 @@
 {
-  "name": "Equivalent Integrations Reforged Test Pack",
-  "packVersion": "1.0.0",
-  "minecraftVersion": "1.18.2",
-  "modLoader": "Forge",
-  "forgeVersion": "40.3.0",
-  "javaVersion": "17+",
+  "schemaVersion": 2,
+  "name": "Equivalent Integrations Reforged - AE2 + Refined Storage Test Pack",
+  "packVersion": "1.1.0",
+  "minecraft": {"version":"1.18.2","modLoader":"Forge","forgeVersion":"40.3.0","javaVersion":"17"},
+  "repository": "https://github.com/skallistey/Equivalent-Integrations-Reforged",
   "mods": [
-    {
-      "name": "Equivalent Integrations Reforged",
-      "version": "0.1.0-alpha",
-      "sourceCommit": "2c3e655b2920b65867fb055a8c17567a8c8d0cb9",
-      "required": true
-    },
-    {
-      "name": "ProjectE",
-      "version": "1.18.2-PE1.0.2",
-      "curseforgeProjectId": 226410,
-      "curseforgeFileId": 4860857,
-      "downloadPage": "https://www.curseforge.com/minecraft/mc-mods/projecte/files/4860857",
-      "required": true
-    }
-  ]
+    {"id":"equivalentintegrations","name":"Equivalent Integrations Reforged","version":"0.1.0-alpha","required":true,"category":"integration","side":"both","source":{"type":"githubRaw","url":"https://raw.githubusercontent.com/skallistey/Equivalent-Integrations-Reforged/main/Game%20ModPack/mods/equivalentintegrations-0.1.0-alpha.jar"},"expectedFile":"equivalentintegrations-0.1.0-alpha.jar","modId":"equivalentintegrations","dependencies":["projecte"]},
+    {"id":"projecte","name":"ProjectE","version":"1.18.2-PE1.0.2","required":true,"category":"emc","side":"both","source":{"type":"curseforge","projectId":226410,"fileId":4860857,"downloadPage":"https://www.curseforge.com/minecraft/mc-mods/projecte/files/4860857"},"expectedFile":"ProjectE-1.18.2-PE1.0.2.jar","modId":"projecte","dependencies":[]},
+    {"id":"ae2","name":"Applied Energistics 2","version":"11.7.6","required":true,"category":"storage","side":"both","source":{"type":"curseforge","projectId":223794,"fileId":4733112,"downloadPage":"https://www.curseforge.com/minecraft/mc-mods/applied-energistics-2/files/4733112"},"expectedFile":"appliedenergistics2-forge-11.7.6.jar","modId":"ae2","dependencies":[]},
+    {"id":"refinedstorage","name":"Refined Storage","version":"1.10.6","required":true,"category":"storage","side":"both","source":{"type":"curseforge","projectId":243076,"fileId":4902316,"downloadPage":"https://www.curseforge.com/minecraft/mc-mods/refined-storage/files/4902316"},"expectedFile":"refinedstorage-1.10.6.jar","modId":"refinedstorage","dependencies":["jei"]},
+    {"id":"jei","name":"Just Enough Items","version":"9.7.1.255","required":true,"category":"dependency","side":"both","source":{"type":"curseforge","projectId":238222,"fileId":3940240,"downloadPage":"https://www.curseforge.com/minecraft/mc-mods/jei/files/3940240"},"expectedFile":"jei-1.18.2-9.7.1.255.jar","modId":"jei","dependencies":[]}
+  ],
+  "dependencyPolicy": {
+    "curseForgeFilesArePinned": true,
+    "notes": [
+      "Refined Storage 1.10.6 requires JEI 9.7.1 or newer; this pack pins JEI 9.7.1.255.",
+      "The selected AE2 11.7.6 Forge file has no additional required CurseForge project dependency.",
+      "The port's mods.toml declares Forge, Minecraft and ProjectE as required dependencies. Mike's Mods Lib was an upstream 1.12.2 dependency and is not used by this port."
+    ]
+  },
+  "integrationStatus": {
+    "note": "AE2 and Refined Storage are included as storage systems for the test environment. Their presence does not by itself prove completed direct EMC/network adapters for either system; this requires implementation and in-game verification."
+  }
 }

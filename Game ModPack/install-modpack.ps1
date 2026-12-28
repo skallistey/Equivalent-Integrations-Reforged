@@ -1,61 +1,115 @@
 param(
-    [string]$ModsDirectory = (Join-Path $PSScriptRoot 'mods')
+    [string]$ModsDirectory = (Join-Path $PSScriptRoot 'mods'),
+    [switch]$Force
 )
 
 $ErrorActionPreference = 'Stop'
-$projectEFile = 'ProjectE-1.18.2-PE1.0.2.jar'
-$projectEPath = Join-Path $ModsDirectory $projectEFile
-$downloadUrls = @(
-    'https://www.curseforge.com/api/v1/mods/226410/files/4860857/download',
-    'https://www.curseforge.com/minecraft/mc-mods/projecte/files/4860857/download'
-)
+$ProgressPreference = 'SilentlyContinue'
+if ($PSVersionTable.PSVersion.Major -lt 5) { throw 'PowerShell 5.1 or newer is required.' }
+try { [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12 } catch {}
+
+$manifestPath = Join-Path $PSScriptRoot 'modpack.json'
+if (-not (Test-Path -LiteralPath $manifestPath -PathType Leaf)) { throw "modpack.json was not found: $manifestPath" }
+$manifest = Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json
+if ($manifest.schemaVersion -ne 2) { throw "Unsupported modpack.json schemaVersion: $($manifest.schemaVersion)" }
+if ($manifest.minecraft.version -ne '1.18.2' -or $manifest.minecraft.modLoader -ne 'Forge') {
+    throw 'This installer only supports Minecraft 1.18.2 Forge.'
+}
 
 New-Item -ItemType Directory -Force -Path $ModsDirectory | Out-Null
+$ModsDirectory = (Resolve-Path -LiteralPath $ModsDirectory).Path
+Add-Type -AssemblyName System.IO.Compression
+Add-Type -AssemblyName System.IO.Compression.FileSystem
 
-if (Test-Path $projectEPath) {
-    Write-Host "ProjectE already exists: $projectEPath" -ForegroundColor Green
-    exit 0
+function Get-JarModId {
+    param([string]$Path)
+    $zip = [System.IO.Compression.ZipFile]::OpenRead($Path)
+    try {
+        $entry = $zip.GetEntry('META-INF/mods.toml')
+        if ($null -eq $entry) { throw "Not a Forge mod JAR (META-INF/mods.toml missing): $Path" }
+        $reader = New-Object System.IO.StreamReader($entry.Open())
+        try { $toml = $reader.ReadToEnd() } finally { $reader.Dispose() }
+        $match = [regex]::Match($toml, '(?m)^\s*modId\s*=\s*"([^"]+)"')
+        if (-not $match.Success) { throw "Could not read modId from $Path" }
+        return $match.Groups[1].Value
+    } finally { $zip.Dispose() }
 }
 
-$tempPath = "$projectEPath.download"
-$downloaded = $false
-foreach ($url in $downloadUrls) {
-    try {
-        Write-Host 'Downloading ProjectE PE1.0.2 from CurseForge...'
-        Invoke-WebRequest -Uri $url -OutFile $tempPath -MaximumRedirection 10 -UseBasicParsing
-        if ((Get-Item $tempPath).Length -lt 500KB) {
-            throw 'Downloaded file is unexpectedly small; it may be an HTML error page.'
-        }
+function Test-ModJar {
+    param([string]$Path,[string]$ExpectedModId)
+    if (-not (Test-Path -LiteralPath $Path -PathType Leaf)) { return $false }
+    if ((Get-Item -LiteralPath $Path).Length -lt 20KB) { throw "Downloaded file is unexpectedly small: $Path" }
+    $actual = Get-JarModId -Path $Path
+    if ($actual -ne $ExpectedModId) { throw "Wrong mod in $Path. Expected '$ExpectedModId', found '$actual'." }
+    return $true
+}
 
-        Add-Type -AssemblyName System.IO.Compression.FileSystem
-        $archive = [System.IO.Compression.ZipFile]::OpenRead($tempPath)
-        try {
-            $hasModsToml = $archive.Entries | Where-Object { $_.FullName -eq 'META-INF/mods.toml' }
-            if (-not $hasModsToml) {
-                throw 'Downloaded file is not a valid Forge mod JAR (META-INF/mods.toml is missing).'
+function Get-DownloadUrl {
+    param($Mod)
+    if ($Mod.source.type -eq 'curseforge') {
+        return "https://www.curseforge.com/api/v1/mods/$($Mod.source.projectId)/files/$($Mod.source.fileId)/download"
+    }
+    if ($Mod.source.type -eq 'githubRaw') { return [string]$Mod.source.url }
+    throw "Unsupported download source '$($Mod.source.type)' for $($Mod.name)."
+}
+
+$installed = @()
+$failed = @()
+foreach ($mod in $manifest.mods) {
+    $destination = Join-Path $ModsDirectory $mod.expectedFile
+    $tempPath = "$destination.download"
+    try {
+        if ((Test-Path -LiteralPath $destination) -and -not $Force) {
+            if (Test-ModJar -Path $destination -ExpectedModId $mod.modId) {
+                Write-Host "[OK] $($mod.name) already present and verified." -ForegroundColor Green
+                $installed += $mod
+                continue
             }
         }
-        finally {
-            $archive.Dispose()
+
+        $duplicates = @()
+        foreach ($candidate in Get-ChildItem -LiteralPath $ModsDirectory -Filter '*.jar' -File) {
+            if ($candidate.FullName -eq $destination) { continue }
+            try {
+                if ((Get-JarModId -Path $candidate.FullName) -eq $mod.modId) { $duplicates += $candidate }
+            } catch { Write-Warning "Skipping unrecognized JAR: $($candidate.Name)" }
+        }
+        if ($duplicates.Count -gt 0) {
+            $backupDir = Join-Path $ModsDirectory 'backup-before-modpack-update'
+            New-Item -ItemType Directory -Force -Path $backupDir | Out-Null
+            foreach ($duplicate in $duplicates) {
+                $backupPath = Join-Path $backupDir $duplicate.Name
+                if (Test-Path -LiteralPath $backupPath) {
+                    $backupPath = Join-Path $backupDir ("{0}.{1}.bak" -f $duplicate.BaseName,(Get-Date -Format 'yyyyMMdd-HHmmss'))
+                }
+                Move-Item -LiteralPath $duplicate.FullName -Destination $backupPath
+                Write-Host "Backed up previous $($mod.name): $($duplicate.Name)"
+            }
         }
 
-        Move-Item -Force $tempPath $projectEPath
-        $downloaded = $true
-        break
-    }
-    catch {
-        Write-Warning $_.Exception.Message
-        if (Test-Path $tempPath) { Remove-Item -Force $tempPath }
+        Write-Host "Downloading $($mod.name) $($mod.version)..."
+        if (Test-Path -LiteralPath $tempPath) { Remove-Item -LiteralPath $tempPath -Force }
+        Invoke-WebRequest -Uri (Get-DownloadUrl -Mod $mod) -OutFile $tempPath -MaximumRedirection 10 -UseBasicParsing
+        if (-not (Test-ModJar -Path $tempPath -ExpectedModId $mod.modId)) { throw 'Downloaded JAR failed validation.' }
+        if (Test-Path -LiteralPath $destination) { Remove-Item -LiteralPath $destination -Force }
+        Move-Item -LiteralPath $tempPath -Destination $destination
+        Write-Host "[OK] Installed $($mod.name)." -ForegroundColor Green
+        $installed += $mod
+    } catch {
+        if (Test-Path -LiteralPath $tempPath) { Remove-Item -LiteralPath $tempPath -Force }
+        Write-Error "Failed to install $($mod.name): $($_.Exception.Message)"
+        $failed += $mod
     }
 }
 
-if (-not $downloaded) {
-    Write-Host ''
-    Write-Host 'Automatic download failed. Download the exact ProjectE file from:' -ForegroundColor Yellow
-    Write-Host 'https://www.curseforge.com/minecraft/mc-mods/projecte/files/4860857'
-    Write-Host "Save it as: $projectEPath"
+Write-Host ''
+Write-Host "Verified: $($installed.Count) / $($manifest.mods.Count)" -ForegroundColor Cyan
+foreach ($mod in $installed) { Write-Host ("  + {0} ({1})" -f $mod.name,$mod.version) }
+if ($failed.Count -gt 0) {
+    Write-Host 'Some mods failed to install; inspect the errors above.' -ForegroundColor Red
+    foreach ($mod in $failed) { Write-Host ("  - {0}: {1}" -f $mod.name,$mod.source.downloadPage) }
     exit 1
 }
-
-Write-Host "ProjectE downloaded into: $projectEPath" -ForegroundColor Green
-Write-Host 'Copy all JAR files from this mods folder into your .minecraft\mods folder.'
+Write-Host "All $($installed.Count) JARs passed archive and modId validation." -ForegroundColor Green
+Write-Host "Mods directory: $ModsDirectory"
+Write-Host 'Copy these JARs into the mods folder of your Minecraft 1.18.2 / Forge 40.3.0 profile.'
