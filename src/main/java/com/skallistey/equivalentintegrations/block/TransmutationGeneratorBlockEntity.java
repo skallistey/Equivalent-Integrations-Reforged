@@ -65,7 +65,7 @@ public final class TransmutationGeneratorBlockEntity extends BlockEntity {
         @Override public boolean canExtract() { return true; }
         @Override public boolean canReceive() { return false; }
     };
-    private final LazyOptional<IEnergyStorage> energyCapability = LazyOptional.of(() -> energyStorage);
+    private LazyOptional<IEnergyStorage> energyCapability = LazyOptional.of(() -> energyStorage);
 
     public TransmutationGeneratorBlockEntity(BlockPos pos, BlockState state) {
         super(ModContent.TRANSMUTATION_GENERATOR_ENTITY.get(), pos, state);
@@ -248,6 +248,12 @@ public final class TransmutationGeneratorBlockEntity extends BlockEntity {
     public void invalidateCaps() {
         super.invalidateCaps();
         energyCapability.invalidate();
+    }
+
+    @Override
+    public void reviveCaps() {
+        super.reviveCaps();
+        energyCapability = LazyOptional.of(() -> energyStorage);
     }
 
     @Override
