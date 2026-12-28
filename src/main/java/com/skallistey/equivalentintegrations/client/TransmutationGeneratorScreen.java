@@ -22,13 +22,13 @@ public final class TransmutationGeneratorScreen extends AbstractContainerScreen<
         super.init();
         int x = leftPos + 8;
         int y = topPos + 58;
-        addRenderableWidget(new Button(x, y, 160, 20, new TextComponent(
-                menu.getGenerator().isGenerationEnabled() ? "Disable generation" : "Enable generation"),
+        addRenderableWidget(new Button(x, y, 160, 20, new TranslatableComponent(
+                menu.getGenerator().isGenerationEnabled() ? "gui.equivalentintegrations.generator.disable" : "gui.equivalentintegrations.generator.enable"),
                 button -> {
                     boolean next = !menu.getGenerator().isGenerationEnabled();
                     ModNetwork.CHANNEL.sendToServer(new ToggleGeneratorPacket(
                             menu.getGenerator().getBlockPos(), next));
-                    button.setMessage(new TextComponent(next ? "Disable generation" : "Enable generation"));
+                    button.setMessage(new TranslatableComponent(next ? "gui.equivalentintegrations.generator.disable" : "gui.equivalentintegrations.generator.enable"));
                 }));
     }
 
@@ -44,9 +44,8 @@ public final class TransmutationGeneratorScreen extends AbstractContainerScreen<
     @Override
     protected void renderLabels(PoseStack pose, int mouseX, int mouseY) {
         font.draw(pose, title, 8, 6, 0x404040);
-        font.draw(pose, "FE: " + menu.getGenerator().getStoredEnergy()
-                + " / " + Math.max(2000, menu.getGenerator().getPowerPerTick() * 200), 8, 20, 0x202020);
-        font.draw(pose, "Generation: " + menu.getGenerator().getPowerPerTick() + " FE/t", 8, 33, 0x202020);
-        font.draw(pose, new TextComponent("Inventory"), 8, imageHeight - 94, 0x404040);
+        font.draw(pose, new TranslatableComponent("gui.equivalentintegrations.generator.energy", menu.getGenerator().getStoredEnergy(), Math.max(2000, menu.getGenerator().getPowerPerTick() * 200)), 8, 20, 0x202020);
+        font.draw(pose, new TranslatableComponent("gui.equivalentintegrations.generator.rate", menu.getGenerator().getPowerPerTick()), 8, 33, 0x202020);
+        font.draw(pose, new TranslatableComponent("container.inventory"), 8, imageHeight - 94, 0x404040);
     }
 }
