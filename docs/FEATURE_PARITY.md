@@ -24,7 +24,7 @@ Statuses:
 | Soulbound Talisman | `item/SoulboundTalisman.java`, item model/recipe/texture | CONFIRMED / AUDIT_PENDING | Preserve UUID/name binding, unbound interaction and invalid-owner rules. |
 | Alchemical Algorithms | `item/AlchemicalAlgorithms.java`, recipe/model/texture | CONFIRMED / AUDIT_PENDING | Trace and preserve exact machine effect. |
 | Efficiency Catalyst | `item/EfficiencyCatalyst.java`, recipe/model/texture | CONFIRMED / AUDIT_PENDING | Preserve stack limit and all machine efficiency tiers/effects. |
-| Conjuration Assembler item | `item/ConjurationAssembler.java`, container, GUI, renderer and 0–15/active model assets | CONFIRMED / AUDIT_PENDING | Preserve all filter/owner state, custom UI and model states. |
+| Conjuration Assembler item | `item/ConjurationAssembler.java`, container, GUI, renderer and 0–15/active model assets | CONFIRMED / AUDIT_PENDING | Preserve owner-bound filtered EMC conversion on block placement and matching pickup capture, ghost-slot GUI, 16 colors and animated model; harden menu validation and make conversion transactional. |
 | Debug Test Items | `item/TestItem.java`, `ModItems.java`, config gate | CONFIRMED / AUDIT_PENDING | Keep disabled by default; preserve debug-only behavior only if still useful. |
 | Builder Bag assets | `models/item/builder_bag.json`, texture | CONFIRMED / AUDIT_PENDING | Determine whether this is a legacy/unused asset or registered gameplay item before deciding parity scope. |
 
@@ -47,7 +47,7 @@ Statuses:
 | Chamber container/screen | Chamber Container and ContainerGui | CONFIRMED / AUDIT_PENDING | Extract exact slots, buttons, modes, tooltips and server validation. |
 | Disassembler screen | Shared chamber GUI code plus dedicated GUI texture | CONFIRMED / AUDIT_PENDING | Verify distinct layout and mode behavior. |
 | Generator container/screen | Generator Container and ContainerGui | CONFIRMED / AUDIT_PENDING | Preserve controls, FE/EMC display and server-authoritative updates. |
-| Assembler container/screen | Assembler Container and ContainerGui | CONFIRMED / AUDIT_PENDING | Preserve filtering and item configuration workflow. |
+| Assembler container/screen | Assembler Container and ContainerGui | CONFIRMED / AUDIT_PENDING | Preserve the single ghost filter slot, 16-color selector, protected held-item slot; add server-side held-item/owner/slot validation (legacy canInteractWith always returns true). |
 | Network messages | `network/CtoSMessage.java`, `ItemConfigMessage.java`, `PacketHandlerServer.java` | CONFIRMED / AUDIT_PENDING | Port packets with server-side ownership, dimension, loaded-position, distance, slot and value validation (the old handler does not enforce these checks). |
 | Persistent offline EMC | `OfflineEMCWorldData.java`, manager | CONFIRMED / AUDIT_PENDING | Preserve across logout, restart and login. |
 | Cleanup command | `command/CleanupCommand.java` | CONFIRMED / AUDIT_PENDING | Determine exact cleanup scope and permission level. |
