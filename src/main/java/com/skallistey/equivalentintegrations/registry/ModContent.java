@@ -6,6 +6,7 @@ import com.skallistey.equivalentintegrations.block.TransmutationGeneratorBlockEn
 import com.skallistey.equivalentintegrations.block.TransmutationMachineBlock;
 import com.skallistey.equivalentintegrations.block.TransmutationMachineBlockEntity;
 import com.skallistey.equivalentintegrations.item.AlchemicalAlgorithmsItem;
+import com.skallistey.equivalentintegrations.item.ConjurationAssemblerItem;
 import com.skallistey.equivalentintegrations.item.EfficiencyCatalystItem;
 import com.skallistey.equivalentintegrations.item.SoulboundTalismanItem;
 import net.minecraft.world.item.BlockItem;
@@ -40,6 +41,8 @@ public final class ModContent {
             "alchemical_algorithms", () -> new AlchemicalAlgorithmsItem(new Item.Properties()));
     public static final RegistryObject<Item> EFFICIENCY_CATALYST = ITEMS.register(
             "efficiency_catalyst", () -> new EfficiencyCatalystItem(new Item.Properties()));
+    public static final RegistryObject<Item> CONJURATION_ASSEMBLER = ITEMS.register(
+            "conjuration_assembler", () -> new ConjurationAssemblerItem(new Item.Properties()));
 
     public static final RegistryObject<Item> TRANSMUTATION_CHAMBER_ITEM = ITEMS.register(
             "transmutation_chamber", () -> new BlockItem(TRANSMUTATION_CHAMBER.get(), new Item.Properties()));
