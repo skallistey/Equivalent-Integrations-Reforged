@@ -1,8 +1,13 @@
 package com.skallistey.equivalentintegrations.item;
 
 import java.util.UUID;
+import java.math.BigInteger;
 import javax.annotation.Nullable;
 import com.skallistey.equivalentintegrations.emc.ProjectEEmcAdapter;
+import com.skallistey.equivalentintegrations.emc.EmcService;
+import moze_intel.projecte.api.ItemInfo;
+import moze_intel.projecte.api.ProjectEAPI;
+import moze_intel.projecte.api.capabilities.IKnowledgeProvider;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.TranslatableComponent;
@@ -11,6 +16,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraftforge.network.NetworkHooks;
 import com.skallistey.equivalentintegrations.menu.ConjurationAssemblerMenu;
 import net.minecraft.world.InteractionResultHolder;
@@ -39,10 +45,67 @@ public final class ConjurationAssemblerItem extends Item {
     @Override
     public InteractionResult useOn(UseOnContext context) {
         Player player = context.getPlayer();
-        if (player == null || !player.isCrouching()) return InteractionResult.PASS;
-        ItemStack stack = context.getItemInHand();
-        bindOrOpen(context.getLevel(), player, context.getHand(), stack);
-        return InteractionResult.sidedSuccess(context.getLevel().isClientSide);
+        if (player == null) return InteractionResult.PASS;
+        ItemStack assembler = context.getItemInHand();
+        if (player.isCrouching()) {
+            return bindOrOpen(context.getLevel(), player, context.getHand(), assembler).getResult();
+        }
+        UUID owner = getOwner(assembler);
+        if (owner == null || !owner.equals(player.getUUID())) return InteractionResult.FAIL;
+
+        ItemStack filter = getFilter(assembler);
+        if (filter.isEmpty() || filter.hasTag() || filter.isDamaged()) return InteractionResult.PASS;
+        Level level = context.getLevel();
+        if (level.isClientSide) return InteractionResult.SUCCESS;
+        if (!(player instanceof ServerPlayer serverPlayer)) return InteractionResult.PASS;
+
+        ItemStack singleFilter = filter.copy();
+        singleFilter.setCount(1);
+        ItemInfo persistentInfo = ProjectEEmcAdapter.getPersistentInfo(singleFilter);
+        IKnowledgeProvider knowledge = ProjectEAPI.getTransmutationProxy().getKnowledgeProviderFor(owner);
+        if (!knowledge.hasKnowledge(persistentInfo)) return InteractionResult.FAIL;
+
+        long unitValue = ProjectEEmcAdapter.getValue(singleFilter);
+        if (unitValue <= 0) return InteractionResult.FAIL;
+        BigInteger unitCost = BigInteger.valueOf(unitValue);
+        BigInteger balance = EmcService.getBalance(serverPlayer.getServer(), owner);
+        int offeredCount = balance.divide(unitCost).min(BigInteger.valueOf(64)).intValue();
+        if (offeredCount <= 0) return InteractionResult.FAIL;
+
+        BigInteger reservedCost = unitCost.multiply(BigInteger.valueOf(offeredCount));
+        if (reservedCost.compareTo(BigInteger.valueOf(Integer.MAX_VALUE)) >= 0) {
+            reservedCost = reservedCost.add(BigInteger.valueOf(offeredCount));
+        }
+        if (!EmcService.withdraw(serverPlayer.getServer(), owner, reservedCost)) return InteractionResult.FAIL;
+
+        ItemStack originalHand = player.getItemInHand(context.getHand());
+        ItemStack offered = filter.copy();
+        offered.setCount(offeredCount);
+        InteractionResult blockResult = InteractionResult.PASS;
+        int usedCount = 0;
+        try {
+            player.setItemInHand(context.getHand(), offered);
+            BlockHitResult hit = context.getHitResult();
+            blockResult = level.getBlockState(context.getClickedPos())
+                    .use(level, player, context.getHand(), hit);
+            ItemStack afterUse = player.getItemInHand(context.getHand());
+            int remaining = afterUse.isEmpty() ? 0 : afterUse.getCount();
+            usedCount = Math.max(0, Math.min(offeredCount, offeredCount - remaining));
+        } finally {
+            player.setItemInHand(context.getHand(), originalHand);
+            player.getInventory().setChanged();
+        }
+
+        BigInteger usedCost = unitCost.multiply(BigInteger.valueOf(usedCount));
+        if (usedCost.compareTo(BigInteger.valueOf(Integer.MAX_VALUE)) >= 0) {
+            usedCost = usedCost.add(BigInteger.valueOf(usedCount));
+        }
+        BigInteger refund = reservedCost.subtract(usedCost).max(BigInteger.ZERO);
+        if (refund.signum() > 0) EmcService.deposit(serverPlayer.getServer(), owner, refund);
+
+        if (usedCount > 0) return blockResult.consumesAction()
+                ? blockResult : InteractionResult.sidedSuccess(false);
+        return blockResult;
     }
 
     private InteractionResultHolder<ItemStack> bindOrOpen(Level level, Player player,
