@@ -25,7 +25,7 @@ Statuses:
 | Soulbound Talisman | `item/SoulboundTalisman.java`, item model/recipe/texture | PARTIAL | Registered, stack-limited and binds UUID/name on right-click; machine slots accept only bound talismans. Tooltip and complete original invalid-owner behavior remain. |
 | Alchemical Algorithms | `item/AlchemicalAlgorithms.java`, recipe/model/texture | PARTIAL | Registered, stack-limited, recipe and model added; knowledge-learning integration remains. |
 | Efficiency Catalyst | `item/EfficiencyCatalyst.java`, recipe/model/texture | PARTIAL | Registered with stack limit 4, recipe/model added; generator tiers are implemented. Chamber thresholds still need to be connected to EMC transactions. |
-| Conjuration Assembler item | `item/ConjurationAssembler.java`, container, GUI, renderer and 0–15/active model assets | PARTIAL | Registered, owner binding/filter/color metadata helpers added. Owner-bound filtered EMC conversion, ghost-slot GUI, 16-color selector and matching pickup capture remain. |
+| Conjuration Assembler item | `item/ConjurationAssembler.java`, container, GUI, renderer and 0–15/active model assets | PARTIAL | Owner binding, filter GUI, 16-color selector/model overrides, transactional block-use EMC conversion and matching dropped-item capture are implemented. Original active/inactive rendering and gameplay verification remain. |
 | Debug Test Items | `item/TestItem.java`, `ModItems.java`, config gate | CONFIRMED / AUDIT_PENDING | Keep disabled by default; preserve debug-only behavior only if still useful. |
 | Builder Bag assets | `models/item/builder_bag.json`, texture | CONFIRMED / AUDIT_PENDING | Determine whether this is a legacy/unused asset or registered gameplay item before deciding parity scope. |
 
@@ -36,8 +36,8 @@ Statuses:
 | Managed EMC owner abstraction | `impl/ManagedEMCManager.java`, `OfflineEMCWorldData.java`, Technical Details | CONFIRMED / AUDIT_PENDING | Safe online/offline balance handling and login reconciliation. |
 | EMC change event | `api/events/EMCChangedEvent.java` | CONFIRMED | Preserve event-driven invalidation/updates. |
 | ProjectE adapter | `integrations/projecte/ProjectEWrapper.java`, `DummyKnowledgeProvider.java`; ProjectE `mc1.18.x` API sources | PARTIAL | Item valuation and BigInteger online/offline EMC balance services are implemented. Knowledge mutation/events, cache invalidation and transaction tests remain. |
-| Virtual EMC inventory | `storage/EMCInventory.java`, `EMCItemHandler.java` | CONFIRMED / AUDIT_PENDING | Preserve known-item listing and EMC-priced extraction/insertion; normal Chamber imports/exports, Disassembler imports only. |
-| Slotless automation handler | `storage/SlotlessEMCItemHandler.java`, CommonCapabilities adapter | CONFIRMED / AUDIT_PENDING | Verify exact optional capability behavior and automation compatibility. |
+| Virtual EMC inventory | `storage/EMCInventory.java`, `EMCItemHandler.java` | PARTIAL | Implemented a ProjectE-backed sided item handler with 64 compatibility slots, known/affordable item listing, EMC-priced insert/extract, online learning, NBT/damage filters, catalyst costs and knowledge/remap invalidation. Needs full automation/gameplay parity testing and exact cache behavior verification. |
+| Slotless automation handler | `storage/SlotlessEMCItemHandler.java`, CommonCapabilities adapter | PORT_PENDING | Still needs the original slotless compatibility handler and optional CommonCapabilities integration. |
 | Real machine inventory | `TransmutationTileEntityBase.java`, machine stack handlers | CONFIRMED / AUDIT_PENDING | Keep owner talisman/upgrades separate from virtual external inventory. |
 | Item/NBT/damage matching | `util/ItemStackUtils.java`, EMC/storage code | AUDIT_PENDING | Preserve equivalence rules and avoid accidental NBT/durability merging. |
 
@@ -48,12 +48,12 @@ Statuses:
 | Chamber container/screen | Chamber Container and ContainerGui | CONFIRMED / AUDIT_PENDING | Extract exact slots, buttons, modes, tooltips and server validation. |
 | Disassembler screen | Shared chamber GUI code plus dedicated GUI texture | CONFIRMED / AUDIT_PENDING | Verify distinct layout and mode behavior. |
 | Generator container/screen | Generator Container and ContainerGui | CONFIRMED / AUDIT_PENDING | Preserve controls, FE/EMC display and server-authoritative updates. |
-| Assembler container/screen | Assembler Container and ContainerGui | CONFIRMED / AUDIT_PENDING | Preserve the single ghost filter slot, 16-color selector, protected held-item slot; add server-side held-item/owner/slot validation (legacy canInteractWith always returns true). |
+| Assembler container/screen | Assembler Container and ContainerGui | PARTIAL | Ghost filter slot, protected held-item slot, 16-color selector and server validation are implemented. Compare exact upstream layout/tooltips and verify color rendering in-game. |
 | Network messages | `network/CtoSMessage.java`, `ItemConfigMessage.java`, `PacketHandlerServer.java` | CONFIRMED / AUDIT_PENDING | Port packets with server-side ownership, dimension, loaded-position, distance, slot and value validation (the old handler does not enforce these checks). |
 | Persistent offline EMC | `OfflineEMCWorldData.java`, manager | CONFIRMED / AUDIT_PENDING | Preserve across logout, restart and login. |
 | Cleanup command | `command/CleanupCommand.java` | CONFIRMED / AUDIT_PENDING | Determine exact cleanup scope and permission level. |
 | Cache dump command | `command/DumpCacheCommand.java` | CONFIRMED / AUDIT_PENDING | Preserve diagnostics or replace with equivalent admin tooling. |
-| Config values | `ModConfig.java` | CONFIRMED | Preserve defaults and constraints: generator multiplier 1.0 (0.01–100), max exposed stack 1,000,000 (min 64), expose invalid talisman false, expose dummy test items false. |
+| Config values | `ModConfig.java` | PARTIAL | Common config now exposes the upstream defaults/ranges for generator multiplier, maximum virtual stack size and visibility toggles. Verify every setting's runtime effect and complete remaining config parity. |
 
 ## Compatibility integrations
 
