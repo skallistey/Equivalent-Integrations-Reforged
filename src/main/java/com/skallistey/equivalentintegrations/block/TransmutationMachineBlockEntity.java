@@ -2,15 +2,22 @@ package com.skallistey.equivalentintegrations.block;
 
 import java.util.Objects;
 import java.util.UUID;
+import java.math.BigInteger;
 import javax.annotation.Nullable;
 import com.skallistey.equivalentintegrations.registry.ModContent;
+import com.skallistey.equivalentintegrations.emc.VirtualEmcItemHandler;
 import com.skallistey.equivalentintegrations.item.SoulboundTalismanItem;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.items.ItemStackHandler;
+import net.minecraftforge.items.IItemHandler;
+import net.minecraftforge.items.CapabilityItemHandler;
+import net.minecraftforge.common.util.LazyOptional;
+import net.minecraftforge.common.capabilities.Capability;
 
 /** Persistent inventory and owner identity shared by the Chamber and Disassembler. */
 public final class TransmutationMachineBlockEntity extends BlockEntity {
@@ -18,6 +25,8 @@ public final class TransmutationMachineBlockEntity extends BlockEntity {
     private UUID owner;
     private boolean forbidNbt;
     private boolean forbidDamaged;
+    private VirtualEmcItemHandler virtualHandler;
+    private LazyOptional<IItemHandler> virtualCapability = LazyOptional.empty();
 
     private final ItemStackHandler inventory = new ItemStackHandler(3) {
         @Override
@@ -68,11 +77,43 @@ public final class TransmutationMachineBlockEntity extends BlockEntity {
     }
 
     private void sync() {
+        if (virtualHandler != null) virtualHandler.invalidateKnowledge();
         if (level != null) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
+    }
+
+    public int getEfficiencyThreshold() {
+        int catalystCount = inventory.getStackInSlot(2).getCount();
+        if (catalystCount > 3) return Integer.MAX_VALUE;
+        return (int) (10 * Math.pow(10, catalystCount));
+    }
+
+    @Override
+    public <T> LazyOptional<T> getCapability(Capability<T> capability, @Nullable Direction side) {
+        if (capability == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY) {
+            if (side == null) return LazyOptional.of(() -> inventory).cast();
+            if (owner == null) return LazyOptional.empty();
+            if (virtualHandler == null) {
+                virtualHandler = new VirtualEmcItemHandler(this, owner);
+                virtualCapability = LazyOptional.of(() -> virtualHandler);
+            }
+            return virtualCapability.cast();
+        }
+        return super.getCapability(capability, side);
+    }
+
+    @Override
+    public void invalidateCaps() {
+        super.invalidateCaps();
+        if (virtualHandler != null) virtualHandler.close();
+        virtualCapability.invalidate();
     }
 
     public void setOwner(@Nullable UUID playerId) {
         if (!Objects.equals(owner, playerId)) {
+            if (virtualHandler != null) virtualHandler.close();
+            virtualHandler = null;
+            virtualCapability.invalidate();
+            virtualCapability = LazyOptional.empty();
             owner = playerId;
             setChanged();
             if (level != null) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
