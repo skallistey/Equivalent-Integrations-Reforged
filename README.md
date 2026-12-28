@@ -14,7 +14,9 @@ The goal is a faithful, full-featured port: preserve the original gameplay, EMC 
 
 ## Project status
 
-**Stage:** source audit and port planning.
+**Stage:** initial Forge 1.18.2 project scaffold committed; gameplay port has not started yet.
+
+Build baseline: Minecraft 1.18.2, Forge 40.3.0, Java 17, ProjectE 1.18.2-PE1.0.2. See [build baseline](docs/BUILD_BASELINE.md) and [feature parity checklist](docs/FEATURE_PARITY.md).
 
 No gameplay implementation has been declared complete yet. See:
 
