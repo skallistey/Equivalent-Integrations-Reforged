@@ -1,4 +1,12 @@
 {
   "message.equivalentintegrations.machine.not_owner": "Эта машина привязана к другому игроку.",
   "message.equivalentintegrations.machine.gui_not_ready": "Интерфейс машины пока не готов."
+,
+  "block.equivalentintegrations.transmutation_chamber": "Камера трансмутации",
+  "block.equivalentintegrations.transmutation_disassembler": "Разборщик трансмутации",
+  "block.equivalentintegrations.transmutation_generator": "Генератор трансмутации",
+  "item.equivalentintegrations.soulbound_talisman": "Талисман привязки",
+  "item.equivalentintegrations.alchemical_algorithms": "Алхимические алгоритмы",
+  "item.equivalentintegrations.efficiency_catalyst": "Катализатор эффективности",
+  "item.equivalentintegrations.conjuration_assembler": "Сборщик призыва"
 }
