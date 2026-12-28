@@ -16,7 +16,7 @@ Deliver a faithful, full-featured port of upstream Equivalent Integrations from 
 
 **Exit criteria:** a feature matrix and dependency/API migration map with no unexplained upstream packages or assets.
 
-## Phase 1 — Repository and build foundation (scaffold committed; validation pending)
+## Phase 1 — Repository and build foundation (scaffold committed; CI build passed)
 
 Selected baseline: Minecraft 1.18.2, Forge 40.3.0, Java 17, ProjectE 1.18.2-PE1.0.2 (CurseForge file 4860857). ProjectE's own 1.18.x source declares Forge 40.1.16 as its minimum; Forge 40.3.0 is a later 1.18.2 recommended build. Match ForgeGradle/Gradle wrapper versions to the official Forge 40.3.0 MDK template.
 
@@ -26,15 +26,15 @@ Selected baseline: Minecraft 1.18.2, Forge 40.3.0, Java 17, ProjectE 1.18.2-PE1.
 - [x] Create initial mod entry point, deferred registries, resources and metadata.
 - [ ] Add config and complete run configurations as gameplay systems are introduced.
 - [x] Add GitHub Actions build workflow.
-- [ ] Obtain first successful CI compile and fix any ForgeGradle/MDK integration issues.
+- [x] Obtain first successful CI compile and fix any ForgeGradle/MDK integration issues (initial scaffold build passed; EMC integration build is running separately).
 - [ ] Confirm clean client and dedicated-server development launches.
 
-## Phase 2 — Core EMC compatibility layer
+## Phase 2 — Core EMC compatibility layer (initial implementation committed; validation pending)
 
-- [ ] Implement ProjectE API adapter for EMC values, knowledge lookup/mutation, and synchronization.
-- [ ] Reimplement the upstream managed EMC abstraction for online and offline owners using supported APIs and persistent server data.
+- [ ] Implement ProjectE API adapter for EMC item values and knowledge lookup; balance access/mutation/sync is implemented in `emc/EmcService.java`.
+- [x] Reimplement the managed EMC balance abstraction for online and offline owners using ProjectE's mutable online provider and persistent offline SavedData shadow.
 - [ ] Preserve EMC change notifications and cache invalidation behavior.
-- [ ] Make EMC extraction/insertion atomic and safe against concurrent machine operations.
+- [x] Confine EMC balance operations to the logical server thread and make each deposit/withdraw operation synchronous; machine-level transaction tests remain pending.
 - [ ] Define behavior for ProjectE remaps, NBT-sensitive items, damaged items, and unavailable/invalid owners.
 
 **Exit criteria:** automated tests or reproducible server tests prove no EMC duplication/loss across concurrent operations, logout/login, and restart.
