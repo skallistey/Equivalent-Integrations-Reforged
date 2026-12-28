@@ -24,8 +24,12 @@ public final class TransmutationGeneratorScreen extends AbstractContainerScreen<
         int y = topPos + 58;
         addRenderableWidget(new Button(x, y, 160, 20, new TextComponent(
                 menu.getGenerator().isGenerationEnabled() ? "Disable generation" : "Enable generation"),
-                button -> ModNetwork.CHANNEL.sendToServer(new ToggleGeneratorPacket(
-                        menu.getGenerator().getBlockPos(), !menu.getGenerator().isGenerationEnabled()))));
+                button -> {
+                    boolean next = !menu.getGenerator().isGenerationEnabled();
+                    ModNetwork.CHANNEL.sendToServer(new ToggleGeneratorPacket(
+                            menu.getGenerator().getBlockPos(), next));
+                    button.setMessage(new TextComponent(next ? "Disable generation" : "Enable generation"));
+                }));
     }
 
     @Override
