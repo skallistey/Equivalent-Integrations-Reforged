@@ -141,7 +141,7 @@ public final class TransmutationGeneratorBlockEntity extends BlockEntity {
         int ticksCompleted = 21 - ticksRemaining;
         BigInteger targetSpent = emcBatch.multiply(BigInteger.valueOf(ticksCompleted))
                 .add(BigInteger.valueOf(19)).divide(BigInteger.valueOf(20));
-        BigInteger thisTickCost = targetSpent.subtract(emcSpent);
+        targetSpent.subtract(emcSpent); // Charge the proportional part of this batch for the completed tick.
         emcSpent = targetSpent;
         ticksRemaining--;
 
