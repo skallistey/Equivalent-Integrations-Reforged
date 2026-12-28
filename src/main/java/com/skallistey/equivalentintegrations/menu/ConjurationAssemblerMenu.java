@@ -71,9 +71,9 @@ public final class ConjurationAssemblerMenu extends AbstractContainerMenu {
 
     @Override
     public boolean stillValid(Player player) {
+        if (assemblerSlot < 0 || assemblerSlot >= playerInventory.getContainerSize()) return false;
         ItemStack stack = playerInventory.getItem(assemblerSlot);
-        return assemblerSlot >= 0 && assemblerSlot < playerInventory.getContainerSize()
-                && stack.getItem() == ModContent.CONJURATION_ASSEMBLER.get()
+        return stack.getItem() == ModContent.CONJURATION_ASSEMBLER.get()
                 && ConjurationAssemblerItem.isOwnedBy(stack, player.getUUID());
     }
 }
