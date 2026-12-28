@@ -6,7 +6,7 @@ import com.skallistey.equivalentintegrations.menu.ConjurationAssemblerMenu;
 import com.skallistey.equivalentintegrations.network.ClearAssemblerFilterPacket;
 import com.skallistey.equivalentintegrations.network.ModNetwork;
 import com.skallistey.equivalentintegrations.network.SetAssemblerColorPacket;
-import net.minecraft.client.gui.components.AbstractWidget;
+import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.TranslatableComponent;
@@ -60,21 +60,17 @@ public final class ConjurationAssemblerScreen extends AbstractContainerScreen<Co
         return super.mouseClicked(mouseX, mouseY, button);
     }
 
-    private final class ColorButton extends AbstractWidget {
+    private final class ColorButton extends Button {
         private final int color;
 
         ColorButton(int x, int y, int color) {
-            super(x, y, 12, 12, new TextComponent(""));
+            super(x, y, 12, 12, new TextComponent(""),
+                    button -> ModNetwork.CHANNEL.sendToServer(new SetAssemblerColorPacket(menu.getAssemblerSlot(), color)));
             this.color = color;
         }
 
         @Override
-        public void onClick(double mouseX, double mouseY) {
-            ModNetwork.CHANNEL.sendToServer(new SetAssemblerColorPacket(menu.getAssemblerSlot(), color));
-        }
-
-        @Override
-        protected void renderButton(PoseStack pose, int mouseX, int mouseY, float partialTick) {
+        public void renderButton(PoseStack pose, int mouseX, int mouseY, float partialTick) {
             RenderSystem.setShaderTexture(0, TEXTURE);
             RenderSystem.setShaderColor(1F, 1F, 1F, 1F);
             int sourceX = (color % 4) * 24;
