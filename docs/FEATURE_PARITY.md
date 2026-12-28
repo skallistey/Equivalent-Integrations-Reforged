@@ -48,7 +48,7 @@ Statuses:
 | Disassembler screen | Shared chamber GUI code plus dedicated GUI texture | CONFIRMED / AUDIT_PENDING | Verify distinct layout and mode behavior. |
 | Generator container/screen | Generator Container and ContainerGui | CONFIRMED / AUDIT_PENDING | Preserve controls, FE/EMC display and server-authoritative updates. |
 | Assembler container/screen | Assembler Container and ContainerGui | CONFIRMED / AUDIT_PENDING | Preserve filtering and item configuration workflow. |
-| Network messages | `network/CtoSMessage.java`, `ItemConfigMessage.java`, `PacketHandlerServer.java` | CONFIRMED / AUDIT_PENDING | Port packets with server-side ownership, distance, slot and value validation. |
+| Network messages | `network/CtoSMessage.java`, `ItemConfigMessage.java`, `PacketHandlerServer.java` | CONFIRMED / AUDIT_PENDING | Port packets with server-side ownership, dimension, loaded-position, distance, slot and value validation (the old handler does not enforce these checks). |
 | Persistent offline EMC | `OfflineEMCWorldData.java`, manager | CONFIRMED / AUDIT_PENDING | Preserve across logout, restart and login. |
 | Cleanup command | `command/CleanupCommand.java` | CONFIRMED / AUDIT_PENDING | Determine exact cleanup scope and permission level. |
 | Cache dump command | `command/DumpCacheCommand.java` | CONFIRMED / AUDIT_PENDING | Preserve diagnostics or replace with equivalent admin tooling. |
