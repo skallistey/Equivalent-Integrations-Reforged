@@ -16,14 +16,17 @@ Deliver a faithful, full-featured port of upstream Equivalent Integrations from 
 
 **Exit criteria:** a feature matrix and dependency/API migration map with no unexplained upstream packages or assets.
 
-## Phase 1 — Repository and build foundation (next implementation phase)
+## Phase 1 — Repository and build foundation (scaffold committed; validation pending)
 
 Selected baseline: Minecraft 1.18.2, Forge 40.3.0, Java 17, ProjectE 1.18.2-PE1.0.2 (CurseForge file 4860857). ProjectE's own 1.18.x source declares Forge 40.1.16 as its minimum; Forge 40.3.0 is a later 1.18.2 recommended build. Match ForgeGradle/Gradle wrapper versions to the official Forge 40.3.0 MDK template.
 
-- [ ] Establish Gradle wrapper and ForgeGradle setup for Minecraft 1.18.2 / Java 17 using the official Forge 40.3.0 MDK template.
+- [x] Establish ForgeGradle build configuration for Minecraft 1.18.2 / Java 17.
+- [ ] Generate and commit the Gradle wrapper from the official Forge 40.3.0 MDK template.
 - [x] Select and document the Forge and ProjectE baseline; final MDK template pins are part of scaffold creation.
-- [ ] Create mod entry point, registries, resources, metadata, config, and run configurations.
-- [ ] Add CI build workflow for compile and test validation.
+- [x] Create initial mod entry point, deferred registries, resources and metadata.
+- [ ] Add config and complete run configurations as gameplay systems are introduced.
+- [x] Add GitHub Actions build workflow.
+- [ ] Obtain first successful CI compile and fix any ForgeGradle/MDK integration issues.
 - [ ] Confirm clean client and dedicated-server development launches.
 
 ## Phase 2 — Core EMC compatibility layer
