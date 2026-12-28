@@ -2,7 +2,7 @@ package com.skallistey.equivalentintegrations.block;
 
 import com.skallistey.equivalentintegrations.registry.ModContent;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -52,10 +52,10 @@ public final class TransmutationMachineBlock extends BaseEntityBlock {
         if (level.isClientSide) return InteractionResult.SUCCESS;
         if (level.getBlockEntity(pos) instanceof TransmutationMachineBlockEntity machine) {
             if (!machine.canAccess(player.getUUID())) {
-                player.displayClientMessage(Component.translatable("message.equivalentintegrations.machine.not_owner"), true);
+                player.displayClientMessage(new TranslatableComponent("message.equivalentintegrations.machine.not_owner"), true);
                 return InteractionResult.CONSUME;
             }
-            player.displayClientMessage(Component.translatable("message.equivalentintegrations.machine.gui_not_ready"), true);
+            player.displayClientMessage(new TranslatableComponent("message.equivalentintegrations.machine.gui_not_ready"), true);
             return InteractionResult.CONSUME;
         }
         return InteractionResult.PASS;
