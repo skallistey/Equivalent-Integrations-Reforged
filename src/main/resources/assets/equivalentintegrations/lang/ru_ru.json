@@ -27,9 +27,9 @@
 ,
   "container.equivalentintegrations.transmutation_chamber": "Камера трансмутации",
   "container.equivalentintegrations.transmutation_disassembler": "Разборщик трансмутации",
-  "container.equivalentintegrations.transmutation_generator": "Генератор трансмутации"
+  "container.equivalentintegrations.transmutation_generator": "Генератор трансмутации",
   "gui.equivalentintegrations.forbid_nbt": "Запретить предметы с NBT-данными",
-  "gui.equivalentintegrations.forbid_damaged": "Запретить повреждённые предметы"
+  "gui.equivalentintegrations.forbid_damaged": "Запретить повреждённые предметы",
   "gui.equivalentintegrations.efficiency_threshold": "Порог: %s",
   "gui.equivalentintegrations.efficiency_unlimited": "Неограниченно"
 }
