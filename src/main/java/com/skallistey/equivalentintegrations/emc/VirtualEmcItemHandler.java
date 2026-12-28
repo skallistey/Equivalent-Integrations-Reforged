@@ -12,14 +12,12 @@ import java.util.UUID;
 import moze_intel.projecte.api.ItemInfo;
 import moze_intel.projecte.api.ProjectEAPI;
 import moze_intel.projecte.api.capabilities.IKnowledgeProvider;
-import moze_intel.projecte.api.event.PlayerAttemptLearnEvent;
 import moze_intel.projecte.gameObjs.container.inventory.TransmutationInventory;
 import moze_intel.projecte.utils.EMCHelper;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.registries.ForgeRegistries;
 import com.skallistey.equivalentintegrations.block.TransmutationMachineBlock;
@@ -167,11 +165,9 @@ public final class VirtualEmcItemHandler implements IItemHandler {
         BigInteger credit = BigInteger.valueOf(sellValue).multiply(BigInteger.valueOf(stack.getCount()));
 
         if (simulate) {
-            if (!known) {
-                PlayerAttemptLearnEvent event = new PlayerAttemptLearnEvent(player,
-                        ItemInfo.fromStack(single), persistent);
-                if (MinecraftForge.EVENT_BUS.post(event)) return stack;
-            }
+            // The Transmutation Table's consume slot accepts EMC-valued items
+            // even when a learn event is cancelled; the event only controls
+            // knowledge acquisition, not whether the item can be burned.
             return ItemStack.EMPTY;
         }
 
