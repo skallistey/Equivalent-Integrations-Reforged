@@ -31,7 +31,7 @@ Selected baseline: Minecraft 1.18.2, Forge 40.3.0, Java 17, ProjectE 1.18.2-PE1.
 
 ## Phase 2 — Core EMC compatibility layer (initial implementation committed; validation pending)
 
-- [ ] Implement ProjectE API adapter for EMC item values and knowledge lookup; balance access/mutation/sync is implemented in `emc/EmcService.java`.
+- [x] Implement ProjectE API adapter for EMC item values (`emc/ProjectEEmcAdapter.java`); knowledge lookup/mutation is still pending. Balance access/mutation/sync is implemented in `emc/EmcService.java`.
 - [x] Reimplement the managed EMC balance abstraction for online and offline owners using ProjectE's mutable online provider and persistent offline SavedData shadow.
 - [ ] Preserve EMC change notifications and cache invalidation behavior.
 - [x] Confine EMC balance operations to the logical server thread and make each deposit/withdraw operation synchronous; machine-level transaction tests remain pending.
