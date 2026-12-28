@@ -64,7 +64,7 @@ dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
 
     // ProjectE API is a separate compile-time artifact; the main jar is the runtime mod.
-    compileOnly fg.deobf("curse.maven:projecte-226410:${projecte_api_file_id}")
+    compileOnly fg.deobf("curse.maven:projecte-226410:${projecte_file_id}-api-4860860")
     implementation fg.deobf("curse.maven:projecte-226410:${projecte_file_id}")
 }
 
