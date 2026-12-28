@@ -31,9 +31,12 @@ public final class VirtualEmcItemHandler implements IItemHandler {
 
     private final TransmutationMachineBlockEntity machine;
     private final UUID owner;
-    private List<ItemInfo> knowledgeCache = new ArrayList<>();
+    private record KnowledgeEntry(ItemInfo info, long emcValue) { }
+
+    private List<KnowledgeEntry> knowledgeCache = new ArrayList<>();
+    private Set<ItemInfo> knownKnowledge = new HashSet<>();
     private boolean knowledgeDirty = true;
-    private BigInteger cachedBalance = BigInteger.valueOf(-1);
+    private BigInteger cachedBalance = BigInteger.ZERO;
 
     public VirtualEmcItemHandler(TransmutationMachineBlockEntity machine, UUID owner) {
         this.machine = machine;
@@ -62,12 +65,19 @@ public final class VirtualEmcItemHandler implements IItemHandler {
         INSTANCES.values().forEach(handlers -> handlers.forEach(VirtualEmcItemHandler::invalidateKnowledge));
     }
 
+    /** Balance changes affect affordability, not the learned-item index. */
+    public static void updateOwnerBalance(UUID owner, BigInteger balance) {
+        Set<VirtualEmcItemHandler> handlers = INSTANCES.get(owner);
+        if (handlers != null) handlers.forEach(handler -> handler.cachedBalance = balance.max(BigInteger.ZERO));
+    }
+
     public static void checkExternalBalances() {
         INSTANCES.values().forEach(handlers -> handlers.forEach(VirtualEmcItemHandler::checkExternalBalance));
     }
 
     private void checkExternalBalance() {
-        if (!balance().equals(cachedBalance)) knowledgeDirty = true;
+        BigInteger current = balance();
+        if (!current.equals(cachedBalance)) cachedBalance = current;
     }
 
     private IKnowledgeProvider provider() {
@@ -76,23 +86,25 @@ public final class VirtualEmcItemHandler implements IItemHandler {
 
     private void refreshKnowledge() {
         if (!knowledgeDirty) return;
-        BigInteger currentBalance = balance();
         knowledgeDirty = false;
-        cachedBalance = currentBalance;
-        List<ItemInfo> refreshed = new ArrayList<>();
+        cachedBalance = balance();
+        List<KnowledgeEntry> refreshed = new ArrayList<>();
+        Set<ItemInfo> refreshedKnowledge = new HashSet<>();
         for (ItemInfo info : provider().getKnowledge()) {
             ItemStack stack = info.createStack();
-            if (stack.isEmpty() || !ProjectEEmcAdapter.hasValue(stack)) continue;
-            long emcValue = ProjectEEmcAdapter.getValue(single(stack));
-            if (emcValue <= 0 || currentBalance.compareTo(BigInteger.valueOf(emcValue)) < 0) continue;
+            if (stack.isEmpty()) continue;
             if (machine.isForbidNbt() && info.hasNBT()) continue;
             if (machine.isForbidDamaged() && stack.isDamaged()) continue;
-            refreshed.add(info);
+            long emcValue = ProjectEEmcAdapter.getValue(single(stack));
+            if (emcValue <= 0) continue;
+            refreshed.add(new KnowledgeEntry(info, emcValue));
+            refreshedKnowledge.add(info);
         }
         refreshed.sort(Comparator
-                .comparing((ItemInfo info) -> ForgeRegistries.ITEMS.getKey(info.getItem()).toString())
-                .thenComparing(info -> String.valueOf(info.getNBT())));
+                .comparing((KnowledgeEntry entry) -> ForgeRegistries.ITEMS.getKey(entry.info().getItem()).toString())
+                .thenComparing(entry -> String.valueOf(entry.info().getNBT())));
         knowledgeCache = refreshed;
+        knownKnowledge = refreshedKnowledge;
     }
 
     private boolean canExport() {
@@ -124,10 +136,9 @@ public final class VirtualEmcItemHandler implements IItemHandler {
         if (!canExport()) return ItemStack.EMPTY;
         refreshKnowledge();
         if (slot < 0 || slot >= knowledgeCache.size()) return ItemStack.EMPTY;
-        ItemStack result = knowledgeCache.get(slot).createStack();
-        long value = ProjectEEmcAdapter.getValue(single(result));
-        if (value <= 0) return ItemStack.EMPTY;
-        BigInteger affordable = cachedBalance.divide(BigInteger.valueOf(value));
+        KnowledgeEntry entry = knowledgeCache.get(slot);
+        ItemStack result = entry.info().createStack();
+        BigInteger affordable = cachedBalance.divide(BigInteger.valueOf(entry.emcValue()));
         int count = affordable.min(BigInteger.valueOf(ModCommonConfig.MAXIMUM_EXPOSED_STACK_SIZE.get())).intValue();
         if (count <= 0) return ItemStack.EMPTY;
         result.setCount(count);
@@ -142,7 +153,7 @@ public final class VirtualEmcItemHandler implements IItemHandler {
         ItemStack single = single(stack);
         ItemInfo persistent = ProjectEEmcAdapter.getPersistentInfo(single);
         IKnowledgeProvider knowledge = provider();
-        boolean known = knowledge.hasKnowledge(persistent);
+        boolean known = knownKnowledge.contains(persistent) || knowledge.hasKnowledge(persistent);
         boolean canLearn = !machine.getInventory().getStackInSlot(1).isEmpty();
         MinecraftServer server = machine.getLevel() == null ? null : machine.getLevel().getServer();
         if (server == null) return stack;
@@ -184,16 +195,17 @@ public final class VirtualEmcItemHandler implements IItemHandler {
         // invalidation ticks. Rebuild affordability from ProjectE's live
         // balance before calculating the output amount, otherwise a stale
         // cache can turn a partially affordable extraction into a total failure.
-        knowledgeDirty = true;
         refreshKnowledge();
         if (slot < 0 || slot >= knowledgeCache.size()) return ItemStack.EMPTY;
 
-        ItemStack desired = knowledgeCache.get(slot).createStack();
+        ItemStack desired = knowledgeCache.get(slot).info().createStack();
         if (!allowedByMachine(desired)) return ItemStack.EMPTY;
         long value = ProjectEEmcAdapter.getValue(single(desired));
         if (value <= 0) return ItemStack.EMPTY;
 
-        BigInteger available = cachedBalance;
+        // Refresh transaction balance without rebuilding the large knowledge index.
+        BigInteger available = balance();
+        cachedBalance = available;
         // Forge IItemHandler requires each extraction result to fit within
         // the item's normal max stack size. AE2 may request a larger amount
         // and will call extractItem repeatedly (or use its simulation heuristic).
@@ -226,7 +238,8 @@ public final class VirtualEmcItemHandler implements IItemHandler {
     @Override
     public int getSlotLimit(int slot) {
         refreshKnowledge();
-        return slot >= 0 && slot < knowledgeCache.size() ? ModCommonConfig.MAXIMUM_EXPOSED_STACK_SIZE.get() : 0;
+        return slot >= 0 && slot < knowledgeCache.size() + EMPTY_COMPATIBILITY_SLOTS
+                ? ModCommonConfig.MAXIMUM_EXPOSED_STACK_SIZE.get() : 0;
     }
 
     @Override
@@ -237,7 +250,7 @@ public final class VirtualEmcItemHandler implements IItemHandler {
         }
 
         ItemInfo persistent = ProjectEEmcAdapter.getPersistentInfo(single(stack));
-        boolean known = provider().hasKnowledge(persistent);
+        boolean known = knownKnowledge.contains(persistent);
         // Match insertItem's real acceptance rules so AE2/RS do not advertise
         // unknown items as insertable when the Alchemical Algorithms are absent.
         return known || !machine.getInventory().getStackInSlot(1).isEmpty();
