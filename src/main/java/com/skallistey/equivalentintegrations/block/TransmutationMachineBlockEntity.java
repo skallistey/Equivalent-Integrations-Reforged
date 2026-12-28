@@ -27,8 +27,6 @@ public final class TransmutationMachineBlockEntity extends BlockEntity {
     private boolean forbidDamaged;
     private VirtualEmcItemHandler virtualHandler;
     private LazyOptional<IItemHandler> virtualCapability = LazyOptional.empty();
-    private LazyOptional<IItemHandler> internalCapability = LazyOptional.of(() -> inventory);
-
     private final ItemStackHandler inventory = new ItemStackHandler(3) {
         @Override
         protected void onContentsChanged(int slot) {
@@ -49,6 +47,8 @@ public final class TransmutationMachineBlockEntity extends BlockEntity {
             return false;
         }
     };
+
+    private LazyOptional<IItemHandler> internalCapability = LazyOptional.of(() -> inventory);
 
     public TransmutationMachineBlockEntity(BlockPos pos, BlockState state) {
         super(ModContent.TRANSMUTATION_MACHINE.get(), pos, state);
