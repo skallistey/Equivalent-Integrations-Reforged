@@ -9,6 +9,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraftforge.items.SlotItemHandler;
 
@@ -28,7 +29,7 @@ public final class TransmutationMachineMenu extends AbstractContainerMenu {
 
         addSlot(new SlotItemHandler(machine.getInventory(), 0, 26, 35));
         addSlot(new SlotItemHandler(machine.getInventory(), 1, 80, 35));
-        addSlot(new SlotItemHandler(machine.getInventory(), 2, 134, 35));
+        if (machine.getBlockState().getBlock() instanceof TransmutationMachineBlock block\n                && block.getKind() == TransmutationMachineBlock.MachineKind.CHAMBER) {\n            addSlot(new SlotItemHandler(machine.getInventory(), 2, 134, 35));\n        }
 
         addPlayerInventory(playerInventory);
     }
@@ -45,6 +46,25 @@ public final class TransmutationMachineMenu extends AbstractContainerMenu {
     }
 
     public TransmutationMachineBlockEntity getMachine() { return machine; }
+
+    @Override
+    public ItemStack quickMoveStack(Player player, int index) {
+        int machineSlots = machine.getBlockState().getBlock() instanceof TransmutationMachineBlock block
+                && block.getKind() == TransmutationMachineBlock.MachineKind.DISASSEMBLER ? 2 : 3;
+        if (index < 0 || index >= slots.size()) return ItemStack.EMPTY;
+        Slot slot = slots.get(index);
+        if (!slot.hasItem()) return ItemStack.EMPTY;
+        ItemStack source = slot.getItem();
+        ItemStack result = source.copy();
+        boolean moved = index < machineSlots
+                ? moveItemStackTo(source, machineSlots, slots.size(), true)
+                : moveItemStackTo(source, 0, machineSlots, false);
+        if (!moved) return ItemStack.EMPTY;
+        if (source.isEmpty()) slot.set(ItemStack.EMPTY);
+        else slot.setChanged();
+        slot.onTake(player, source);
+        return result;
+    }
 
     @Override
     public boolean stillValid(Player player) {
