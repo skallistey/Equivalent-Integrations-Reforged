@@ -1,0 +1,4 @@
+{
+  "message.equivalentintegrations.machine.not_owner": "Эта машина привязана к другому игроку.",
+  "message.equivalentintegrations.machine.gui_not_ready": "Интерфейс машины пока не готов."
+}
