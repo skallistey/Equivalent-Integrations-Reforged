@@ -10,7 +10,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraftforge.items.SlotItemHandler;
 
 public final class TransmutationMachineMenu extends AbstractContainerMenu {
@@ -27,11 +26,12 @@ public final class TransmutationMachineMenu extends AbstractContainerMenu {
         this.machine = machine;
         this.pos = machine.getBlockPos();
 
-        addSlot(new SlotItemHandler(machine.getInventory(), 0, 26, 35));
-        addSlot(new SlotItemHandler(machine.getInventory(), 1, 80, 35));
+        // Original Equivalent Integrations slot coordinates (182x154 GUI).
+        addSlot(new SlotItemHandler(machine.getInventory(), 0, 47, 32));
+        addSlot(new SlotItemHandler(machine.getInventory(), 1, 101, 32));
         if (machine.getBlockState().getBlock() instanceof TransmutationMachineBlock block
                 && block.getKind() == TransmutationMachineBlock.MachineKind.CHAMBER) {
-            addSlot(new SlotItemHandler(machine.getInventory(), 2, 134, 35));
+            addSlot(new SlotItemHandler(machine.getInventory(), 2, 119, 32));
         }
 
         addPlayerInventory(playerInventory);
@@ -40,11 +40,11 @@ public final class TransmutationMachineMenu extends AbstractContainerMenu {
     private void addPlayerInventory(Inventory inventory) {
         for (int row = 0; row < 3; row++) {
             for (int column = 0; column < 9; column++) {
-                addSlot(new Slot(inventory, column + row * 9 + 9, 8 + column * 18, 84 + row * 18));
+                addSlot(new Slot(inventory, column + row * 9 + 9, 11 + column * 18, 71 + row * 18));
             }
         }
         for (int column = 0; column < 9; column++) {
-            addSlot(new Slot(inventory, column, 8 + column * 18, 142));
+            addSlot(new Slot(inventory, column, 11 + column * 18, 129));
         }
     }
 
