@@ -16,6 +16,8 @@ import net.minecraftforge.items.ItemStackHandler;
 public final class TransmutationMachineBlockEntity extends BlockEntity {
     private static final String OWNER_TAG = "Owner";
     private UUID owner;
+    private boolean forbidNbt;
+    private boolean forbidDamaged;
 
     private final ItemStackHandler inventory = new ItemStackHandler(3) {
         @Override
@@ -46,6 +48,28 @@ public final class TransmutationMachineBlockEntity extends BlockEntity {
     @Nullable public UUID getOwner() { return owner; }
     public boolean hasOwner() { return owner != null; }
     public boolean canAccess(UUID playerId) { return owner == null || owner.equals(playerId); }
+    public boolean isForbidNbt() { return forbidNbt; }
+    public boolean isForbidDamaged() { return forbidDamaged; }
+
+    public void setForbidNbt(boolean value) {
+        if (forbidNbt != value) {
+            forbidNbt = value;
+            setChanged();
+            sync();
+        }
+    }
+
+    public void setForbidDamaged(boolean value) {
+        if (forbidDamaged != value) {
+            forbidDamaged = value;
+            setChanged();
+            sync();
+        }
+    }
+
+    private void sync() {
+        if (level != null) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
+    }
 
     public void setOwner(@Nullable UUID playerId) {
         if (!Objects.equals(owner, playerId)) {
@@ -60,6 +84,8 @@ public final class TransmutationMachineBlockEntity extends BlockEntity {
         super.saveAdditional(tag);
         tag.put("Inventory", inventory.serializeNBT());
         if (owner != null) tag.putUUID(OWNER_TAG, owner);
+        tag.putBoolean("ForbidNbt", forbidNbt);
+        tag.putBoolean("ForbidDamaged", forbidDamaged);
     }
 
     @Override
@@ -67,6 +93,8 @@ public final class TransmutationMachineBlockEntity extends BlockEntity {
         super.load(tag);
         inventory.deserializeNBT(tag.getCompound("Inventory"));
         owner = SoulboundTalismanItem.getOwner(inventory.getStackInSlot(0));
+        forbidNbt = tag.getBoolean("ForbidNbt");
+        forbidDamaged = tag.getBoolean("ForbidDamaged");
     }
 
     @Override
