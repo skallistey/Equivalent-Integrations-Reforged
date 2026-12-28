@@ -10,6 +10,8 @@ import com.skallistey.equivalentintegrations.item.ConjurationAssemblerItem;
 import com.skallistey.equivalentintegrations.item.EfficiencyCatalystItem;
 import com.skallistey.equivalentintegrations.item.SoulboundTalismanItem;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -19,6 +21,13 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
 public final class ModContent {
+    public static final CreativeModeTab CREATIVE_TAB = new CreativeModeTab("equivalentintegrations") {
+        @Override
+        public ItemStack makeIcon() {
+            return new ItemStack(TRANSMUTATION_CHAMBER_ITEM.get());
+        }
+    };
+
     public static final DeferredRegister<Block> BLOCKS =
             DeferredRegister.create(ForgeRegistries.BLOCKS, EquivalentIntegrationsReforged.MOD_ID);
     public static final DeferredRegister<Item> ITEMS =
@@ -36,13 +45,13 @@ public final class ModContent {
             "transmutation_generator", TransmutationGeneratorBlock::new);
 
     public static final RegistryObject<Item> SOULBOUND_TALISMAN = ITEMS.register(
-            "soulbound_talisman", () -> new SoulboundTalismanItem(new Item.Properties()));
+            "soulbound_talisman", () -> new SoulboundTalismanItem(new Item.Properties().tab(CREATIVE_TAB)));
     public static final RegistryObject<Item> ALCHEMICAL_ALGORITHMS = ITEMS.register(
-            "alchemical_algorithms", () -> new AlchemicalAlgorithmsItem(new Item.Properties()));
+            "alchemical_algorithms", () -> new AlchemicalAlgorithmsItem(new Item.Properties().tab(CREATIVE_TAB)));
     public static final RegistryObject<Item> EFFICIENCY_CATALYST = ITEMS.register(
-            "efficiency_catalyst", () -> new EfficiencyCatalystItem(new Item.Properties()));
+            "efficiency_catalyst", () -> new EfficiencyCatalystItem(new Item.Properties().tab(CREATIVE_TAB)));
     public static final RegistryObject<Item> CONJURATION_ASSEMBLER = ITEMS.register(
-            "conjuration_assembler", () -> new ConjurationAssemblerItem(new Item.Properties()));
+            "conjuration_assembler", () -> new ConjurationAssemblerItem(new Item.Properties().tab(CREATIVE_TAB)));
 
     public static final RegistryObject<Item> TRANSMUTATION_CHAMBER_ITEM = ITEMS.register(
             "transmutation_chamber", () -> new BlockItem(TRANSMUTATION_CHAMBER.get(), new Item.Properties()));
