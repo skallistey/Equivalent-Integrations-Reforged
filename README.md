@@ -1,35 +1,35 @@
 # Equivalent Integrations Reforged
 
-A community-maintained port of [Equivalent Integrations](https://github.com/pkmnfrk/equivalentintegrations) to **Minecraft 1.18.2 / Minecraft Forge**.
+A faithful gameplay port of [Equivalent Integrations](https://github.com/pkmnfrk/equivalentintegrations) from Minecraft 1.12.2 to **Minecraft 1.18.2 / Forge 40.3.0 / Java 17**.
 
-The goal is a faithful, full-featured port: preserve the original gameplay, EMC accounting, automation behavior, filters, ownership, GUIs, configuration, and supported integrations wherever the 1.18.2 APIs allow it.
+The objective is behavioral parity with the original, not a reimplementation that merely resembles its blocks. The upstream behavior contract is documented in [UPSTREAM_BEHAVIOR_SPEC.md](docs/UPSTREAM_BEHAVIOR_SPEC.md).
 
-## Target platform
+## Target platform and dependencies
 
-- Minecraft: 1.18.2
-- Mod loader: Minecraft Forge
-- Java: 17
-- Required gameplay dependency: ProjectE for Minecraft 1.18.2
-- Optional integrations: to be confirmed during the source audit
+- Minecraft 1.18.2
+- Minecraft Forge 40.3.0
+- Java 17
+- **ProjectE 1.18.2-PE1.0.2** — required runtime dependency; provides EMC valuation, player knowledge and balances.
+- **Mike's Mods Library** was required by the original 1.12.2 build. This port is migrating its used base-class behavior into native 1.18.2/Forge code; the obsolete 1.12.2 library is not a valid runtime dependency for this port. A source-wide audit must confirm that no library behavior was lost.
+- **Applied Energistics 2 and Refined Storage are storage-network test targets, not core dependencies.** The Chamber exposes Forge's sided `IItemHandler` capability, which is the generic interface used by AE2 ME Storage Bus and RS External Storage. The original source does not contain an active dedicated Refined Storage adapter; its RS Gradle dependency was commented out.
 
 ## Project status
 
-**Stage:** Core port is under active implementation; this is not yet a playable release. The repository contains registered Chamber, Disassembler and Generator blocks, persistent machine inventories and owner binding, server menus/screens, generator EMC-to-Forge-Energy production and output capability, chamber NBT/damage controls, the three core upgrade items, the Conjuration Assembler's owner/filter data model, original crafting recipes, initial block/item models and block loot tables. The online/offline EMC service and ProjectE valuation adapter are also in place.
+**Work in progress — not yet certified as a playable release.** The target currently contains the registered Chamber, Disassembler and Generator, EMC/ProjectE services, virtual inventory, menus/screens, generator FE output, Assembler item/menu/renderer, recipes and original visual assets. These implementations still require source-level parity review and in-game acceptance tests.
 
-The latest ForgeGradle compile passed in [GitHub Actions run 52205295195](https://github.com/skallistey/Equivalent-Integrations-Reforged/actions/runs/52205295195). Build baseline: Minecraft 1.18.2, Forge 40.3.0, Java 17, ProjectE 1.18.2-PE1.0.2. See [build baseline](docs/BUILD_BASELINE.md) and [feature parity checklist](docs/FEATURE_PARITY.md).
-
-The original artwork is now integrated byte-for-byte from the audited upstream revision for all four player-facing machines: Chamber, Disassembler, Generator, and Conjuration Assembler. This includes their original GUI backgrounds, generator front states, the complete 16-colour animated Assembler frames, its active frame, the original item art, and modern 1.18.2 block/item models. The Generator and Assembler screens now use the original 182×154 composition and slot/control coordinates; the Generator power controls and Assembler colour palette are restored. See [Original GUI specification](docs/ORIGINAL_GUI_SPEC.md). Remaining visual validation is an actual client run at multiple GUI scales; the assets and screen layouts are no longer placeholders.
-
-Major remaining work: runtime visual/gameplay verification, remaining commands and optional integrations, dedicated-server tests, and balance/transaction edge-case tests. See:
-
-- [Porting plan](docs/PORTING_PLAN.md)
+See:
+- [Complete upstream behavior specification](docs/UPSTREAM_BEHAVIOR_SPEC.md)
+- [Feature parity checklist](docs/FEATURE_PARITY.md)
 - [Original source audit](docs/ORIGINAL_AUDIT.md)
+- [Porting plan](docs/PORTING_PLAN.md)
+- [Build baseline](docs/BUILD_BASELINE.md)
+- [Original GUI specification](docs/ORIGINAL_GUI_SPEC.md)
 
-## Upstream
+## Upstream and license
 
 Original project: https://github.com/pkmnfrk/equivalentintegrations
 
-The upstream project is licensed under the Minecraft Mod Public License (MMPL), version 2018-07-16 (derived from MMPL 1.0.1). This port retains the upstream license text in [LICENSE.md](LICENSE.md). All distributions of this mod and copied/modified source sections must remain under MMPL; binary distributions must provide the complete corresponding source at no cost.
+The upstream project is licensed under the Minecraft Mod Public License (MMPL), version 2018-07-16. This port retains the upstream license text in [LICENSE.md](LICENSE.md). Distributions of this mod and copied/modified source sections must remain under MMPL; binary distributions must provide the complete corresponding source at no cost.
 
 ## Development principles
 
