@@ -24,4 +24,8 @@
   "gui.equivalentintegrations.assembler.filter": "Filter",
   "gui.equivalentintegrations.assembler.color_number": "Color %s",
   "message.equivalentintegrations.assembler.not_owner": "This Conjuration Assembler belongs to another player."
+,
+  "container.equivalentintegrations.transmutation_chamber": "Transmutation Chamber",
+  "container.equivalentintegrations.transmutation_disassembler": "Transmutation Disassembler",
+  "container.equivalentintegrations.transmutation_generator": "Transmutation Generator"
 }
