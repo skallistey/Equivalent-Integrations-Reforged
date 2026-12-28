@@ -201,7 +201,7 @@ public final class TransmutationGeneratorBlockEntity extends BlockEntity {
     public void load(CompoundTag tag) {
         super.load(tag);
         inventory.deserializeNBT(tag.getCompound("Inventory"));
-        owner = tag.hasUUID(OWNER_TAG) ? tag.getUUID(OWNER_TAG) : null;
+        owner = SoulboundTalismanItem.getOwner(inventory.getStackInSlot(0));
         generationEnabled = tag.getBoolean("GenerationEnabled") && owner != null;
         int loadedPower = tag.getInt("PowerPerTick");
         powerPerTick = loadedPower > 0 && loadedPower < 50000 ? loadedPower : 10;
