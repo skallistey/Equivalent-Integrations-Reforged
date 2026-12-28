@@ -14,11 +14,13 @@ The goal is a faithful, full-featured port: preserve the original gameplay, EMC 
 
 ## Project status
 
-**Stage:** Core port is under active implementation; this is not yet a playable release. The repository now contains registered Chamber, Disassembler and Generator blocks, persistent machine inventories and owner binding, server menus/screens, generator EMC-to-Forge-Energy production and output capability, chamber NBT/damage controls, the three core upgrade items, the Conjuration Assembler's owner/filter data model, original crafting recipes, initial block/item models and block loot tables. The online/offline EMC service and ProjectE valuation adapter are also in place.
+**Stage:** Core port is under active implementation; this is not yet a playable release. The repository contains registered Chamber, Disassembler and Generator blocks, persistent machine inventories and owner binding, server menus/screens, generator EMC-to-Forge-Energy production and output capability, chamber NBT/damage controls, the three core upgrade items, the Conjuration Assembler's owner/filter data model, original crafting recipes, initial block/item models and block loot tables. The online/offline EMC service and ProjectE valuation adapter are also in place.
 
-The latest ForgeGradle compile passed in [GitHub Actions run 52205067612](https://github.com/skallistey/Equivalent-Integrations-Reforged/actions/runs/52205067612). Build baseline: Minecraft 1.18.2, Forge 40.3.0, Java 17, ProjectE 1.18.2-PE1.0.2. See [build baseline](docs/BUILD_BASELINE.md) and [feature parity checklist](docs/FEATURE_PARITY.md).
+The latest ForgeGradle compile passed in [GitHub Actions run 52205295195](https://github.com/skallistey/Equivalent-Integrations-Reforged/actions/runs/52205295195). Build baseline: Minecraft 1.18.2, Forge 40.3.0, Java 17, ProjectE 1.18.2-PE1.0.2. See [build baseline](docs/BUILD_BASELINE.md) and [feature parity checklist](docs/FEATURE_PARITY.md).
 
-Major remaining work: runtime/gameplay verification, original custom textures and animations, exact Chamber/Disassembler GUI parity, remaining commands and optional integrations, dedicated-server tests, and balance/transaction edge-case tests. See:
+The original Chamber/Disassembler screen layout and artwork requirements are recorded in [Original GUI specification](docs/ORIGINAL_GUI_SPEC.md). The port must use the two distinct upstream 182×154 GUI textures and preserve the original indicator positions, tooltips, and block texture distinctions; the document is a reference specification, not a claim that the artwork has already been integrated.
+
+Major remaining work: integrate original custom textures and block models, complete exact Chamber/Disassembler GUI parity, runtime/gameplay verification, remaining commands and optional integrations, dedicated-server tests, and balance/transaction edge-case tests. See:
 
 - [Porting plan](docs/PORTING_PLAN.md)
 - [Original source audit](docs/ORIGINAL_AUDIT.md)
