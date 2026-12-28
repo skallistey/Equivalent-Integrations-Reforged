@@ -54,11 +54,11 @@ public final class ModContent {
             "conjuration_assembler", () -> new ConjurationAssemblerItem(new Item.Properties().tab(CREATIVE_TAB)));
 
     public static final RegistryObject<Item> TRANSMUTATION_CHAMBER_ITEM = ITEMS.register(
-            "transmutation_chamber", () -> new BlockItem(TRANSMUTATION_CHAMBER.get(), new Item.Properties()));
+            "transmutation_chamber", () -> new BlockItem(TRANSMUTATION_CHAMBER.get(), new Item.Properties().tab(CREATIVE_TAB)));
     public static final RegistryObject<Item> TRANSMUTATION_DISASSEMBLER_ITEM = ITEMS.register(
-            "transmutation_disassembler", () -> new BlockItem(TRANSMUTATION_DISASSEMBLER.get(), new Item.Properties()));
+            "transmutation_disassembler", () -> new BlockItem(TRANSMUTATION_DISASSEMBLER.get(), new Item.Properties().tab(CREATIVE_TAB)));
     public static final RegistryObject<Item> TRANSMUTATION_GENERATOR_ITEM = ITEMS.register(
-            "transmutation_generator", () -> new BlockItem(TRANSMUTATION_GENERATOR.get(), new Item.Properties()));
+            "transmutation_generator", () -> new BlockItem(TRANSMUTATION_GENERATOR.get(), new Item.Properties().tab(CREATIVE_TAB)));
 
     public static final RegistryObject<BlockEntityType<TransmutationMachineBlockEntity>> TRANSMUTATION_MACHINE =
             BLOCK_ENTITIES.register("transmutation_machine",
