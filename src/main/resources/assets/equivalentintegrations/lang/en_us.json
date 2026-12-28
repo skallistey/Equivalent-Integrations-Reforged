@@ -1,0 +1,4 @@
+{
+  "message.equivalentintegrations.machine.not_owner": "This machine is bound to another player.",
+  "message.equivalentintegrations.machine.gui_not_ready": "Machine interface is not available yet."
+}
