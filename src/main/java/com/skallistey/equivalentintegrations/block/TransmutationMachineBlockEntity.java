@@ -106,8 +106,14 @@ public final class TransmutationMachineBlockEntity extends BlockEntity {
     public void invalidateCaps() {
         super.invalidateCaps();
         if (virtualHandler != null) virtualHandler.close();
+        virtualHandler = null;
         virtualCapability.invalidate();
-        internalCapability.invalidate();
+    }
+
+    @Override
+    public void reviveCaps() {
+        super.reviveCaps();
+        virtualCapability = LazyOptional.empty();
     }
 
     public void setOwner(@Nullable UUID playerId) {
