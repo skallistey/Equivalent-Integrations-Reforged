@@ -21,7 +21,7 @@ public final class ModNetwork {
         CHANNEL.messageBuilder(ToggleGeneratorPacket.class, 0, NetworkDirection.PLAY_TO_SERVER)
                 .encoder(ToggleGeneratorPacket::encode)
                 .decoder(ToggleGeneratorPacket::decode)
-                .consumerMainThread(ToggleGeneratorPacket::handle)
+                .consumer(ToggleGeneratorPacket::handle)
                 .add();
     }
 }
