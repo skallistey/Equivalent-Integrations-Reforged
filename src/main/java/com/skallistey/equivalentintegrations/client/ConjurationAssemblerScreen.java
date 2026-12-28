@@ -5,7 +5,6 @@ import com.skallistey.equivalentintegrations.menu.ConjurationAssemblerMenu;
 import com.skallistey.equivalentintegrations.network.ClearAssemblerFilterPacket;
 import com.skallistey.equivalentintegrations.network.ModNetwork;
 import com.skallistey.equivalentintegrations.network.SetAssemblerColorPacket;
-import com.skallistey.equivalentintegrations.item.ConjurationAssemblerItem;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
@@ -33,7 +32,6 @@ public final class ConjurationAssemblerScreen extends AbstractContainerScreen<Co
             addRenderableWidget(new Button(leftPos + 8 + column * 20, topPos + 54 + row * 20, 18, 18,
                     new TextComponent(Integer.toHexString(color).toUpperCase()),
                     button -> {
-                        ConjurationAssemblerItem.setColor(menu.getAssembler(), selectedColor);
                         ModNetwork.CHANNEL.sendToServer(new SetAssemblerColorPacket(
                                 menu.getAssemblerSlot(), selectedColor));
                     }));
