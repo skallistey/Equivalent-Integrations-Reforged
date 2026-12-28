@@ -5,6 +5,9 @@ import com.skallistey.equivalentintegrations.block.TransmutationGeneratorBlock;
 import com.skallistey.equivalentintegrations.block.TransmutationGeneratorBlockEntity;
 import com.skallistey.equivalentintegrations.block.TransmutationMachineBlock;
 import com.skallistey.equivalentintegrations.block.TransmutationMachineBlockEntity;
+import com.skallistey.equivalentintegrations.item.AlchemicalAlgorithmsItem;
+import com.skallistey.equivalentintegrations.item.EfficiencyCatalystItem;
+import com.skallistey.equivalentintegrations.item.SoulboundTalismanItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -30,6 +33,13 @@ public final class ModContent {
             () -> new TransmutationMachineBlock(TransmutationMachineBlock.MachineKind.DISASSEMBLER));
     public static final RegistryObject<Block> TRANSMUTATION_GENERATOR = BLOCKS.register(
             "transmutation_generator", TransmutationGeneratorBlock::new);
+
+    public static final RegistryObject<Item> SOULBOUND_TALISMAN = ITEMS.register(
+            "soulbound_talisman", () -> new SoulboundTalismanItem(new Item.Properties()));
+    public static final RegistryObject<Item> ALCHEMICAL_ALGORITHMS = ITEMS.register(
+            "alchemical_algorithms", () -> new AlchemicalAlgorithmsItem(new Item.Properties()));
+    public static final RegistryObject<Item> EFFICIENCY_CATALYST = ITEMS.register(
+            "efficiency_catalyst", () -> new EfficiencyCatalystItem(new Item.Properties()));
 
     public static final RegistryObject<Item> TRANSMUTATION_CHAMBER_ITEM = ITEMS.register(
             "transmutation_chamber", () -> new BlockItem(TRANSMUTATION_CHAMBER.get(), new Item.Properties()));
