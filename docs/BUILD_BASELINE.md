@@ -1,6 +1,6 @@
 # Build baseline
 
-This repository contains the Forge project scaffold and the first EMC service layer.
+This repository contains the Forge 1.18.2 port scaffold and the first playable machine foundations.
 
 ## Pinned target
 
@@ -28,12 +28,25 @@ gradle build --no-daemon
 
 A Gradle wrapper has not yet been added. It must be generated from the official Forge 40.3.0 MDK template rather than handcrafting the wrapper JAR.
 
-## Current implementation
+## Implemented foundations
 
-- Forge mod entry point and deferred registries.
-- ProjectE runtime dependency and item valuation adapter.
-- Online EMC balance access and persistent offline EMC shadow.
-- Login/logout reconciliation hooks.
-- CI build workflow.
+- Forge mod entry point, deferred registries and a dedicated creative tab.
+- Registered Chamber, Disassembler and Generator blocks with block entities, persistent inventories, talisman-based ownership, item models and loot tables.
+- Chamber and Generator menus/screens, server-side access/distance validation, and shift-click inventory transfer.
+- Chamber NBT/damage restrictions with validated server packets.
+- Generator FE capability, EMC fuel withdrawal, catalyst efficiency tiers, adjacent FE output, persisted generation batches and unused-EMC refunds.
+- Soulbound Talisman binding, Alchemical Algorithms and Efficiency Catalyst items.
+- Conjuration Assembler owner/filter/color data helpers.
+- Original shaped crafting recipes and all 16 ProjectE alchemical bag colors accepted through a Forge item tag.
+- ProjectE item valuation adapter, online EMC balance access, persistent offline EMC shadow, and login/logout reconciliation.
+- GitHub Actions build workflow.
 
-Gameplay blocks, machines, screens, recipes, networking, and client assets remain to be implemented. The repository is not yet a playable release.
+## Not yet a playable feature-complete release
+
+- Virtual EMC inventory, knowledge learning, item insertion/extraction and slotless automation.
+- Chamber/Disassembler EMC transaction behavior and complete original GUI parity.
+- Full Conjuration Assembler filter GUI, transactional block-use conversion and pickup capture.
+- Original custom textures, models/animation states, tooltips and complete localization.
+- Configuration, commands, optional integrations, and client/dedicated-server gameplay tests.
+
+CI compilation is necessary but does not prove runtime behavior or feature parity. The release remains blocked until the missing systems and gameplay tests are complete.
