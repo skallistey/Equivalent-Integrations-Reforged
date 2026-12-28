@@ -71,7 +71,7 @@ public final class TransmutationMachineMenu extends AbstractContainerMenu {
 
     @Override
     public boolean stillValid(Player player) {
-        if (machine.isRemoved() || player.distanceToSqr(pos.getX() + 0.5D, pos.getY() + 0.5D,
+        if (machine.isRemoved() || !machine.canAccess(player.getUUID()) || player.distanceToSqr(pos.getX() + 0.5D, pos.getY() + 0.5D,
                 pos.getZ() + 0.5D) > 64.0D) return false;
         return player.level.getBlockState(pos).getBlock() instanceof TransmutationMachineBlock;
     }
