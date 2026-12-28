@@ -43,7 +43,8 @@ public final class ConjurationAssemblerPickupEvents {
         if (owner == null || !owner.equals(event.getPlayer().getUUID())) return false;
 
         ItemStack filter = ConjurationAssemblerItem.getFilter(assembler);
-        if (filter.isEmpty() || !ItemStack.isSame(filter, dropped)) return false;
+        // Match upstream isItemEqualIgnoreDurability: filter NBT/damage does not narrow the item type.
+        if (filter.isEmpty() || filter.getItem() != dropped.getItem()) return false;
 
         ItemStack single = dropped.copy();
         single.setCount(1);
