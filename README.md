@@ -14,11 +14,11 @@ The goal is a faithful, full-featured port: preserve the original gameplay, EMC 
 
 ## Project status
 
-**Stage:** Forge 1.18.2 scaffold committed and CI build passed. The first EMC Core implementation is in place: ProjectE online balance access, persistent offline balance shadow, and login/logout reconciliation. Machine gameplay, knowledge synchronization/events, and end-to-end EMC transaction tests remain in progress.
+**Stage:** Core port is under active implementation; this is not yet a playable release. The repository now contains registered Chamber, Disassembler and Generator blocks, persistent machine inventories and owner binding, server menus/screens, generator EMC-to-Forge-Energy production and output capability, chamber NBT/damage controls, the three core upgrade items, the Conjuration Assembler's owner/filter data model, original crafting recipes, initial block/item models and block loot tables. The online/offline EMC service and ProjectE valuation adapter are also in place.
 
-Build baseline: Minecraft 1.18.2, Forge 40.3.0, Java 17, ProjectE 1.18.2-PE1.0.2. See [build baseline](docs/BUILD_BASELINE.md) and [feature parity checklist](docs/FEATURE_PARITY.md).
+The last fully successful CI build was [run 52203531437](https://github.com/skallistey/Equivalent-Integrations-Reforged/actions/runs/52203531437); later changes are being revalidated. Build baseline: Minecraft 1.18.2, Forge 40.3.0, Java 17, ProjectE 1.18.2-PE1.0.2. See [build baseline](docs/BUILD_BASELINE.md) and [feature parity checklist](docs/FEATURE_PARITY.md).
 
-No gameplay implementation has been declared complete yet. See:
+Major remaining work: the virtual EMC inventory and item learning/extraction, Chamber/Disassembler transaction logic, full Conjuration Assembler GUI and pickup/block-use conversion, original textures/animations, configuration, commands, optional integrations, and dedicated-server/gameplay tests. See:
 
 - [Porting plan](docs/PORTING_PLAN.md)
 - [Original source audit](docs/ORIGINAL_AUDIT.md)
