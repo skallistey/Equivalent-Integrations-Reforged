@@ -18,6 +18,7 @@ public final class ClientModEvents {
         event.enqueueWork(() -> {
             MenuScreens.register(ModContent.TRANSMUTATION_MACHINE_MENU.get(), TransmutationMachineScreen::new);
             MenuScreens.register(ModContent.TRANSMUTATION_GENERATOR_MENU.get(), TransmutationGeneratorScreen::new);
+            MenuScreens.register(ModContent.CONJURATION_ASSEMBLER_MENU.get(), ConjurationAssemblerScreen::new);
         });
     }
 }
