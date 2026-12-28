@@ -10,7 +10,8 @@ This repository now contains the initial Forge project scaffold.
 | Forge | 40.3.0 |
 | Java toolchain | 17 |
 | ProjectE | 1.18.2-PE1.0.2 |
-| ProjectE CurseForge file | 4860857 |
+| ProjectE runtime CurseForge file | 4860857 |
+| ProjectE API CurseForge file | 4860860 |
 | ForgeGradle | `[5.1,6.0)` |
 | Gradle used by CI | 7.5.1 |
 
@@ -31,8 +32,8 @@ A Gradle wrapper has not yet been added. The wrapper should be generated from th
 - Forge mod entry point.
 - Deferred block/item registries.
 - ForgeGradle build configuration.
-- Required ProjectE runtime dependency.
+- Required ProjectE runtime dependency and separate compile-time API artifact.
 - Forge metadata and 1.18.2 resource pack metadata.
 - GitHub Actions compile workflow.
 
-No gameplay blocks, items, machines, EMC handlers, screens, or recipes are implemented by this scaffold yet.
+The EMC service layer is now implemented: ProjectE item valuation adapter, online balance access, persistent offline balance shadow, and login/logout reconciliation. Gameplay blocks, machines, screens, and recipes are not implemented yet.
