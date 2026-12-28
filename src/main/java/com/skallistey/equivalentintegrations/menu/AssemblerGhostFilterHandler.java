@@ -31,7 +31,10 @@ public final class AssemblerGhostFilterHandler implements IItemHandler {
     @Override
     public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
         if (slot != 0 || !isItemValid(slot, stack)) return stack;
-        if (!simulate && !ConjurationAssemblerItem.setFilter(assembler(), stack)) return stack;
+        if (!simulate) {
+            if (!ConjurationAssemblerItem.setFilter(assembler(), stack)) return stack;
+            inventory.setChanged();
+        }
         return ItemStack.EMPTY;
     }
 
