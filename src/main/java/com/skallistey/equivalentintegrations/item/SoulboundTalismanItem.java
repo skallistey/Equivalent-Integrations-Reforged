@@ -32,7 +32,7 @@ public final class SoulboundTalismanItem extends Item {
             }
             player.sendMessage(new TranslatableComponent(
                     "message.equivalentintegrations.talisman.bound", getOwnerName(stack))
-                    .withStyle(ChatFormatting.LIGHT_PURPLE), UUID.ZERO);
+                    .withStyle(ChatFormatting.LIGHT_PURPLE), new UUID(0L, 0L));
         }
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
     }
