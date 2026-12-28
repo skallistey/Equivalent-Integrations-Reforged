@@ -24,4 +24,8 @@
   "gui.equivalentintegrations.assembler.filter": "Фільтр",
   "gui.equivalentintegrations.assembler.color_number": "Колір %s",
   "message.equivalentintegrations.assembler.not_owner": "Цей Збирач виклику належить іншому гравцеві."
+,
+  "container.equivalentintegrations.transmutation_chamber": "Камера трансмутації",
+  "container.equivalentintegrations.transmutation_disassembler": "Розбирач трансмутації",
+  "container.equivalentintegrations.transmutation_generator": "Генератор трансмутації"
 }
