@@ -28,5 +28,15 @@ public final class ModNetwork {
                 .decoder(ToggleMachineFilterPacket::decode)
                 .consumer(ToggleMachineFilterPacket::handle)
                 .add();
+        CHANNEL.messageBuilder(SetAssemblerColorPacket.class, 2, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(SetAssemblerColorPacket::encode)
+                .decoder(SetAssemblerColorPacket::decode)
+                .consumer(SetAssemblerColorPacket::handle)
+                .add();
+        CHANNEL.messageBuilder(ClearAssemblerFilterPacket.class, 3, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(ClearAssemblerFilterPacket::encode)
+                .decoder(ClearAssemblerFilterPacket::decode)
+                .consumer(ClearAssemblerFilterPacket::handle)
+                .add();
     }
 }
