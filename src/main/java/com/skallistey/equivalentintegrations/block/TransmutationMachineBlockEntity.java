@@ -65,9 +65,7 @@ public final class TransmutationMachineBlockEntity extends BlockEntity {
     public void load(CompoundTag tag) {
         super.load(tag);
         inventory.deserializeNBT(tag.getCompound("Inventory"));
-        owner = tag.hasUUID(OWNER_TAG) ? tag.getUUID(OWNER_TAG) : null;
-        UUID talismanOwner = SoulboundTalismanItem.getOwner(inventory.getStackInSlot(0));
-        if (talismanOwner != null) owner = talismanOwner;
+        owner = SoulboundTalismanItem.getOwner(inventory.getStackInSlot(0));
     }
 
     @Override
