@@ -62,6 +62,14 @@ public final class VirtualEmcItemHandler implements IItemHandler {
         INSTANCES.values().forEach(handlers -> handlers.forEach(VirtualEmcItemHandler::invalidateKnowledge));
     }
 
+    public static void checkExternalBalances() {
+        INSTANCES.values().forEach(handlers -> handlers.forEach(VirtualEmcItemHandler::checkExternalBalance));
+    }
+
+    private void checkExternalBalance() {
+        if (!balance().equals(cachedBalance)) knowledgeDirty = true;
+    }
+
     private IKnowledgeProvider provider() {
         return ProjectEAPI.getTransmutationProxy().getKnowledgeProviderFor(owner);
     }
@@ -116,7 +124,7 @@ public final class VirtualEmcItemHandler implements IItemHandler {
         ItemStack result = knowledgeCache.get(slot).createStack();
         long value = ProjectEEmcAdapter.getValue(single(result));
         if (value <= 0) return ItemStack.EMPTY;
-        BigInteger affordable = balance().divide(BigInteger.valueOf(value));
+        BigInteger affordable = cachedBalance.divide(BigInteger.valueOf(value));
         int count = affordable.min(BigInteger.valueOf(MAX_EXPOSED_STACK)).intValue();
         if (count <= 0) return ItemStack.EMPTY;
         result.setCount(count);
@@ -173,7 +181,7 @@ public final class VirtualEmcItemHandler implements IItemHandler {
         long value = ProjectEEmcAdapter.getValue(single(desired));
         if (value <= 0) return ItemStack.EMPTY;
 
-        BigInteger available = balance();
+        BigInteger available = cachedBalance;
         int count = Math.min(amount, MAX_EXPOSED_STACK);
         BigInteger unitValue = BigInteger.valueOf(value);
         count = Math.min(count, available.divide(unitValue).min(BigInteger.valueOf(Integer.MAX_VALUE)).intValue());
