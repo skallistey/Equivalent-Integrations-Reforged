@@ -52,6 +52,7 @@ public final class ConjurationAssemblerItem extends Item {
             UUID owner = getOwner(stack);
             if (owner == null) {
                 stack.getOrCreateTag().putUUID(OWNER_TAG, player.getUUID());
+                player.getInventory().setChanged();
                 owner = player.getUUID();
             }
             if (!owner.equals(player.getUUID())) {
