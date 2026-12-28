@@ -186,21 +186,19 @@ public final class VirtualEmcItemHandler implements IItemHandler {
         BigInteger unitValue = BigInteger.valueOf(value);
         count = Math.min(count, available.divide(unitValue).min(BigInteger.valueOf(Integer.MAX_VALUE)).intValue());
 
-        while (count > 0) {
-            BigInteger baseCost = unitValue.multiply(BigInteger.valueOf(count));
-            BigInteger efficiencyCost = baseCost.compareTo(BigInteger.valueOf(machine.getEfficiencyThreshold()))
-                    >= 0 ? BigInteger.valueOf(count) : BigInteger.ZERO;
-            if (baseCost.add(efficiencyCost).compareTo(available) <= 0) break;
-            count--;
-        }
         if (count <= 0) return ItemStack.EMPTY;
 
         ItemStack result = desired.copy();
         result.setCount(count);
-        BigInteger baseCost = unitValue.multiply(BigInteger.valueOf(result.getCount()));
+        BigInteger baseCost = unitValue.multiply(BigInteger.valueOf(count));
         BigInteger efficiencyCost = baseCost.compareTo(BigInteger.valueOf(machine.getEfficiencyThreshold()))
-                >= 0 ? BigInteger.valueOf(result.getCount()) : BigInteger.ZERO;
-        BigInteger totalCost = baseCost.add(efficiencyCost);
+                >= 0 ? BigInteger.valueOf(count) : BigInteger.ZERO;
+
+        // Match the 1.12.2 handler: first determine the number of items affordable
+        // by their base EMC value, then add the efficiency surcharge. If that
+        // surcharge crosses the available balance, charge the remaining balance
+        // rather than reducing the number of items returned.
+        BigInteger totalCost = baseCost.add(efficiencyCost).min(available);
 
         if (!simulate) {
             MinecraftServer server = machine.getLevel() == null ? null : machine.getLevel().getServer();
