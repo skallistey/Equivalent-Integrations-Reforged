@@ -1,0 +1,24 @@
+{
+  "name": "Equivalent Integrations Reforged Test Pack",
+  "packVersion": "1.0.0",
+  "minecraftVersion": "1.18.2",
+  "modLoader": "Forge",
+  "forgeVersion": "40.3.0",
+  "javaVersion": "17+",
+  "mods": [
+    {
+      "name": "Equivalent Integrations Reforged",
+      "version": "0.1.0-alpha",
+      "sourceCommit": "2c3e655b2920b65867fb055a8c17567a8c8d0cb9",
+      "required": true
+    },
+    {
+      "name": "ProjectE",
+      "version": "1.18.2-PE1.0.2",
+      "curseforgeProjectId": 226410,
+      "curseforgeFileId": 4860857,
+      "downloadPage": "https://www.curseforge.com/minecraft/mc-mods/projecte/files/4860857",
+      "required": true
+    }
+  ]
+}

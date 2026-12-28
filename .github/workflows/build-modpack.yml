@@ -1,0 +1,64 @@
+name: Build Test ModPack
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: modpack-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '7.5.1'
+
+      - name: Build mod
+        run: gradle build --no-daemon
+
+      - name: Assemble ready-to-copy mods folder
+        shell: bash
+        run: |
+          set -euo pipefail
+          MODS_DIR="Game ModPack/mods"
+          mkdir -p "$MODS_DIR"
+
+          MOD_JAR="$(find build/libs -maxdepth 1 -type f -name '*.jar' ! -name '*-sources.jar' ! -name '*-javadoc.jar' | head -n 1)"
+          test -n "$MOD_JAR"
+          cp "$MOD_JAR" "$MODS_DIR/"
+
+          PROJECTE_JAR="$(find "$HOME/.gradle/caches/modules-2/files-2.1/curse.maven" -type f -iname '*.jar' -path '*projecte-226410*' | head -n 1)"
+          if [ -z "$PROJECTE_JAR" ]; then
+            echo "ProjectE jar was not found in the Gradle CurseMaven cache." >&2
+            exit 1
+          fi
+          cp "$PROJECTE_JAR" "$MODS_DIR/ProjectE-1.18.2-PE1.0.2.jar"
+
+          echo "Pack contents:"
+          ls -lh "$MODS_DIR"
+          test "$(find "$MODS_DIR" -maxdepth 1 -type f -iname '*.jar' | wc -l)" -eq 2
+
+      - name: Upload ready-to-copy ModPack
+        uses: actions/upload-artifact@v4
+        with:
+          name: Equivalent-Integrations-Reforged-Test-ModPack-${{ github.sha }}
+          path: Game ModPack/
+          if-no-files-found: error
+          retention-days: 30
