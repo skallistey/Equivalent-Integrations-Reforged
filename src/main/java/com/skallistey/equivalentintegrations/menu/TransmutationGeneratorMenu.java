@@ -8,6 +8,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.items.SlotItemHandler;
 
 public final class TransmutationGeneratorMenu extends AbstractContainerMenu {
@@ -37,6 +38,23 @@ public final class TransmutationGeneratorMenu extends AbstractContainerMenu {
     }
 
     public TransmutationGeneratorBlockEntity getGenerator() { return generator; }
+
+    @Override
+    public ItemStack quickMoveStack(Player player, int index) {
+        if (index < 0 || index >= slots.size()) return ItemStack.EMPTY;
+        Slot slot = slots.get(index);
+        if (!slot.hasItem()) return ItemStack.EMPTY;
+        ItemStack source = slot.getItem();
+        ItemStack result = source.copy();
+        boolean moved = index < 2
+                ? moveItemStackTo(source, 2, slots.size(), true)
+                : moveItemStackTo(source, 0, 2, false);
+        if (!moved) return ItemStack.EMPTY;
+        if (source.isEmpty()) slot.set(ItemStack.EMPTY);
+        else slot.setChanged();
+        slot.onTake(player, source);
+        return result;
+    }
 
     @Override
     public boolean stillValid(Player player) {
