@@ -39,13 +39,13 @@ Selected baseline: Minecraft 1.18.2, Forge 40.3.0, Java 17, ProjectE 1.18.2-PE1.
 
 **Exit criteria:** automated tests or reproducible server tests prove no EMC duplication/loss across concurrent operations, logout/login, and restart.
 
-## Phase 3 — Inventory and automation mechanics (machine shells and generator FE path implemented; virtual EMC inventory remains)
+## Phase 3 — Inventory and automation mechanics (virtual EMC handler and generator FE path implemented; runtime parity testing remains)
 
-- [ ] Port virtual EMC inventory semantics and Forge 1.18.2 item-handler capabilities.
-- [ ] Preserve the virtual listing of craftable known items and its performance-oriented cache.
-- [ ] Preserve insertion-as-EMC behavior, extraction cost checks, slot compatibility behavior, filters, and limits.
-- [x] Register Chamber/Disassembler blocks with shared persistent internal inventory, talisman ownership and server menus; virtual inventory and EMC transactions remain.
-- [x] Implement Generator ownership/upgrades, EMC batch fuel accounting, FE buffer/capability, adjacent output, generation toggle and unused-EMC refunds; configurable multiplier and full UI parity remain.
+- [x] Port virtual EMC inventory semantics through a Forge 1.18.2 sided item handler.
+- [x] Preserve the virtual listing of affordable known items, compatibility slots and cached knowledge/balance refresh.
+- [x] Implement EMC-priced insertion/extraction, online learning, slot compatibility behavior, NBT/damage filters and catalyst costs; run full automation parity tests.
+- [x] Register Chamber/Disassembler blocks with shared persistent internal inventory, talisman ownership and server menus; complete original GUI parity and transaction edge-case tests.
+- [x] Implement Generator ownership/upgrades, EMC batch fuel accounting, FE buffer/capability, adjacent output, generation toggle, configured multiplier and unused-EMC refunds; run runtime parity tests.
 - [ ] Verify every additional upstream machine/block discovered in the full inventory; do not infer features from names alone.
 
 ## Phase 4 — Items and player interactions (base item data and recipes implemented; advanced interactions remain)
@@ -53,7 +53,7 @@ Selected baseline: Minecraft 1.18.2, Forge 40.3.0, Java 17, ProjectE 1.18.2-PE1.
 - [x] Add Soulbound Talisman UUID/name binding and machine-slot ownership checks; finish original edge cases/tooltips.
 - [x] Register Alchemical Algorithms item; connect its learning effect to the virtual EMC inventory.
 - [x] Register Efficiency Catalyst with four-stack limit and generator efficiency tiers; connect Chamber efficiency thresholds.
-- [x] Add Conjuration Assembler owner/filter/color data helpers; finish GUI, rendering/model behavior, pickup and transactional block-use interactions.
+- [x] Add Conjuration Assembler owner/filter/color data, ghost-slot GUI, 16-color selector/model overrides, transactional block-use conversion and matching pickup capture; finish original animated rendering parity and gameplay tests.
 - [ ] Preserve NBT and item damage restrictions and stack behavior.
 
 ## Phase 5 — UI, networking, persistence, commands (machine screens and validated control packets started)
@@ -61,7 +61,7 @@ Selected baseline: Minecraft 1.18.2, Forge 40.3.0, Java 17, ProjectE 1.18.2-PE1.
 - [ ] Complete all original menus/screens and their server-authoritative container logic.
 - [x] Add validated server packets for generator toggle and Chamber NBT/damage restrictions; port remaining actions.
 - [x] Add machine block-entity save/load and client update synchronization.
-- [ ] Port configuration options and defaults.
+- [x] Add the core common config values and original defaults/ranges; verify remaining config effects.
 - [ ] Port commands and diagnostic/cache tools.
 - [ ] Preserve data across world reloads and mod updates where possible.
 
