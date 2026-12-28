@@ -161,13 +161,16 @@ public final class TransmutationGeneratorBlockEntity extends BlockEntity {
         for (Direction direction : Direction.values()) {
             if (storedEnergy <= 0) break;
             BlockPos target = worldPosition.relative(direction);
-            level.getCapability(CapabilityEnergy.ENERGY, target, direction.getOpposite()).ifPresent(handler -> {
-                int accepted = handler.receiveEnergy(storedEnergy, false);
-                if (accepted > 0) {
-                    storedEnergy -= accepted;
-                    setChanged();
-                }
-            });
+            BlockEntity neighbour = level.getBlockEntity(target);
+            if (neighbour != null) {
+                neighbour.getCapability(CapabilityEnergy.ENERGY, direction.getOpposite()).ifPresent(handler -> {
+                    int accepted = handler.receiveEnergy(storedEnergy, false);
+                    if (accepted > 0) {
+                        storedEnergy -= accepted;
+                        setChanged();
+                    }
+                });
+            }
         }
     }
 
