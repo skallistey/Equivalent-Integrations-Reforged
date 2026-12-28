@@ -1,6 +1,6 @@
 # Build baseline
 
-This repository now contains the initial Forge project scaffold.
+This repository contains the Forge project scaffold and the first EMC service layer.
 
 ## Pinned target
 
@@ -10,12 +10,13 @@ This repository now contains the initial Forge project scaffold.
 | Forge | 40.3.0 |
 | Java toolchain | 17 |
 | ProjectE | 1.18.2-PE1.0.2 |
-| ProjectE runtime CurseForge file | 4860857 |
-| ProjectE API additional-file classifier | `4860857-api-4860860` (paired with main file 4860857) |
+| ProjectE runtime/compile CurseForge file | 4860857 |
 | ForgeGradle | `[5.1,6.0)` |
 | Gradle used by CI | 7.5.1 |
 
-ProjectE's official `mc1.18.x` source branch declares Forge 40.1.16 as its minimum Forge version. Forge 40.3.0 is a later recommended 1.18.2 build and satisfies that minimum.
+The ProjectE main jar is used as the single dependency because it contains the public API packages. Declaring its API additional file as a second CurseMaven coordinate creates a version conflict: CurseMaven maps both files to the same Gradle module, and Gradle cannot select both strict versions simultaneously.
+
+ProjectE's official `mc1.18.x` source branch declares Forge 40.1.16 as its minimum Forge version. Forge 40.3.0 satisfies that minimum.
 
 ## Build
 
@@ -25,15 +26,14 @@ CI currently installs Gradle 7.5.1 and runs:
 gradle build --no-daemon
 ```
 
-A Gradle wrapper has not yet been added. The wrapper should be generated from the official Forge 40.3.0 MDK template in the next build-validation pass; do not handcraft the wrapper JAR.
+A Gradle wrapper has not yet been added. It must be generated from the official Forge 40.3.0 MDK template rather than handcrafting the wrapper JAR.
 
-## Scaffold scope
+## Current implementation
 
-- Forge mod entry point.
-- Deferred block/item registries.
-- ForgeGradle build configuration.
-- Required ProjectE runtime dependency and separate compile-time API artifact.
-- Forge metadata and 1.18.2 resource pack metadata.
-- GitHub Actions compile workflow.
+- Forge mod entry point and deferred registries.
+- ProjectE runtime dependency and item valuation adapter.
+- Online EMC balance access and persistent offline EMC shadow.
+- Login/logout reconciliation hooks.
+- CI build workflow.
 
-The EMC service layer is now implemented: ProjectE item valuation adapter, online balance access, persistent offline balance shadow, and login/logout reconciliation. Gameplay blocks, machines, screens, and recipes are not implemented yet.
+Gameplay blocks, machines, screens, recipes, networking, and client assets remain to be implemented. The repository is not yet a playable release.
