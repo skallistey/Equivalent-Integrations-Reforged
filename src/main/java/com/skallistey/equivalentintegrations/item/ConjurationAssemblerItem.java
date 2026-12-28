@@ -1,10 +1,80 @@
 package com.skallistey.equivalentintegrations.item;
 
+import java.util.UUID;
+import javax.annotation.Nullable;
+import com.skallistey.equivalentintegrations.emc.ProjectEEmcAdapter;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.network.chat.TextComponent;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 
-/** Owner-bound filter tool; interaction and pickup conversion are implemented separately. */
+/** Owner-bound EMC filter tool. Its filter and colour are stored on the stack. */
 public final class ConjurationAssemblerItem extends Item {
+    private static final String OWNER_TAG = "OwnerUUID";
+    private static final String FILTER_TAG = "Filter";
+    private static final String COLOR_TAG = "Color";
+
     public ConjurationAssemblerItem(Properties properties) {
         super(properties.stacksTo(1));
+    }
+
+    @Override
+    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+        ItemStack stack = player.getItemInHand(hand);
+        if (!player.isCrouching()) return InteractionResultHolder.pass(stack);
+
+        if (!level.isClientSide) {
+            UUID owner = getOwner(stack);
+            if (owner == null) {
+                stack.getOrCreateTag().putUUID(OWNER_TAG, player.getUUID());
+                player.displayClientMessage(new TextComponent("Conjuration Assembler bound to you."), true);
+            } else if (!owner.equals(player.getUUID())) {
+                player.displayClientMessage(new TextComponent("This Conjuration Assembler belongs to another player."), true);
+            } else {
+                player.displayClientMessage(new TextComponent("Open the filter configuration interface to set its target."), true);
+            }
+        }
+        return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+    }
+
+    @Nullable
+    public static UUID getOwner(ItemStack stack) {
+        return stack.hasTag() && stack.getTag().hasUUID(OWNER_TAG)
+                ? stack.getTag().getUUID(OWNER_TAG) : null;
+    }
+
+    public static boolean isOwnedBy(ItemStack stack, UUID playerId) {
+        return playerId.equals(getOwner(stack));
+    }
+
+    public static ItemStack getFilter(ItemStack stack) {
+        if (!stack.hasTag() || !stack.getTag().contains(FILTER_TAG, Tag.TAG_COMPOUND)) return ItemStack.EMPTY;
+        return ItemStack.of(stack.getTag().getCompound(FILTER_TAG));
+    }
+
+    public static boolean setFilter(ItemStack assembler, ItemStack filter) {
+        if (assembler.isEmpty() || filter.isEmpty() || !ProjectEEmcAdapter.hasValue(filter)
+                || filter.hasTag() || filter.isDamaged()) return false;
+        assembler.getOrCreateTag().put(FILTER_TAG, filter.copyWithCount(1).save(new CompoundTag()));
+        return true;
+    }
+
+    public static int getColor(ItemStack stack) {
+        if (!stack.hasTag()) return 0;
+        return Math.max(0, Math.min(15, stack.getTag().getInt(COLOR_TAG)));
+    }
+
+    public static void setColor(ItemStack stack, int color) {
+        stack.getOrCreateTag().putInt(COLOR_TAG, Math.max(0, Math.min(15, color)));
+    }
+
+    public static boolean matchesFilter(ItemStack assembler, ItemStack candidate) {
+        ItemStack filter = getFilter(assembler);
+        return !filter.isEmpty() && !candidate.isEmpty() && ItemStack.isSame(filter, candidate);
     }
 }
