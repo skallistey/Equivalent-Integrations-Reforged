@@ -7,6 +7,12 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.TextComponent;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.SimpleMenuProvider;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraftforge.network.NetworkHooks;
+import com.skallistey.equivalentintegrations.menu.ConjurationAssemblerMenu;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -27,16 +33,38 @@ public final class ConjurationAssemblerItem extends Item {
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (!player.isCrouching()) return InteractionResultHolder.pass(stack);
+        return bindOrOpen(level, player, hand, stack);
+    }
 
+    @Override
+    public InteractionResult useOn(UseOnContext context) {
+        Player player = context.getPlayer();
+        if (player == null || !player.isCrouching()) return InteractionResult.PASS;
+        ItemStack stack = context.getItemInHand();
+        bindOrOpen(context.getLevel(), player, context.getHand(), stack);
+        return InteractionResult.sidedSuccess(context.getLevel().isClientSide);
+    }
+
+    private InteractionResultHolder<ItemStack> bindOrOpen(Level level, Player player,
+                                                            InteractionHand hand, ItemStack stack) {
+        if (hand != InteractionHand.MAIN_HAND) return InteractionResultHolder.fail(stack);
         if (!level.isClientSide) {
             UUID owner = getOwner(stack);
             if (owner == null) {
                 stack.getOrCreateTag().putUUID(OWNER_TAG, player.getUUID());
-                player.displayClientMessage(new TextComponent("Conjuration Assembler bound to you."), true);
-            } else if (!owner.equals(player.getUUID())) {
+                owner = player.getUUID();
+            }
+            if (!owner.equals(player.getUUID())) {
                 player.displayClientMessage(new TextComponent("This Conjuration Assembler belongs to another player."), true);
-            } else {
-                player.displayClientMessage(new TextComponent("Open the filter configuration interface to set its target."), true);
+                return InteractionResultHolder.fail(stack);
+            }
+            if (player instanceof ServerPlayer serverPlayer) {
+                int slot = player.getInventory().selected;
+                NetworkHooks.openGui(serverPlayer,
+                        new SimpleMenuProvider((id, inventory, viewer) ->
+                                new ConjurationAssemblerMenu(id, inventory, slot),
+                                new TextComponent("Conjuration Assembler")),
+                        buffer -> buffer.writeVarInt(slot));
             }
         }
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
