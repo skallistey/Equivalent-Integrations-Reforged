@@ -7,6 +7,7 @@ import com.skallistey.equivalentintegrations.registry.ModContent;
 import com.skallistey.equivalentintegrations.item.SoulboundTalismanItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.items.ItemStackHandler;
@@ -70,4 +71,9 @@ public final class TransmutationMachineBlockEntity extends BlockEntity {
 
     @Override
     public CompoundTag getUpdateTag() { return saveWithoutMetadata(); }
+
+    @Override
+    public ClientboundBlockEntityDataPacket getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
+    }
 }
