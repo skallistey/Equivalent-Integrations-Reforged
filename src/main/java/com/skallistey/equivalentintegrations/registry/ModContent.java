@@ -11,6 +11,7 @@ import com.skallistey.equivalentintegrations.item.EfficiencyCatalystItem;
 import com.skallistey.equivalentintegrations.item.SoulboundTalismanItem;
 import com.skallistey.equivalentintegrations.menu.TransmutationMachineMenu;
 import com.skallistey.equivalentintegrations.menu.TransmutationGeneratorMenu;
+import com.skallistey.equivalentintegrations.menu.ConjurationAssemblerMenu;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
@@ -70,6 +71,8 @@ public final class ModContent {
             MENUS.register("transmutation_machine", () -> IForgeMenuType.create(TransmutationMachineMenu::new));
     public static final RegistryObject<MenuType<TransmutationGeneratorMenu>> TRANSMUTATION_GENERATOR_MENU =
             MENUS.register("transmutation_generator", () -> IForgeMenuType.create(TransmutationGeneratorMenu::new));
+    public static final RegistryObject<MenuType<ConjurationAssemblerMenu>> CONJURATION_ASSEMBLER_MENU =
+            MENUS.register("conjuration_assembler", () -> IForgeMenuType.create(ConjurationAssemblerMenu::new));
 
     public static final RegistryObject<BlockEntityType<TransmutationMachineBlockEntity>> TRANSMUTATION_MACHINE =
             BLOCK_ENTITIES.register("transmutation_machine",
