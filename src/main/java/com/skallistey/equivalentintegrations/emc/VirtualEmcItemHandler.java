@@ -153,12 +153,12 @@ public final class VirtualEmcItemHandler implements IItemHandler {
                 ? BigInteger.valueOf(stack.getCount()) : BigInteger.ZERO;
         BigInteger credit = gross.subtract(efficiencyCost).max(BigInteger.ZERO);
 
+        ServerPlayer onlinePlayer = server.getPlayerList().getPlayer(owner);
+        if (!known && onlinePlayer == null) return stack;
         if (simulate) return ItemStack.EMPTY;
 
-        ServerPlayer onlinePlayer = server.getPlayerList().getPlayer(owner);
         if (!known) {
             // ProjectE's offline provider is immutable: learning requires the owner to be online.
-            if (onlinePlayer == null) return stack;
             PlayerAttemptLearnEvent event = new PlayerAttemptLearnEvent(onlinePlayer,
                     ItemInfo.fromStack(single), persistent);
             if (MinecraftForge.EVENT_BUS.post(event) || !knowledge.addKnowledge(persistent)) return stack;
