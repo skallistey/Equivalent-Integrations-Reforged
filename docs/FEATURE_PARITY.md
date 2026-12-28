@@ -35,7 +35,7 @@ Statuses:
 | Managed EMC owner abstraction | `impl/ManagedEMCManager.java`, `OfflineEMCWorldData.java`, Technical Details | CONFIRMED / AUDIT_PENDING | Safe online/offline balance handling and login reconciliation. |
 | EMC change event | `api/events/EMCChangedEvent.java` | CONFIRMED | Preserve event-driven invalidation/updates. |
 | ProjectE adapter | `integrations/projecte/ProjectEWrapper.java`, `DummyKnowledgeProvider.java` | CONFIRMED / AUDIT_PENDING | Reimplement against the exact 1.18.2 ProjectE API. |
-| Virtual EMC inventory | `storage/EMCInventory.java`, `EMCItemHandler.java` | CONFIRMED / AUDIT_PENDING | Preserve known-item listing and EMC-priced extraction/insertion. |
+| Virtual EMC inventory | `storage/EMCInventory.java`, `EMCItemHandler.java` | CONFIRMED / AUDIT_PENDING | Preserve known-item listing and EMC-priced extraction/insertion; normal Chamber imports/exports, Disassembler imports only. |
 | Slotless automation handler | `storage/SlotlessEMCItemHandler.java`, CommonCapabilities adapter | CONFIRMED / AUDIT_PENDING | Verify exact optional capability behavior and automation compatibility. |
 | Real machine inventory | `TransmutationTileEntityBase.java`, machine stack handlers | CONFIRMED / AUDIT_PENDING | Keep owner talisman/upgrades separate from virtual external inventory. |
 | Item/NBT/damage matching | `util/ItemStackUtils.java`, EMC/storage code | AUDIT_PENDING | Preserve equivalence rules and avoid accidental NBT/durability merging. |
