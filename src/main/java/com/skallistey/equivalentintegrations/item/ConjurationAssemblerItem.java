@@ -169,14 +169,14 @@ public final class ConjurationAssemblerItem extends Item {
         ItemStack singleFilter = filter.copy();
         singleFilter.setCount(1);
         assembler.getOrCreateTag().put(FILTER_TAG, singleFilter.save(new CompoundTag()));
-        assembler.getOrCreateTag().putInt("CustomModelData", 17);
+        assembler.getOrCreateTag().putInt("CustomModelData", getColor(assembler) + 1);
         return true;
     }
 
     public static void clearFilter(ItemStack stack) {
         if (stack.hasTag()) {
             stack.getTag().remove(FILTER_TAG);
-            stack.getTag().putInt("CustomModelData", getColor(stack) + 1);
+            stack.getTag().putInt("CustomModelData", 0);
         }
     }
 
@@ -188,7 +188,7 @@ public final class ConjurationAssemblerItem extends Item {
     public static void setColor(ItemStack stack, int color) {
         int safeColor = Math.max(0, Math.min(15, color));
         stack.getOrCreateTag().putInt(COLOR_TAG, safeColor);
-        stack.getOrCreateTag().putInt("CustomModelData", getFilter(stack).isEmpty() ? safeColor + 1 : 17);
+        stack.getOrCreateTag().putInt("CustomModelData", getFilter(stack).isEmpty() ? 0 : safeColor + 1);
     }
 
     public static boolean matchesFilter(ItemStack assembler, ItemStack candidate) {
