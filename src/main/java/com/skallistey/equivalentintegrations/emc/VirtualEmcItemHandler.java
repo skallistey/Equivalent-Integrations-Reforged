@@ -22,11 +22,11 @@ import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.registries.ForgeRegistries;
 import com.skallistey.equivalentintegrations.block.TransmutationMachineBlock;
 import com.skallistey.equivalentintegrations.block.TransmutationMachineBlockEntity;
+import com.skallistey.equivalentintegrations.config.ModCommonConfig;
 
 /** Server-side virtual inventory backed by a player's ProjectE knowledge and EMC balance. */
 public final class VirtualEmcItemHandler implements IItemHandler {
     private static final int EMPTY_COMPATIBILITY_SLOTS = 64;
-    private static final int MAX_EXPOSED_STACK = 1_000_000;
     private static final Map<UUID, Set<VirtualEmcItemHandler>> INSTANCES = new HashMap<>();
 
     private final TransmutationMachineBlockEntity machine;
@@ -125,7 +125,7 @@ public final class VirtualEmcItemHandler implements IItemHandler {
         long value = ProjectEEmcAdapter.getValue(single(result));
         if (value <= 0) return ItemStack.EMPTY;
         BigInteger affordable = cachedBalance.divide(BigInteger.valueOf(value));
-        int count = affordable.min(BigInteger.valueOf(MAX_EXPOSED_STACK)).intValue();
+        int count = affordable.min(BigInteger.valueOf(ModCommonConfig.MAXIMUM_EXPOSED_STACK_SIZE.get())).intValue();
         if (count <= 0) return ItemStack.EMPTY;
         result.setCount(count);
         return result;
@@ -182,7 +182,7 @@ public final class VirtualEmcItemHandler implements IItemHandler {
         if (value <= 0) return ItemStack.EMPTY;
 
         BigInteger available = cachedBalance;
-        int count = Math.min(amount, MAX_EXPOSED_STACK);
+        int count = Math.min(amount, ModCommonConfig.MAXIMUM_EXPOSED_STACK_SIZE.get());
         BigInteger unitValue = BigInteger.valueOf(value);
         count = Math.min(count, available.divide(unitValue).min(BigInteger.valueOf(Integer.MAX_VALUE)).intValue());
 
@@ -212,7 +212,7 @@ public final class VirtualEmcItemHandler implements IItemHandler {
     @Override
     public int getSlotLimit(int slot) {
         refreshKnowledge();
-        return slot >= 0 && slot < knowledgeCache.size() ? MAX_EXPOSED_STACK : 0;
+        return slot >= 0 && slot < knowledgeCache.size() ? ModCommonConfig.MAXIMUM_EXPOSED_STACK_SIZE.get() : 0;
     }
 
     @Override
