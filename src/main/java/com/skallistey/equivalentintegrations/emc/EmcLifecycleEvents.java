@@ -25,7 +25,7 @@ public final class EmcLifecycleEvents {
         }
 
         MinecraftServer server = player.getServer();
-        if (server == null || server.isStopped()) {
+        if (server == null) {
             return;
         }
 
