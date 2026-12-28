@@ -119,6 +119,9 @@ public final class VirtualEmcItemHandler implements IItemHandler {
 
     @Override
     public ItemStack getStackInSlot(int slot) {
+        // The original Disassembler is import-only. Do not advertise virtual
+        // extractable stacks to storage networks when extraction is disabled.
+        if (!canExport()) return ItemStack.EMPTY;
         refreshKnowledge();
         if (slot < 0 || slot >= knowledgeCache.size()) return ItemStack.EMPTY;
         ItemStack result = knowledgeCache.get(slot).createStack();
@@ -177,6 +180,11 @@ public final class VirtualEmcItemHandler implements IItemHandler {
     @Override
     public ItemStack extractItem(int slot, int amount, boolean simulate) {
         if (!canExport() || amount <= 0) return ItemStack.EMPTY;
+        // Storage networks may poll this handler between the periodic EMC
+        // invalidation ticks. Rebuild affordability from ProjectE's live
+        // balance before calculating the output amount, otherwise a stale
+        // cache can turn a partially affordable extraction into a total failure.
+        knowledgeDirty = true;
         refreshKnowledge();
         if (slot < 0 || slot >= knowledgeCache.size()) return ItemStack.EMPTY;
 
@@ -219,8 +227,16 @@ public final class VirtualEmcItemHandler implements IItemHandler {
 
     @Override
     public boolean isItemValid(int slot, ItemStack stack) {
-        return slot >= 0 && slot < getSlots() && allowedByMachine(stack)
-                && ProjectEEmcAdapter.hasValue(stack);
+        if (stack.isEmpty() || slot < 0 || slot >= getSlots() || !allowedByMachine(stack)
+                || !ProjectEEmcAdapter.hasValue(stack)) {
+            return false;
+        }
+
+        ItemInfo persistent = ProjectEEmcAdapter.getPersistentInfo(single(stack));
+        boolean known = provider().hasKnowledge(persistent);
+        // Match insertItem's real acceptance rules so AE2/RS do not advertise
+        // unknown items as insertable when the Alchemical Algorithms are absent.
+        return known || !machine.getInventory().getStackInSlot(1).isEmpty();
     }
 
     private static ItemStack single(ItemStack stack) {
