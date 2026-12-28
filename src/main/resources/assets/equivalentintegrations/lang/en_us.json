@@ -1,15 +1,13 @@
 {
   "message.equivalentintegrations.machine.not_owner": "This machine is bound to another player.",
-  "message.equivalentintegrations.machine.gui_not_ready": "Machine interface is not available yet."
-,
+  "message.equivalentintegrations.machine.gui_not_ready": "Machine interface is not available yet.",
   "block.equivalentintegrations.transmutation_chamber": "Transmutation Chamber",
   "block.equivalentintegrations.transmutation_disassembler": "Transmutation Disassembler",
   "block.equivalentintegrations.transmutation_generator": "Transmutation Generator",
   "item.equivalentintegrations.soulbound_talisman": "Soulbound Talisman",
   "item.equivalentintegrations.alchemical_algorithms": "Alchemical Algorithms",
   "item.equivalentintegrations.efficiency_catalyst": "Efficiency Catalyst",
-  "item.equivalentintegrations.conjuration_assembler": "Conjuration Assembler"
-,
+  "item.equivalentintegrations.conjuration_assembler": "Conjuration Assembler",
   "container.equivalentintegrations.conjuration_assembler": "Conjuration Assembler",
   "gui.equivalentintegrations.nbt_blocked": "Forbid NBT: ON",
   "gui.equivalentintegrations.nbt_allowed": "Forbid NBT: OFF",
@@ -23,13 +21,23 @@
   "gui.equivalentintegrations.assembler.color": "Color",
   "gui.equivalentintegrations.assembler.filter": "Filter",
   "gui.equivalentintegrations.assembler.color_number": "Color %s",
-  "message.equivalentintegrations.assembler.not_owner": "This Conjuration Assembler belongs to another player."
-,
+  "message.equivalentintegrations.assembler.not_owner": "This Conjuration Assembler belongs to another player.",
   "container.equivalentintegrations.transmutation_chamber": "Transmutation Chamber",
   "container.equivalentintegrations.transmutation_disassembler": "Transmutation Disassembler",
   "container.equivalentintegrations.transmutation_generator": "Transmutation Generator",
   "gui.equivalentintegrations.forbid_nbt": "Forbid items with NBT data",
   "gui.equivalentintegrations.forbid_damaged": "Forbid damaged items",
   "gui.equivalentintegrations.efficiency_threshold": "Threshold: %s",
-  "gui.equivalentintegrations.efficiency_unlimited": "Unlimited"
+  "gui.equivalentintegrations.efficiency_unlimited": "Unlimited",
+  "itemGroup.equivalentintegrations": "Equivalent Integrations",
+  "tooltip.equivalentintegrations.soulbound_talisman": "Right-click to bind to a player. Machines use the owner's EMC.",
+  "tooltip.equivalentintegrations.talisman_owner": "EMC owner: %s",
+  "message.equivalentintegrations.talisman.bound": "Soulbound to %s for EMC.",
+  "tooltip.equivalentintegrations.alchemical_algorithms": "Allows the Transmutation Chamber to learn unknown items when inserted.",
+  "tooltip.equivalentintegrations.efficiency_catalyst": "Raises the Transmutation Chamber's efficiency threshold. Up to 3 catalysts.",
+  "tooltip.equivalentintegrations.conjuration_assembler": "Shift + right-click to bind and configure its filter. Use on blocks to conjure items for EMC.",
+  "tooltip.equivalentintegrations.assembler_filter": "Filter: %s",
+  "tooltip.equivalentintegrations.transmutation_chamber": "Provides virtual items from ProjectE knowledge. Extracting items consumes the owner's EMC.",
+  "tooltip.equivalentintegrations.transmutation_disassembler": "Accepts items and converts their value into the owner's EMC.",
+  "tooltip.equivalentintegrations.transmutation_generator": "Converts the owner's EMC into Forge Energy (FE)."
 }

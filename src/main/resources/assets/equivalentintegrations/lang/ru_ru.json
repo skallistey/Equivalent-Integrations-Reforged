@@ -1,15 +1,13 @@
 {
   "message.equivalentintegrations.machine.not_owner": "Эта машина привязана к другому игроку.",
-  "message.equivalentintegrations.machine.gui_not_ready": "Интерфейс машины пока не готов."
-,
+  "message.equivalentintegrations.machine.gui_not_ready": "Интерфейс машины пока не готов.",
   "block.equivalentintegrations.transmutation_chamber": "Камера трансмутации",
   "block.equivalentintegrations.transmutation_disassembler": "Разборщик трансмутации",
   "block.equivalentintegrations.transmutation_generator": "Генератор трансмутации",
   "item.equivalentintegrations.soulbound_talisman": "Талисман привязки",
   "item.equivalentintegrations.alchemical_algorithms": "Алхимические алгоритмы",
   "item.equivalentintegrations.efficiency_catalyst": "Катализатор эффективности",
-  "item.equivalentintegrations.conjuration_assembler": "Сборщик призыва"
-,
+  "item.equivalentintegrations.conjuration_assembler": "Сборщик призыва",
   "container.equivalentintegrations.conjuration_assembler": "Сборщик призыва",
   "gui.equivalentintegrations.nbt_blocked": "Запретить NBT: ВКЛ",
   "gui.equivalentintegrations.nbt_allowed": "Запретить NBT: ВЫКЛ",
@@ -23,13 +21,23 @@
   "gui.equivalentintegrations.assembler.color": "Цвет",
   "gui.equivalentintegrations.assembler.filter": "Фильтр",
   "gui.equivalentintegrations.assembler.color_number": "Цвет %s",
-  "message.equivalentintegrations.assembler.not_owner": "Этот Сборщик призыва принадлежит другому игроку."
-,
+  "message.equivalentintegrations.assembler.not_owner": "Этот Сборщик призыва принадлежит другому игроку.",
   "container.equivalentintegrations.transmutation_chamber": "Камера трансмутации",
   "container.equivalentintegrations.transmutation_disassembler": "Разборщик трансмутации",
   "container.equivalentintegrations.transmutation_generator": "Генератор трансмутации",
   "gui.equivalentintegrations.forbid_nbt": "Запретить предметы с NBT-данными",
   "gui.equivalentintegrations.forbid_damaged": "Запретить повреждённые предметы",
   "gui.equivalentintegrations.efficiency_threshold": "Порог: %s",
-  "gui.equivalentintegrations.efficiency_unlimited": "Неограниченно"
+  "gui.equivalentintegrations.efficiency_unlimited": "Неограниченно",
+  "itemGroup.equivalentintegrations": "Equivalent Integrations",
+  "tooltip.equivalentintegrations.soulbound_talisman": "ПКМ: привязать к игроку. Машины используют EMC владельца.",
+  "tooltip.equivalentintegrations.talisman_owner": "Владелец EMC: %s",
+  "message.equivalentintegrations.talisman.bound": "Талисман связан по EMC с игроком %s.",
+  "tooltip.equivalentintegrations.alchemical_algorithms": "Позволяет камере трансмутации изучать неизвестные предметы при сдаче.",
+  "tooltip.equivalentintegrations.efficiency_catalyst": "Повышает порог эффективности камеры трансмутации. До 3 катализаторов.",
+  "tooltip.equivalentintegrations.conjuration_assembler": "Shift + ПКМ: привязать к себе и настроить фильтр. Применяйте к блокам для призыва предметов за EMC.",
+  "tooltip.equivalentintegrations.assembler_filter": "Фильтр: %s",
+  "tooltip.equivalentintegrations.transmutation_chamber": "Хранит виртуальные предметы из знаний ProjectE. Извлечение расходует EMC владельца.",
+  "tooltip.equivalentintegrations.transmutation_disassembler": "Принимает предметы и преобразует их стоимость в EMC владельца.",
+  "tooltip.equivalentintegrations.transmutation_generator": "Преобразует EMC владельца в энергию Forge Energy (FE)."
 }

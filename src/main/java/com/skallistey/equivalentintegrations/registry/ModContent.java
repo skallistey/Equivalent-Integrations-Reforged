@@ -13,6 +13,7 @@ import com.skallistey.equivalentintegrations.menu.TransmutationMachineMenu;
 import com.skallistey.equivalentintegrations.menu.TransmutationGeneratorMenu;
 import com.skallistey.equivalentintegrations.menu.ConjurationAssemblerMenu;
 import net.minecraft.world.item.BlockItem;
+import com.skallistey.equivalentintegrations.item.DescriptiveBlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Item;
@@ -61,11 +62,11 @@ public final class ModContent {
             "conjuration_assembler", () -> new ConjurationAssemblerItem(new Item.Properties().tab(CREATIVE_TAB)));
 
     public static final RegistryObject<Item> TRANSMUTATION_CHAMBER_ITEM = ITEMS.register(
-            "transmutation_chamber", () -> new BlockItem(TRANSMUTATION_CHAMBER.get(), new Item.Properties().tab(CREATIVE_TAB)));
+            "transmutation_chamber", () -> new DescriptiveBlockItem(TRANSMUTATION_CHAMBER.get(), new Item.Properties().tab(CREATIVE_TAB), "tooltip.equivalentintegrations.transmutation_chamber"));
     public static final RegistryObject<Item> TRANSMUTATION_DISASSEMBLER_ITEM = ITEMS.register(
-            "transmutation_disassembler", () -> new BlockItem(TRANSMUTATION_DISASSEMBLER.get(), new Item.Properties().tab(CREATIVE_TAB)));
+            "transmutation_disassembler", () -> new DescriptiveBlockItem(TRANSMUTATION_DISASSEMBLER.get(), new Item.Properties().tab(CREATIVE_TAB), "tooltip.equivalentintegrations.transmutation_disassembler"));
     public static final RegistryObject<Item> TRANSMUTATION_GENERATOR_ITEM = ITEMS.register(
-            "transmutation_generator", () -> new BlockItem(TRANSMUTATION_GENERATOR.get(), new Item.Properties().tab(CREATIVE_TAB)));
+            "transmutation_generator", () -> new DescriptiveBlockItem(TRANSMUTATION_GENERATOR.get(), new Item.Properties().tab(CREATIVE_TAB), "tooltip.equivalentintegrations.transmutation_generator"));
 
     public static final RegistryObject<MenuType<TransmutationMachineMenu>> TRANSMUTATION_MACHINE_MENU =
             MENUS.register("transmutation_machine", () -> IForgeMenuType.create(TransmutationMachineMenu::new));
