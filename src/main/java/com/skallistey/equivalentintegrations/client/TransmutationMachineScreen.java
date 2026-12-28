@@ -25,6 +25,6 @@ public final class TransmutationMachineScreen extends AbstractContainerScreen<Tr
     @Override
     protected void renderLabels(PoseStack pose, int mouseX, int mouseY) {
         font.draw(pose, title, 8, 6, 0x404040);
-        font.draw(pose, inventory.getDisplayName(), 8, imageHeight - 94, 0x404040);
+        font.draw(pose, new net.minecraft.network.chat.TextComponent("Inventory"), 8, imageHeight - 94, 0x404040);
     }
 }
