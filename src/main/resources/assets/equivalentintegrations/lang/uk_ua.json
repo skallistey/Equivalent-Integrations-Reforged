@@ -28,4 +28,6 @@
   "container.equivalentintegrations.transmutation_chamber": "Камера трансмутації",
   "container.equivalentintegrations.transmutation_disassembler": "Розбирач трансмутації",
   "container.equivalentintegrations.transmutation_generator": "Генератор трансмутації"
+  "gui.equivalentintegrations.forbid_nbt": "Заборонити предмети з NBT-даними",
+  "gui.equivalentintegrations.forbid_damaged": "Заборонити пошкоджені предмети"
 }
