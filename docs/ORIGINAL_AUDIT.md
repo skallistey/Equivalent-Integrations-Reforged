@@ -210,6 +210,32 @@ Forge 1.18.2 has a later recommended build **40.3.0** (2024-06-05) and the Forge
 
 This is a dependency/version selection, not a claim that a build has already passed.
 
+
+## ProjectE 1.18.2 API migration map (verified against upstream `mc1.18.x` source)
+
+Inspected the official ProjectE source branch `mc1.18.x` and its API classes:
+- `ProjectEAPI.getEMCProxy()` and `getTransmutationProxy()` remain the public entry points.
+- `IEMCProxy` exposes `hasValue`, `getValue`, `getSellValue`, and `getPersistentInfo`. Old 1.12 names such as `getEmcValue` / `getEmcSellValue` are not the target API.
+- `ITransmutationProxy.getKnowledgeProviderFor(UUID)` returns `IKnowledgeProvider`.
+- `IKnowledgeProvider.getEmc()` and `setEmc()` use `BigInteger`, not `double`/primitive `long`.
+- `IKnowledgeProvider.getKnowledge()` returns a `Set<ItemInfo>`, not a `List<ItemStack>`. Convert with `ItemInfo.createStack()`; preserve ItemInfo's immutable item+NBT identity and avoid merging different NBT variants.
+- `IKnowledgeProvider.sync()` accepts a 1.18.2 `ServerPlayer`; the API also separates EMC and knowledge sync methods.
+- `PlayerKnowledgeChangeEvent` is a Forge EventBus event carrying a UUID. The 1.12 event package and handler signatures are different.
+- Critical: ProjectE documents that the provider returned for an offline UUID is immutable. The port must retain its own persistent offline EMC shadow/balance and reconcile it on login; do not call `setEmc` on an offline ProjectE provider and assume it succeeds.
+- `ItemInfo` contains immutable Item + optional CompoundTag identity. `getPersistentInfo` can normalize NBT to ProjectE's persisted knowledge identity; use this deliberately when implementing learned-item matching.
+
+The ProjectE 1.18.x branch `gradle.properties` identifies ProjectE version 1.0.2, Minecraft 1.18.2 and a minimum Forge version of 40.1.16. The selected ProjectE runtime artifact remains CurseForge file 4860857 (PE1.0.2).
+
+### Verified ProjectE 1.18.2 registry names for recipe migration
+
+From `PEBlocks.java` and `PEItems.java` on ProjectE `mc1.18.x`:
+- Transmutation Table block item: `projecte:transmutation_table`.
+- Transmutation Tablet: `projecte:transmutation_tablet`.
+- Repair Talisman: `projecte:repair_talisman`.
+- Alchemical Bags are 16 separate items: `projecte:white_alchemical_bag`, `orange_alchemical_bag`, `magenta_alchemical_bag`, `light_blue_alchemical_bag`, `yellow_alchemical_bag`, `lime_alchemical_bag`, `pink_alchemical_bag`, `gray_alchemical_bag`, `light_gray_alchemical_bag`, `cyan_alchemical_bag`, `purple_alchemical_bag`, `blue_alchemical_bag`, `brown_alchemical_bag`, `green_alchemical_bag`, `red_alchemical_bag`, `black_alchemical_bag`.
+
+The 1.12.2 assembler recipe accepted any metadata/color of the old bag. The 1.18.2 recipe must preserve that wildcard behavior by accepting all 16 bag items (or a verified ProjectE item tag if one exists).
+
 ## Remaining audit work
 
 - [ ] Read every machine, storage, ProjectE, item, event, packet, command, and integration class in full.
