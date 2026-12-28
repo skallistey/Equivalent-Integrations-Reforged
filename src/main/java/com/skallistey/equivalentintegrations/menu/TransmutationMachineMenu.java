@@ -29,7 +29,10 @@ public final class TransmutationMachineMenu extends AbstractContainerMenu {
 
         addSlot(new SlotItemHandler(machine.getInventory(), 0, 26, 35));
         addSlot(new SlotItemHandler(machine.getInventory(), 1, 80, 35));
-        if (machine.getBlockState().getBlock() instanceof TransmutationMachineBlock block\n                && block.getKind() == TransmutationMachineBlock.MachineKind.CHAMBER) {\n            addSlot(new SlotItemHandler(machine.getInventory(), 2, 134, 35));\n        }
+        if (machine.getBlockState().getBlock() instanceof TransmutationMachineBlock block
+                && block.getKind() == TransmutationMachineBlock.MachineKind.CHAMBER) {
+            addSlot(new SlotItemHandler(machine.getInventory(), 2, 134, 35));
+        }
 
         addPlayerInventory(playerInventory);
     }
