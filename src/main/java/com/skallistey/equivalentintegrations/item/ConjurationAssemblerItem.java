@@ -141,14 +141,12 @@ public final class ConjurationAssemblerItem extends Item {
         if (hand != InteractionHand.MAIN_HAND) return InteractionResultHolder.fail(stack);
         if (!level.isClientSide) {
             UUID owner = getOwner(stack);
-            if (owner == null) {
+            // Upstream behavior lets the sneaking player rebind the assembler,
+            // retaining its filter and colour while changing only its owner.
+            if (!player.getUUID().equals(owner)) {
                 stack.getOrCreateTag().putUUID(OWNER_TAG, player.getUUID());
                 player.getInventory().setChanged();
                 owner = player.getUUID();
-            }
-            if (!owner.equals(player.getUUID())) {
-                player.displayClientMessage(new TranslatableComponent("message.equivalentintegrations.assembler.not_owner"), true);
-                return InteractionResultHolder.fail(stack);
             }
             if (player instanceof ServerPlayer serverPlayer) {
                 int slot = player.getInventory().selected;
