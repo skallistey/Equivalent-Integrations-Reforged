@@ -1,4 +1,12 @@
 {
   "message.equivalentintegrations.machine.not_owner": "Ця машина прив’язана до іншого гравця.",
   "message.equivalentintegrations.machine.gui_not_ready": "Інтерфейс машини поки не готовий."
+,
+  "block.equivalentintegrations.transmutation_chamber": "Камера трансмутації",
+  "block.equivalentintegrations.transmutation_disassembler": "Розбирач трансмутації",
+  "block.equivalentintegrations.transmutation_generator": "Генератор трансмутації",
+  "item.equivalentintegrations.soulbound_talisman": "Талісман прив’язки",
+  "item.equivalentintegrations.alchemical_algorithms": "Алхімічні алгоритми",
+  "item.equivalentintegrations.efficiency_catalyst": "Каталізатор ефективності",
+  "item.equivalentintegrations.conjuration_assembler": "Збирач виклику"
 }
