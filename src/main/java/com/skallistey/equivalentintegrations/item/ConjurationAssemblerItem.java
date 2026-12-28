@@ -5,7 +5,7 @@ import javax.annotation.Nullable;
 import com.skallistey.equivalentintegrations.emc.ProjectEEmcAdapter;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
-import net.minecraft.network.chat.TextComponent;
+import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.context.UseOnContext;
@@ -56,7 +56,7 @@ public final class ConjurationAssemblerItem extends Item {
                 owner = player.getUUID();
             }
             if (!owner.equals(player.getUUID())) {
-                player.displayClientMessage(new TextComponent("This Conjuration Assembler belongs to another player."), true);
+                player.displayClientMessage(new TranslatableComponent("message.equivalentintegrations.assembler.not_owner"), true);
                 return InteractionResultHolder.fail(stack);
             }
             if (player instanceof ServerPlayer serverPlayer) {
@@ -64,7 +64,7 @@ public final class ConjurationAssemblerItem extends Item {
                 NetworkHooks.openGui(serverPlayer,
                         new SimpleMenuProvider((id, inventory, viewer) ->
                                 new ConjurationAssemblerMenu(id, inventory, slot),
-                                new TextComponent("Conjuration Assembler")),
+                                new TranslatableComponent("container.equivalentintegrations.conjuration_assembler")),
                         buffer -> buffer.writeVarInt(slot));
             }
         }
