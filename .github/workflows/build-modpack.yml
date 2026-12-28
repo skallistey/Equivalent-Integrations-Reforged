@@ -64,7 +64,7 @@ jobs:
           download_cf 238222 3940240 "jei-1.18.2-9.7.1.255.jar"
 
           declare -A expected=(
-            ["equivalentintegrations-0.1.0-alpha.jar"]="equivalentintegrations"
+            ["equivalentintegrations-1.0-beta.jar"]="equivalentintegrations"
             ["ProjectE-1.18.2-PE1.0.2.jar"]="projecte"
             ["appliedenergistics2-forge-11.7.6.jar"]="ae2"
             ["refinedstorage-1.10.6.jar"]="refinedstorage"
