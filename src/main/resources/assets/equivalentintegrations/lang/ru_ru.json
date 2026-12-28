@@ -9,4 +9,19 @@
   "item.equivalentintegrations.alchemical_algorithms": "Алхимические алгоритмы",
   "item.equivalentintegrations.efficiency_catalyst": "Катализатор эффективности",
   "item.equivalentintegrations.conjuration_assembler": "Сборщик призыва"
+,
+  "container.equivalentintegrations.conjuration_assembler": "Сборщик призыва",
+  "gui.equivalentintegrations.nbt_blocked": "Запретить NBT: ВКЛ",
+  "gui.equivalentintegrations.nbt_allowed": "Запретить NBT: ВЫКЛ",
+  "gui.equivalentintegrations.damage_blocked": "Запретить повреждённые: ВКЛ",
+  "gui.equivalentintegrations.damage_allowed": "Запретить повреждённые: ВЫКЛ",
+  "gui.equivalentintegrations.generator.enable": "Включить генерацию",
+  "gui.equivalentintegrations.generator.disable": "Отключить генерацию",
+  "gui.equivalentintegrations.generator.energy": "FE: %s / %s",
+  "gui.equivalentintegrations.generator.rate": "Выработка: %s FE/т",
+  "gui.equivalentintegrations.assembler.clear_filter": "Очистить фильтр",
+  "gui.equivalentintegrations.assembler.color": "Цвет",
+  "gui.equivalentintegrations.assembler.filter": "Фильтр",
+  "gui.equivalentintegrations.assembler.color_number": "Цвет %s",
+  "message.equivalentintegrations.assembler.not_owner": "Этот Сборщик призыва принадлежит другому игроку."
 }
