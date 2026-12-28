@@ -71,7 +71,7 @@ public final class TransmutationGeneratorBlock extends BaseEntityBlock {
                 return InteractionResult.CONSUME;
             }
             if (player instanceof ServerPlayer serverPlayer) {
-                NetworkHooks.openScreen(serverPlayer,
+                NetworkHooks.openGui(serverPlayer,
                         new SimpleMenuProvider((id, inventory, viewer) ->
                                 new TransmutationGeneratorMenu(id, inventory, generator),
                                 new TranslatableComponent("container.equivalentintegrations.transmutation_generator")), pos);
