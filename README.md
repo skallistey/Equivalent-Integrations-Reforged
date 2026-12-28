@@ -18,7 +18,7 @@ The goal is a faithful, full-featured port: preserve the original gameplay, EMC 
 
 The latest ForgeGradle compile passed in [GitHub Actions run 52205295195](https://github.com/skallistey/Equivalent-Integrations-Reforged/actions/runs/52205295195). Build baseline: Minecraft 1.18.2, Forge 40.3.0, Java 17, ProjectE 1.18.2-PE1.0.2. See [build baseline](docs/BUILD_BASELINE.md) and [feature parity checklist](docs/FEATURE_PARITY.md).
 
-The original Chamber/Disassembler screen layout and artwork requirements are recorded in [Original GUI specification](docs/ORIGINAL_GUI_SPEC.md). The port must use the two distinct upstream 182×154 GUI textures and preserve the original indicator positions, tooltips, and block texture distinctions; the document is a reference specification, not a claim that the artwork has already been integrated.
+The original Chamber and Disassembler GUI PNGs, machine side/top textures, and core upgrade item icons are now integrated byte-for-byte from the audited upstream revision. Their 1.18.2 block models and active/inactive blockstates preserve the original texture distinctions. The 182×154 screens now use separate original backgrounds, original slot coordinates, restriction indicators, and the Chamber catalyst efficiency tooltip. See [Original GUI specification](docs/ORIGINAL_GUI_SPEC.md). Remaining visual work includes the Generator and Conjuration Assembler artwork and in-game GUI verification.
 
 Major remaining work: integrate original custom textures and block models, complete exact Chamber/Disassembler GUI parity, runtime/gameplay verification, remaining commands and optional integrations, dedicated-server tests, and balance/transaction edge-case tests. See:
 
