@@ -82,6 +82,7 @@ public final class TransmutationGeneratorBlockEntity extends BlockEntity {
         if (!Objects.equals(owner, playerId)) {
             refundUnusedEmc();
             owner = playerId;
+            generationEnabled = false;
             setChanged();
             sync();
         }
