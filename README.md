@@ -14,7 +14,7 @@ The goal is a faithful, full-featured port: preserve the original gameplay, EMC 
 
 ## Project status
 
-**Stage:** Forge 1.18.2 scaffold committed and CI build passed. The first EMC Core implementation is in place: ProjectE online balance access, persistent offline balance shadow, and login/logout reconciliation. Machine gameplay, item valuation integration, and end-to-end EMC transaction tests remain in progress.
+**Stage:** Forge 1.18.2 scaffold committed and CI build passed. The first EMC Core implementation is in place: ProjectE online balance access, persistent offline balance shadow, and login/logout reconciliation. Machine gameplay, knowledge synchronization/events, and end-to-end EMC transaction tests remain in progress.
 
 Build baseline: Minecraft 1.18.2, Forge 40.3.0, Java 17, ProjectE 1.18.2-PE1.0.2. See [build baseline](docs/BUILD_BASELINE.md) and [feature parity checklist](docs/FEATURE_PARITY.md).
 
