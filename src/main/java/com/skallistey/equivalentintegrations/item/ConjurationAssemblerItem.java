@@ -69,7 +69,7 @@ public final class ConjurationAssemblerItem extends Item {
         if (owner == null || !owner.equals(player.getUUID())) return InteractionResult.FAIL;
 
         ItemStack filter = getFilter(assembler);
-        if (filter.isEmpty() || filter.hasTag() || filter.isDamaged()) return InteractionResult.PASS;
+        if (filter.isEmpty()) return InteractionResult.PASS;
         Level level = context.getLevel();
         if (level.isClientSide) return InteractionResult.SUCCESS;
         if (!(player instanceof ServerPlayer serverPlayer)) return InteractionResult.PASS;
@@ -181,8 +181,7 @@ public final class ConjurationAssemblerItem extends Item {
     }
 
     public static boolean setFilter(ItemStack assembler, ItemStack filter) {
-        if (assembler.isEmpty() || filter.isEmpty() || !ProjectEEmcAdapter.hasValue(filter)
-                || filter.hasTag() || filter.isDamaged()) return false;
+        if (assembler.isEmpty() || filter.isEmpty() || !ProjectEEmcAdapter.hasValue(filter)) return false;
         ItemStack singleFilter = filter.copy();
         singleFilter.setCount(1);
         assembler.getOrCreateTag().put(FILTER_TAG, singleFilter.save(new CompoundTag()));
@@ -210,6 +209,7 @@ public final class ConjurationAssemblerItem extends Item {
 
     public static boolean matchesFilter(ItemStack assembler, ItemStack candidate) {
         ItemStack filter = getFilter(assembler);
-        return !filter.isEmpty() && !candidate.isEmpty() && ItemStack.isSame(filter, candidate);
+        // Upstream filter matching intentionally ignores NBT and durability.
+        return !filter.isEmpty() && !candidate.isEmpty() && filter.getItem() == candidate.getItem();
     }
 }
