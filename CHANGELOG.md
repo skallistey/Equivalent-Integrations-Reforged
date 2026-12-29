@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+- Removed `TransmutationInventory` construction from AE2 storage requests to avoid accessing ProjectE player capabilities from an invalid storage-bus context.
+- Added guarded access to ProjectE knowledge capabilities when they are temporarily unavailable.
+- Improved handling of EMC stored in Klein Stars during virtual inventory transactions.
+- Added synchronization for EMC changes, learned-item knowledge and the ProjectE EMC scoreboard.
+
+### Performance
+- Kept the learned-item index cached and retryable when ProjectE knowledge data is not yet available.
+- Read the EMC balance from ProjectE directly instead of maintaining a separate balance cache.
+
 ## 1.0-beta — Minecraft 1.18.2 / Forge
 
 First public beta of the 1.18.2 port.
