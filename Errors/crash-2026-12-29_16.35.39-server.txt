@@ -1,0 +1,560 @@
+---- Minecraft Crash Report ----
+// Don't be sad, have a hug! <3
+
+Time: 12/29/26, 4:35 PM
+Description: Ticking GridNode
+
+java.lang.NullPointerException: Ticking GridNode
+	at net.minecraftforge.common.util.LazyOptional.orElseThrow(LazyOptional.java:281) ~[forge-1.18.2-40.3.11-universal.jar%23386!/:?] {re:mixin,re:classloading}
+	at moze_intel.projecte.gameObjs.container.inventory.TransmutationInventory.<init>(TransmutationInventory.java:49) ~[ProjectE-1.18.2-PE1.0.2.jar%23295!/:1.0.2] {re:classloading}
+	at com.skallistey.equivalentintegrations.emc.VirtualEmcItemHandler.transmutation(VirtualEmcItemHandler.java:117) ~[equivalentintegrations-1.0-beta.jar%23161!/:1.0-beta] {re:classloading}
+	at com.skallistey.equivalentintegrations.emc.VirtualEmcItemHandler.getStackInSlot(VirtualEmcItemHandler.java:139) ~[equivalentintegrations-1.0-beta.jar%23161!/:1.0-beta] {re:classloading}
+	at appeng.me.storage.ExternalStorageFacade$ItemHandlerFacade.getAvailableStacks(ExternalStorageFacade.java:245) ~[appliedenergistics2-forge-11.7.6.jar%2366!/:11.7.6] {re:classloading}
+	at appeng.me.storage.CompositeStorage$InventoryCache.update(CompositeStorage.java:119) ~[appliedenergistics2-forge-11.7.6.jar%2366!/:11.7.6] {re:classloading}
+	at appeng.me.storage.CompositeStorage.onTick(CompositeStorage.java:89) ~[appliedenergistics2-forge-11.7.6.jar%2366!/:11.7.6] {re:classloading}
+	at appeng.parts.storagebus.StorageBusPart.tickingRequest(StorageBusPart.java:264) ~[appliedenergistics2-forge-11.7.6.jar%2366!/:11.7.6] {re:classloading}
+	at appeng.me.service.TickManagerService.unsafeTickingRequest(TickManagerService.java:358) ~[appliedenergistics2-forge-11.7.6.jar%2366!/:11.7.6] {re:classloading}
+	at appeng.me.service.TickManagerService.tickQueue(TickManagerService.java:121) ~[appliedenergistics2-forge-11.7.6.jar%2366!/:11.7.6] {re:classloading}
+	at appeng.me.service.TickManagerService.tickLevelQueue(TickManagerService.java:93) ~[appliedenergistics2-forge-11.7.6.jar%2366!/:11.7.6] {re:classloading}
+	at appeng.me.service.TickManagerService.onLevelEndTick(TickManagerService.java:78) ~[appliedenergistics2-forge-11.7.6.jar%2366!/:11.7.6] {re:classloading}
+	at appeng.me.Grid.onLevelEndTick(Grid.java:262) ~[appliedenergistics2-forge-11.7.6.jar%2366!/:11.7.6] {re:mixin,re:classloading}
+	at appeng.hooks.ticking.TickHandler.onServerLevelTickEnd(TickHandler.java:282) ~[appliedenergistics2-forge-11.7.6.jar%2366!/:11.7.6] {re:classloading}
+	at appeng.hooks.ticking.TickHandler.onLevelTick(TickHandler.java:248) ~[appliedenergistics2-forge-11.7.6.jar%2366!/:11.7.6] {re:classloading}
+	at net.minecraftforge.eventbus.EventBus.doCastFilter(EventBus.java:247) ~[eventbus-5.0.3.jar%232!/:?] {}
+	at net.minecraftforge.eventbus.EventBus.lambda$addListener$11(EventBus.java:239) ~[eventbus-5.0.3.jar%232!/:?] {}
+	at net.minecraftforge.eventbus.EventBus.post(EventBus.java:302) ~[eventbus-5.0.3.jar%232!/:?] {}
+	at net.minecraftforge.eventbus.EventBus.post(EventBus.java:283) ~[eventbus-5.0.3.jar%232!/:?] {}
+	at net.minecraftforge.event.ForgeEventFactory.onPostWorldTick(ForgeEventFactory.java:911) ~[forge-1.18.2-40.3.11-universal.jar%23386!/:?] {re:mixin,re:classloading,pl:mixin:A}
+	at net.minecraft.server.MinecraftServer.m_5703_(MinecraftServer.java:908) ~[client-1.18.2-20220404.173914-srg.jar%23381!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:modernfix-common.mixins.json:perf.dedicated_reload_executor.MinecraftServerMixin,pl:mixin:APP:modernfix-common.mixins.json:core.MinecraftServerMixin,pl:mixin:APP:balm.mixins.json:MinecraftServerMixin,pl:mixin:APP:fastload.mixins.json:server.MinecraftServerMixin,pl:mixin:APP:crafttweaker.mixins.json:common.access.server.AccessMinecraftServer,pl:mixin:A}
+	at net.minecraft.server.MinecraftServer.m_5705_(MinecraftServer.java:842) ~[client-1.18.2-20220404.173914-srg.jar%23381!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:modernfix-common.mixins.json:perf.dedicated_reload_executor.MinecraftServerMixin,pl:mixin:APP:modernfix-common.mixins.json:core.MinecraftServerMixin,pl:mixin:APP:balm.mixins.json:MinecraftServerMixin,pl:mixin:APP:fastload.mixins.json:server.MinecraftServerMixin,pl:mixin:APP:crafttweaker.mixins.json:common.access.server.AccessMinecraftServer,pl:mixin:A}
+	at net.minecraft.client.server.IntegratedServer.m_5705_(IntegratedServer.java:84) ~[client-1.18.2-20220404.173914-srg.jar%23381!/:?] {re:mixin,pl:runtimedistcleaner:A,re:computing_frames,pl:runtimedistcleaner:A,re:classloading,pl:mixin:APP:modernfix-common.mixins.json:perf.thread_priorities.IntegratedServerMixin,pl:mixin:A,pl:runtimedistcleaner:A}
+	at net.minecraft.server.MinecraftServer.m_130011_(MinecraftServer.java:685) ~[client-1.18.2-20220404.173914-srg.jar%23381!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:modernfix-common.mixins.json:perf.dedicated_reload_executor.MinecraftServerMixin,pl:mixin:APP:modernfix-common.mixins.json:core.MinecraftServerMixin,pl:mixin:APP:balm.mixins.json:MinecraftServerMixin,pl:mixin:APP:fastload.mixins.json:server.MinecraftServerMixin,pl:mixin:APP:crafttweaker.mixins.json:common.access.server.AccessMinecraftServer,pl:mixin:A}
+	at net.minecraft.server.MinecraftServer.m_177918_(MinecraftServer.java:261) ~[client-1.18.2-20220404.173914-srg.jar%23381!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:modernfix-common.mixins.json:perf.dedicated_reload_executor.MinecraftServerMixin,pl:mixin:APP:modernfix-common.mixins.json:core.MinecraftServerMixin,pl:mixin:APP:balm.mixins.json:MinecraftServerMixin,pl:mixin:APP:fastload.mixins.json:server.MinecraftServerMixin,pl:mixin:APP:crafttweaker.mixins.json:common.access.server.AccessMinecraftServer,pl:mixin:A}
+	at java.lang.Thread.run(Thread.java:833) [?:?] {re:mixin}
+
+
+A detailed walkthrough of the error, its code path and all known details is as follows:
+---------------------------------------------------------------------------------------
+
+-- Head --
+Thread: Server thread
+Suspected Mods: 
+	Applied Energistics 2 (ae2), Version: 11.7.6
+		Issue tracker URL: https://github.com/AppliedEnergistics/Applied-Energistics-2/issues
+		at TRANSFORMER/ae2@11.7.6/appeng.me.storage.ExternalStorageFacade$ItemHandlerFacade.getAvailableStacks(ExternalStorageFacade.java:245)
+
+	Equivalent Integrations Reforged (equivalentintegrations), Version: 1.0-beta
+		Issue tracker URL: https://github.com/skallistey/Equivalent-Integrations-Reforged/issues
+		at TRANSFORMER/equivalentintegrations@1.0-beta/com.skallistey.equivalentintegrations.emc.VirtualEmcItemHandler.transmutation(VirtualEmcItemHandler.java:117)
+
+	ProjectE (projecte), Version: 1.0.2
+		Issue tracker URL: https://github.com/sinkillerj/ProjectE/issues
+		at TRANSFORMER/projecte@1.0.2/moze_intel.projecte.gameObjs.container.inventory.TransmutationInventory.<init>(TransmutationInventory.java:49)
+Stacktrace:
+	at net.minecraftforge.common.util.LazyOptional.orElseThrow(LazyOptional.java:281) ~[forge-1.18.2-40.3.11-universal.jar%23386!/:?] {re:mixin,re:classloading}
+	at moze_intel.projecte.gameObjs.container.inventory.TransmutationInventory.<init>(TransmutationInventory.java:49) ~[ProjectE-1.18.2-PE1.0.2.jar%23295!/:1.0.2] {re:classloading}
+	at com.skallistey.equivalentintegrations.emc.VirtualEmcItemHandler.transmutation(VirtualEmcItemHandler.java:117) ~[equivalentintegrations-1.0-beta.jar%23161!/:1.0-beta] {re:classloading}
+	at com.skallistey.equivalentintegrations.emc.VirtualEmcItemHandler.getStackInSlot(VirtualEmcItemHandler.java:139) ~[equivalentintegrations-1.0-beta.jar%23161!/:1.0-beta] {re:classloading}
+	at appeng.me.storage.ExternalStorageFacade$ItemHandlerFacade.getAvailableStacks(ExternalStorageFacade.java:245) ~[appliedenergistics2-forge-11.7.6.jar%2366!/:11.7.6] {re:classloading}
+	at appeng.me.storage.CompositeStorage$InventoryCache.update(CompositeStorage.java:119) ~[appliedenergistics2-forge-11.7.6.jar%2366!/:11.7.6] {re:classloading}
+	at appeng.me.storage.CompositeStorage.onTick(CompositeStorage.java:89) ~[appliedenergistics2-forge-11.7.6.jar%2366!/:11.7.6] {re:classloading}
+	at appeng.parts.storagebus.StorageBusPart.tickingRequest(StorageBusPart.java:264) ~[appliedenergistics2-forge-11.7.6.jar%2366!/:11.7.6] {re:classloading}
+	at appeng.me.service.TickManagerService.unsafeTickingRequest(TickManagerService.java:358) ~[appliedenergistics2-forge-11.7.6.jar%2366!/:11.7.6] {re:classloading}
+	at appeng.me.service.TickManagerService.tickQueue(TickManagerService.java:121) ~[appliedenergistics2-forge-11.7.6.jar%2366!/:11.7.6] {re:classloading}
+	at appeng.me.service.TickManagerService.tickLevelQueue(TickManagerService.java:93) ~[appliedenergistics2-forge-11.7.6.jar%2366!/:11.7.6] {re:classloading}
+	at appeng.me.service.TickManagerService.onLevelEndTick(TickManagerService.java:78) ~[appliedenergistics2-forge-11.7.6.jar%2366!/:11.7.6] {re:classloading}
+	at appeng.me.Grid.onLevelEndTick(Grid.java:262) ~[appliedenergistics2-forge-11.7.6.jar%2366!/:11.7.6] {re:mixin,re:classloading}
+-- StorageBusPart being ticked. --
+Details:
+	Node: node@63485cec hosted by appeng.parts.storagebus.StorageBusPart
+	Part Side: up
+	Name: ae2:cable_bus // appeng.blockentity.networking.CableBusBlockEntity
+	Block: CableBusBlock[cable_bus][light_level=0,waterlogged=false]
+	Block location: World: (4,64,4), Section: (at 4,0,4 in 0,4,0; chunk contains blocks 0,-64,0 to 15,447,15), Region: (0,0; contains chunks 0,0 to 31,31, blocks 0,-64,0 to 511,447,511)
+	Block: CableBusBlock[cable_bus][light_level=0,waterlogged=false]
+	Block location: World: (4,64,4), Section: (at 4,0,4 in 0,4,0; chunk contains blocks 0,-64,0 to 15,447,15), Region: (0,0; contains chunks 0,0 to 31,31, blocks 0,-64,0 to 511,447,511)
+	Level: ResourceKey[minecraft:dimension / minecraft:overworld]
+	CurrentTickRate: 10
+	MinTickRate: 5
+	MaxTickRate: 60
+	ConnectedSides: []
+Stacktrace:
+	at appeng.me.service.TickManagerService.unsafeTickingRequest(TickManagerService.java:358) ~[appliedenergistics2-forge-11.7.6.jar%2366!/:11.7.6] {re:classloading}
+	at appeng.me.service.TickManagerService.tickQueue(TickManagerService.java:121) ~[appliedenergistics2-forge-11.7.6.jar%2366!/:11.7.6] {re:classloading}
+	at appeng.me.service.TickManagerService.tickLevelQueue(TickManagerService.java:93) ~[appliedenergistics2-forge-11.7.6.jar%2366!/:11.7.6] {re:classloading}
+	at appeng.me.service.TickManagerService.onLevelEndTick(TickManagerService.java:78) ~[appliedenergistics2-forge-11.7.6.jar%2366!/:11.7.6] {re:classloading}
+	at appeng.me.Grid.onLevelEndTick(Grid.java:262) ~[appliedenergistics2-forge-11.7.6.jar%2366!/:11.7.6] {re:mixin,re:classloading}
+	at appeng.hooks.ticking.TickHandler.onServerLevelTickEnd(TickHandler.java:282) ~[appliedenergistics2-forge-11.7.6.jar%2366!/:11.7.6] {re:classloading}
+	at appeng.hooks.ticking.TickHandler.onLevelTick(TickHandler.java:248) ~[appliedenergistics2-forge-11.7.6.jar%2366!/:11.7.6] {re:classloading}
+	at net.minecraftforge.eventbus.EventBus.doCastFilter(EventBus.java:247) ~[eventbus-5.0.3.jar%232!/:?] {}
+	at net.minecraftforge.eventbus.EventBus.lambda$addListener$11(EventBus.java:239) ~[eventbus-5.0.3.jar%232!/:?] {}
+	at net.minecraftforge.eventbus.EventBus.post(EventBus.java:302) ~[eventbus-5.0.3.jar%232!/:?] {}
+	at net.minecraftforge.eventbus.EventBus.post(EventBus.java:283) ~[eventbus-5.0.3.jar%232!/:?] {}
+	at net.minecraftforge.event.ForgeEventFactory.onPostWorldTick(ForgeEventFactory.java:911) ~[forge-1.18.2-40.3.11-universal.jar%23386!/:?] {re:mixin,re:classloading,pl:mixin:A}
+	at net.minecraft.server.MinecraftServer.m_5703_(MinecraftServer.java:908) ~[client-1.18.2-20220404.173914-srg.jar%23381!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:modernfix-common.mixins.json:perf.dedicated_reload_executor.MinecraftServerMixin,pl:mixin:APP:modernfix-common.mixins.json:core.MinecraftServerMixin,pl:mixin:APP:balm.mixins.json:MinecraftServerMixin,pl:mixin:APP:fastload.mixins.json:server.MinecraftServerMixin,pl:mixin:APP:crafttweaker.mixins.json:common.access.server.AccessMinecraftServer,pl:mixin:A}
+	at net.minecraft.server.MinecraftServer.m_5705_(MinecraftServer.java:842) ~[client-1.18.2-20220404.173914-srg.jar%23381!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:modernfix-common.mixins.json:perf.dedicated_reload_executor.MinecraftServerMixin,pl:mixin:APP:modernfix-common.mixins.json:core.MinecraftServerMixin,pl:mixin:APP:balm.mixins.json:MinecraftServerMixin,pl:mixin:APP:fastload.mixins.json:server.MinecraftServerMixin,pl:mixin:APP:crafttweaker.mixins.json:common.access.server.AccessMinecraftServer,pl:mixin:A}
+	at net.minecraft.client.server.IntegratedServer.m_5705_(IntegratedServer.java:84) ~[client-1.18.2-20220404.173914-srg.jar%23381!/:?] {re:mixin,pl:runtimedistcleaner:A,re:computing_frames,pl:runtimedistcleaner:A,re:classloading,pl:mixin:APP:modernfix-common.mixins.json:perf.thread_priorities.IntegratedServerMixin,pl:mixin:A,pl:runtimedistcleaner:A}
+	at net.minecraft.server.MinecraftServer.m_130011_(MinecraftServer.java:685) ~[client-1.18.2-20220404.173914-srg.jar%23381!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:modernfix-common.mixins.json:perf.dedicated_reload_executor.MinecraftServerMixin,pl:mixin:APP:modernfix-common.mixins.json:core.MinecraftServerMixin,pl:mixin:APP:balm.mixins.json:MinecraftServerMixin,pl:mixin:APP:fastload.mixins.json:server.MinecraftServerMixin,pl:mixin:APP:crafttweaker.mixins.json:common.access.server.AccessMinecraftServer,pl:mixin:A}
+	at net.minecraft.server.MinecraftServer.m_177918_(MinecraftServer.java:261) ~[client-1.18.2-20220404.173914-srg.jar%23381!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:modernfix-common.mixins.json:perf.dedicated_reload_executor.MinecraftServerMixin,pl:mixin:APP:modernfix-common.mixins.json:core.MinecraftServerMixin,pl:mixin:APP:balm.mixins.json:MinecraftServerMixin,pl:mixin:APP:fastload.mixins.json:server.MinecraftServerMixin,pl:mixin:APP:crafttweaker.mixins.json:common.access.server.AccessMinecraftServer,pl:mixin:A}
+	at java.lang.Thread.run(Thread.java:833) [?:?] {re:mixin}
+
+
+-- Grid being ticked --
+Details:
+	Nodes: 32
+	Serial number: 1
+	Node: node@206abff6 hosted by appeng.parts.networking.SmartCablePart @ 5,69,4
+	Part Side: ~~NULL~~
+	Name: ae2:cable_bus // appeng.blockentity.networking.CableBusBlockEntity
+	Block: CableBusBlock[cable_bus][light_level=0,waterlogged=false]
+	Block location: World: (5,69,4), Section: (at 5,5,4 in 0,4,0; chunk contains blocks 0,-64,0 to 15,447,15), Region: (0,0; contains chunks 0,0 to 31,31, blocks 0,-64,0 to 511,447,511)
+	Block: CableBusBlock[cable_bus][light_level=0,waterlogged=false]
+	Block location: World: (5,69,4), Section: (at 5,5,4 in 0,4,0; chunk contains blocks 0,-64,0 to 15,447,15), Region: (0,0; contains chunks 0,0 to 31,31, blocks 0,-64,0 to 511,447,511)
+	Level: ResourceKey[minecraft:dimension / minecraft:overworld]
+Stacktrace:
+	at appeng.hooks.ticking.TickHandler.onServerLevelTickEnd(TickHandler.java:282) ~[appliedenergistics2-forge-11.7.6.jar%2366!/:11.7.6] {re:classloading}
+	at appeng.hooks.ticking.TickHandler.onLevelTick(TickHandler.java:248) ~[appliedenergistics2-forge-11.7.6.jar%2366!/:11.7.6] {re:classloading}
+	at net.minecraftforge.eventbus.EventBus.doCastFilter(EventBus.java:247) ~[eventbus-5.0.3.jar%232!/:?] {}
+	at net.minecraftforge.eventbus.EventBus.lambda$addListener$11(EventBus.java:239) ~[eventbus-5.0.3.jar%232!/:?] {}
+	at net.minecraftforge.eventbus.EventBus.post(EventBus.java:302) ~[eventbus-5.0.3.jar%232!/:?] {}
+	at net.minecraftforge.eventbus.EventBus.post(EventBus.java:283) ~[eventbus-5.0.3.jar%232!/:?] {}
+	at net.minecraftforge.event.ForgeEventFactory.onPostWorldTick(ForgeEventFactory.java:911) ~[forge-1.18.2-40.3.11-universal.jar%23386!/:?] {re:mixin,re:classloading,pl:mixin:A}
+	at net.minecraft.server.MinecraftServer.m_5703_(MinecraftServer.java:908) ~[client-1.18.2-20220404.173914-srg.jar%23381!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:modernfix-common.mixins.json:perf.dedicated_reload_executor.MinecraftServerMixin,pl:mixin:APP:modernfix-common.mixins.json:core.MinecraftServerMixin,pl:mixin:APP:balm.mixins.json:MinecraftServerMixin,pl:mixin:APP:fastload.mixins.json:server.MinecraftServerMixin,pl:mixin:APP:crafttweaker.mixins.json:common.access.server.AccessMinecraftServer,pl:mixin:A}
+	at net.minecraft.server.MinecraftServer.m_5705_(MinecraftServer.java:842) ~[client-1.18.2-20220404.173914-srg.jar%23381!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:modernfix-common.mixins.json:perf.dedicated_reload_executor.MinecraftServerMixin,pl:mixin:APP:modernfix-common.mixins.json:core.MinecraftServerMixin,pl:mixin:APP:balm.mixins.json:MinecraftServerMixin,pl:mixin:APP:fastload.mixins.json:server.MinecraftServerMixin,pl:mixin:APP:crafttweaker.mixins.json:common.access.server.AccessMinecraftServer,pl:mixin:A}
+	at net.minecraft.client.server.IntegratedServer.m_5705_(IntegratedServer.java:84) ~[client-1.18.2-20220404.173914-srg.jar%23381!/:?] {re:mixin,pl:runtimedistcleaner:A,re:computing_frames,pl:runtimedistcleaner:A,re:classloading,pl:mixin:APP:modernfix-common.mixins.json:perf.thread_priorities.IntegratedServerMixin,pl:mixin:A,pl:runtimedistcleaner:A}
+	at net.minecraft.server.MinecraftServer.m_130011_(MinecraftServer.java:685) ~[client-1.18.2-20220404.173914-srg.jar%23381!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:modernfix-common.mixins.json:perf.dedicated_reload_executor.MinecraftServerMixin,pl:mixin:APP:modernfix-common.mixins.json:core.MinecraftServerMixin,pl:mixin:APP:balm.mixins.json:MinecraftServerMixin,pl:mixin:APP:fastload.mixins.json:server.MinecraftServerMixin,pl:mixin:APP:crafttweaker.mixins.json:common.access.server.AccessMinecraftServer,pl:mixin:A}
+	at net.minecraft.server.MinecraftServer.m_177918_(MinecraftServer.java:261) ~[client-1.18.2-20220404.173914-srg.jar%23381!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:modernfix-common.mixins.json:perf.dedicated_reload_executor.MinecraftServerMixin,pl:mixin:APP:modernfix-common.mixins.json:core.MinecraftServerMixin,pl:mixin:APP:balm.mixins.json:MinecraftServerMixin,pl:mixin:APP:fastload.mixins.json:server.MinecraftServerMixin,pl:mixin:APP:crafttweaker.mixins.json:common.access.server.AccessMinecraftServer,pl:mixin:A}
+	at java.lang.Thread.run(Thread.java:833) [?:?] {re:mixin}
+
+
+-- Affected level --
+Details:
+	All players: 0 total; []
+	Chunk stats: 2650
+	Level dimension: minecraft:overworld
+	Level spawn location: World: (0,64,0), Section: (at 0,0,0 in 0,4,0; chunk contains blocks 0,-64,0 to 15,447,15), Region: (0,0; contains chunks 0,0 to 31,31, blocks 0,-64,0 to 511,447,511)
+	Level time: 1165239 game time, 1364756 day time
+	Level name: World
+	Level game mode: Game mode: survival (ID 0). Hardcore: false. Cheats: true
+	Level weather: Rain time: 6153 (now: false), thunder time: 32491 (now: false)
+	Known server brands: forge
+	Level was modded: true
+	Level storage version: 0x04ABD - Anvil
+Stacktrace:
+	at appeng.hooks.ticking.TickHandler.onServerLevelTickEnd(TickHandler.java:282) ~[appliedenergistics2-forge-11.7.6.jar%2366!/:11.7.6] {re:classloading}
+	at appeng.hooks.ticking.TickHandler.onLevelTick(TickHandler.java:248) ~[appliedenergistics2-forge-11.7.6.jar%2366!/:11.7.6] {re:classloading}
+	at net.minecraftforge.eventbus.EventBus.doCastFilter(EventBus.java:247) ~[eventbus-5.0.3.jar%232!/:?] {}
+	at net.minecraftforge.eventbus.EventBus.lambda$addListener$11(EventBus.java:239) ~[eventbus-5.0.3.jar%232!/:?] {}
+	at net.minecraftforge.eventbus.EventBus.post(EventBus.java:302) ~[eventbus-5.0.3.jar%232!/:?] {}
+	at net.minecraftforge.eventbus.EventBus.post(EventBus.java:283) ~[eventbus-5.0.3.jar%232!/:?] {}
+	at net.minecraftforge.event.ForgeEventFactory.onPostWorldTick(ForgeEventFactory.java:911) ~[forge-1.18.2-40.3.11-universal.jar%23386!/:?] {re:mixin,re:classloading,pl:mixin:A}
+	at net.minecraft.server.MinecraftServer.m_5703_(MinecraftServer.java:908) ~[client-1.18.2-20220404.173914-srg.jar%23381!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:modernfix-common.mixins.json:perf.dedicated_reload_executor.MinecraftServerMixin,pl:mixin:APP:modernfix-common.mixins.json:core.MinecraftServerMixin,pl:mixin:APP:balm.mixins.json:MinecraftServerMixin,pl:mixin:APP:fastload.mixins.json:server.MinecraftServerMixin,pl:mixin:APP:crafttweaker.mixins.json:common.access.server.AccessMinecraftServer,pl:mixin:A}
+	at net.minecraft.server.MinecraftServer.m_5705_(MinecraftServer.java:842) ~[client-1.18.2-20220404.173914-srg.jar%23381!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:modernfix-common.mixins.json:perf.dedicated_reload_executor.MinecraftServerMixin,pl:mixin:APP:modernfix-common.mixins.json:core.MinecraftServerMixin,pl:mixin:APP:balm.mixins.json:MinecraftServerMixin,pl:mixin:APP:fastload.mixins.json:server.MinecraftServerMixin,pl:mixin:APP:crafttweaker.mixins.json:common.access.server.AccessMinecraftServer,pl:mixin:A}
+	at net.minecraft.client.server.IntegratedServer.m_5705_(IntegratedServer.java:84) ~[client-1.18.2-20220404.173914-srg.jar%23381!/:?] {re:mixin,pl:runtimedistcleaner:A,re:computing_frames,pl:runtimedistcleaner:A,re:classloading,pl:mixin:APP:modernfix-common.mixins.json:perf.thread_priorities.IntegratedServerMixin,pl:mixin:A,pl:runtimedistcleaner:A}
+	at net.minecraft.server.MinecraftServer.m_130011_(MinecraftServer.java:685) ~[client-1.18.2-20220404.173914-srg.jar%23381!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:modernfix-common.mixins.json:perf.dedicated_reload_executor.MinecraftServerMixin,pl:mixin:APP:modernfix-common.mixins.json:core.MinecraftServerMixin,pl:mixin:APP:balm.mixins.json:MinecraftServerMixin,pl:mixin:APP:fastload.mixins.json:server.MinecraftServerMixin,pl:mixin:APP:crafttweaker.mixins.json:common.access.server.AccessMinecraftServer,pl:mixin:A}
+	at net.minecraft.server.MinecraftServer.m_177918_(MinecraftServer.java:261) ~[client-1.18.2-20220404.173914-srg.jar%23381!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:modernfix-common.mixins.json:perf.dedicated_reload_executor.MinecraftServerMixin,pl:mixin:APP:modernfix-common.mixins.json:core.MinecraftServerMixin,pl:mixin:APP:balm.mixins.json:MinecraftServerMixin,pl:mixin:APP:fastload.mixins.json:server.MinecraftServerMixin,pl:mixin:APP:crafttweaker.mixins.json:common.access.server.AccessMinecraftServer,pl:mixin:A}
+	at java.lang.Thread.run(Thread.java:833) [?:?] {re:mixin}
+
+
+-- System Details --
+Details:
+	Minecraft Version: 1.18.2
+	Minecraft Version ID: 1.18.2
+	Operating System: Windows 10 (amd64) version 10.0
+	Java Version: 17.0.1, Oracle Corporation
+	Java VM Version: Java HotSpot(TM) 64-Bit Server VM (mixed mode, sharing), Oracle Corporation
+	Memory: 2144822320 bytes (2045 MiB) / 6165626880 bytes (5880 MiB) up to 10737418240 bytes (10240 MiB)
+	CPUs: 8
+	Processor Vendor: GenuineIntel
+	Processor Name: Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz
+	Identifier: Intel64 Family 6 Model 142 Stepping 10
+	Microarchitecture: Coffee Lake
+	Frequency (GHz): 1.80
+	Number of physical packages: 1
+	Number of physical CPUs: 4
+	Number of logical CPUs: 8
+	Graphics card #0 name: NVIDIA GeForce GTX 1050
+	Graphics card #0 vendor: NVIDIA (0x10de)
+	Graphics card #0 VRAM (MB): 4095.00
+	Graphics card #0 deviceId: 0x1c8d
+	Graphics card #0 versionInfo: DriverVersion=32.0.15.8278
+	Graphics card #1 name: Intel(R) UHD Graphics 620
+	Graphics card #1 vendor: Intel Corporation (0x8086)
+	Graphics card #1 VRAM (MB): 1024.00
+	Graphics card #1 deviceId: 0x5917
+	Graphics card #1 versionInfo: DriverVersion=24.20.100.6287
+	Memory slot #0 capacity (MB): 16384.00
+	Memory slot #0 clockSpeed (GHz): 2.40
+	Memory slot #0 type: DDR4
+	Memory slot #1 capacity (MB): 16384.00
+	Memory slot #1 clockSpeed (GHz): 2.40
+	Memory slot #1 type: DDR4
+	Virtual memory max (MB): 34725.22
+	Virtual memory used (MB): 27870.65
+	Swap memory total (MB): 2048.00
+	Swap memory used (MB): 0.00
+	JVM Flags: 6 total; -XX:HeapDumpPath=MojangTricksIntelDriversForPerformance_javaw.exe_minecraft.exe.heapdump -Xss1M -XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics -Xmx10240m -Xms256m
+	Loaded Shaderpack: (off)
+	NEC status: No NEC detected
+	Server Running: true
+	Player Count: 1 / 8; [ServerPlayer['skallistey'/36, l='ServerLevel[World]', x=-443.85, y=32.70, z=223.38, removed=KILLED]]
+	Data Packs: vanilla, mod:betterdungeons, mod:entangledfix, mod:ftbessentials (incompatible), mod:energizedpower (incompatible), mod:supermartijn642configlib, mod:simplemagnets (incompatible), mod:integratedterminals, mod:cobblestonesemantics (incompatible), mod:javd (incompatible), mod:gamemenuremovegfarb (incompatible), mod:contenttweaker (incompatible), mod:bettereyes (incompatible), mod:stalwart_dungeons, mod:neat (incompatible), mod:nbttool (incompatible), mod:ironjetpacks, mod:laserio, mod:lavamotron (incompatible), mod:ctm (incompatible), mod:modernfix (incompatible), mod:strato (incompatible), mod:yungsapi, mod:powah (incompatible), mod:hiddenrecipebook, mod:maxhealthfix (incompatible), mod:wstweaks (incompatible), mod:chancecubes (incompatible), mod:darkutils (incompatible), mod:apotheosis (incompatible), mod:ldlib (incompatible), mod:twerkitmeal (incompatible), mod:balm (incompatible), mod:waterstrainer, mod:jeresources (incompatible), mod:delogger (incompatible), mod:structure_layout_optimizer (incompatible), mod:cloth_config (incompatible), mod:shetiphiancore, mod:embeddium (incompatible), mod:packmenu (incompatible), mod:tenshilib, mod:industrialforegoing (incompatible), mod:torchmaster (incompatible), mod:tipthescales (incompatible), mod:dailydad, mod:toolstats (incompatible), mod:ironfurnaces (incompatible), mod:propertymodifier (incompatible), mod:supermartijn642corelib (incompatible), mod:spark (incompatible), mod:mysticaladaptations (incompatible), mod:portality (incompatible), mod:curios (incompatible), mod:rightclickharvest (incompatible), mod:oculus, mod:energymeter (incompatible), mod:measurements (incompatible), mod:constructionwand, mod:cfm, mod:itemphysic (incompatible), mod:jadeaddons (incompatible), mod:mobtimizations (incompatible), mod:fastleafdecay, mod:codechickenlib (incompatible), mod:cb_multipart (incompatible), mod:cleanview (incompatible), mod:bettermineshafts, mod:geckolib3 (incompatible), mod:rockcandy (incompatible), mod:clienttweaks (incompatible), mod:fastload (incompatible), mod:rechiseled, mod:potiondescriptions (incompatible), mod:botania (incompatible), mod:everlastingabilities, mod:visualworkbench (incompatible), mod:attributefix (incompatible), mod:libraryferret, mod:cursed_earth, mod:bdlib (incompatible), mod:shutupexperimentalsettings, mod:awesomedungeon, mod:naturescompass (incompatible), mod:hardcorequesting (incompatible), mod:libx, mod:compactmachines (incompatible), mod:farmingforblockheads (incompatible), mod:pneumaticcraft, mod:starlight (incompatible), mod:clickmachine (incompatible), mod:projecteintegration, mod:jeitweaker (incompatible), mod:fusion (incompatible), mod:memoryleakfix, mod:crafttweaker (incompatible), mod:inzhefopcore, mod:ironchest, mod:infernalmobs (incompatible), mod:mythicbotany, mod:integratedcrafting, mod:dungeons_arise, mod:zerocore, mod:simplebackups, mod:terrablender (incompatible), mod:roughtweaks, mod:mousetweaks (incompatible), mod:pamhc2crops, mod:skyblockbuilder, mod:createtweaker (incompatible), mod:kotlinforforge, mod:jeiintegration (incompatible), mod:flywheel (incompatible), mod:compressedcreativity (incompatible), mod:mantle (incompatible), mod:integrateddynamics, mod:pamhc2foodcore, mod:itemcollectors (incompatible), mod:bhc (incompatible), mod:serverconfigupdater (incompatible), mod:oauth (incompatible), mod:experienceobelisk (incompatible), mod:polymorph (incompatible), mod:autoreglib (incompatible), mod:autocomposter, mod:almostunified, mod:entityculling (incompatible), mod:doubleslabs (incompatible), mod:structurize (incompatible), mod:immediatelyfast (incompatible), mod:connectedglass (incompatible), mod:thedragonlib (incompatible), mod:puzzleslib, mod:recall_potion, mod:extremesoundmuffler (incompatible), mod:cyclopscore, mod:netherportalfix (incompatible), mod:extendedcrafting, mod:incontrol (incompatible), mod:connectivity (incompatible), mod:sophisticatedcore (incompatible), mod:kleeslabs (incompatible), mod:gpumemleakfix, mod:insanelib, mod:chiseled, mod:controlling (incompatible), mod:placebo (incompatible), mod:jumpoverfences, mod:mixinextras (incompatible), mod:feature_nbt_deadlock_be_gone (incompatible), mod:bookshelf, mod:sophisticatedbackpacks (incompatible), mod:buildinggadgets (incompatible), mod:framedblocks, mod:forge, mod:cofh_core, mod:thermal, mod:redstone_arsenal, mod:thermal_dynamics, mod:appleskin (incompatible), mod:progressivebosses, mod:bygonenether (incompatible), mod:mekanismgenerators, mod:dragonfight (incompatible), mod:twilightforest (incompatible), mod:mob_grinding_utils (incompatible), mod:cobblegenrandomizer (incompatible), mod:konkrete (incompatible), mod:experiencebugfix (incompatible), mod:oretweaker (incompatible), mod:entangled (incompatible), mod:commoncapabilities, mod:compressium (incompatible), mod:mekanismadditions, mod:projectred_core (incompatible), mod:projectred_integration (incompatible), mod:projectred_expansion (incompatible), mod:projectred_transmission (incompatible), mod:projectred_exploration (incompatible), mod:projectred_fabrication (incompatible), mod:projectred_illumination (incompatible), mod:netherislands, mod:simplylight, mod:pamhc2foodextended, mod:blockui (incompatible), mod:collective (incompatible), mod:oreexcavation, mod:tiab (incompatible), mod:blockcarpentry, mod:thermal_expansion, mod:integratedtunnels, mod:mysticalcustomization, mod:lostcities (incompatible), mod:libnonymous, mod:elevatorid, mod:gunpowderlib (incompatible), mod:simplesponge (incompatible), mod:betterstrongholds, mod:runelic (incompatible), mod:mekanismtools, mod:architectury (incompatible), mod:ftblibrary (incompatible), mod:findme (incompatible), mod:ftbteams (incompatible), mod:aiimprovements (incompatible), mod:moreoverlays (incompatible), mod:bigreactors, mod:compactcrafting (incompatible), mod:jei (incompatible), mod:projecte, mod:mekanism, mod:pipez (incompatible), mod:projectexpansion (incompatible), mod:tinkerleveling, mod:trashcans, mod:undergarden, mod:tramplestopper (incompatible), mod:woodenshears (incompatible), mod:twilighttweaks (incompatible), mod:foodeffecttooltips, mod:yeetusexperimentus (incompatible), mod:vtones, mod:gamemenumodoption (incompatible), mod:armorplus (incompatible), mod:sky_structures, mod:epicsiegemod, mod:darkmodeeverywhere (incompatible), mod:bhmenu, mod:rhino (incompatible), mod:noisium_legacy (incompatible), mod:cucumber, mod:jmi (incompatible), mod:tinkers_reforged (incompatible), mod:pamhc2trees (incompatible), mod:flatbedrock (incompatible), mod:irisflw (incompatible), mod:barista (incompatible), mod:sophisticatedstorage (incompatible), mod:itemfilters (incompatible), mod:ftbquests (incompatible), mod:ftbqoptimizer, mod:hutoslib (incompatible), mod:custommachinery (incompatible), mod:geckoanimfix (incompatible), mod:create, mod:fastsuite (incompatible), mod:clumps (incompatible), mod:journeymap, mod:artifacts, mod:configured (incompatible), mod:ec_mining_world, mod:bno (incompatible), mod:pebbles, mod:charginggadgets (incompatible), mod:bonsaitrees3, mod:lazydfu (incompatible), mod:mcjtylib (incompatible), mod:rftoolsbase (incompatible), mod:xnet (incompatible), mod:rftoolsdim (incompatible), mod:rftoolsbuilder (incompatible), mod:xnetgases (incompatible), mod:rftoolscontrol (incompatible), mod:everycomp (incompatible), mod:explorerscompass (incompatible), mod:packagedexcrafting (incompatible), mod:toastcontrol (incompatible), mod:enderstorage (incompatible), mod:ftbchunks (incompatible), mod:armoreablemobs (incompatible), mod:brandonscore (incompatible), mod:draconicevolution (incompatible), mod:jeimultiblocks, mod:immersiveengineering, mod:selene (incompatible), mod:mysticalagriculture, mod:mysticalagradditions, mod:matc (incompatible), mod:craftingtweaks (incompatible), mod:tconstruct (incompatible), mod:ba_bt, mod:rftoolsutility (incompatible), mod:stonier_stones, mod:fxcontrol (incompatible), mod:enchdesc (incompatible), mod:sebastrnlib, mod:appliedcooking (incompatible), mod:cookingforblockheads (incompatible), mod:patchouli (incompatible), mod:titanium (incompatible), mod:avaritia (incompatible), mod:enigmaticgraves (incompatible), mod:jade, mod:ae2 (incompatible), mod:aeinfinitybooster (incompatible), mod:ae2ao, mod:ae2wtlib (incompatible), mod:ae2things, mod:ae2additions (incompatible), mod:culllessleaves (incompatible), mod:creativecore, mod:packagedauto (incompatible), mod:custommachinerymekanism (incompatible), mod:iceberg (incompatible), mod:reliquary (incompatible), mod:quark (incompatible), mod:materialis, mod:pigpen (incompatible), mod:storagedrawers (incompatible), mod:fluxnetworks (incompatible), mod:diagonalfences, mod:appbot (incompatible), mod:inventoryhud (incompatible), mod:fogoverrides (incompatible), mod:skyguis, mod:coroutil (incompatible), mod:infinitylib (incompatible), mod:agricraft (incompatible), mod:ferritecore (incompatible), mod:creativetweaks, mod:craftingcraft (incompatible), mod:floating_islands, mod:expandability (incompatible), mod:botanicalmachinery (incompatible), mod:overloadedarmorbar (incompatible), mod:chiselsandbits (incompatible), mod:manaliquidizer (incompatible), mod:openloader (incompatible), mod:createaddition (incompatible), Everycomp Generated Pack, contenttweaker:runtime/contenttweaker/dat, contenttweaker:user/server_data (incompatible), data/pnz, mod:equivalentintegrations (incompatible)
+	World Generation: Stable
+	Type: Integrated Server (map_client.txt)
+	Is Modded: Definitely; Client brand changed to 'forge'; Server brand changed to 'forge'
+	ModLauncher: 9.1.3+9.1.3+main.9b69c82a
+	ModLauncher launch target: forgeclient
+	ModLauncher naming: srg
+	ModLauncher services: 
+		 mixin PLUGINSERVICE 
+		 eventbus PLUGINSERVICE 
+		 slf4jfixer PLUGINSERVICE 
+		 object_holder_definalize PLUGINSERVICE 
+		 runtime_enum_extender PLUGINSERVICE 
+		 capability_token_subclass PLUGINSERVICE 
+		 accesstransformer PLUGINSERVICE 
+		 runtimedistcleaner PLUGINSERVICE 
+		 mixin TRANSFORMATIONSERVICE 
+		 fml TRANSFORMATIONSERVICE 
+	FML Language Providers: 
+		minecraft@1.0
+		javafml@null
+		kotlinforforge@3.12.0
+		lowcodefml@null
+		kotori_scala@2.13.10-build-12
+	Mod List: 
+		YungsBetterDungeons-1.18.2-Forge-2.1.0.jar        |YUNG's Better Dungeons        |betterdungeons                |1.18.2-Forge-2.1.0  |DONE      |Manifest: NOSIGNATURE
+		entangledfix-1.0.jar                              |Entangled Fix                 |entangledfix                  |1.0                 |DONE      |Manifest: NOSIGNATURE
+		ftb-essentials-1802.2.2-build.83.jar              |FTB Essentials                |ftbessentials                 |1802.2.2-build.83   |DONE      |Manifest: NOSIGNATURE
+		energizedpower-1.18.2-1.7.1.jar                   |Energized Power               |energizedpower                |1.18.2-1.7.1        |DONE      |Manifest: NOSIGNATURE
+		supermartijn642configlib-1.1.8-forge-mc1.18.jar   |SuperMartijn642's Config Libra|supermartijn642configlib      |1.1.8               |DONE      |Manifest: NOSIGNATURE
+		simplemagnets-1.1.12-forge-mc1.18.jar             |Simple Magnets                |simplemagnets                 |1.1.12              |DONE      |Manifest: NOSIGNATURE
+		IntegratedTerminals-1.18.2-1.4.12.jar             |IntegratedTerminals           |integratedterminals           |1.4.12              |DONE      |Manifest: NOSIGNATURE
+		cobblestonesemantics-1.18.2-1.10.jar              |Cobblestone Semantics         |cobblestonesemantics          |1.10                |DONE      |Manifest: NOSIGNATURE
+		JAVD-3.0.0-build.54+mc1.18.2.jar                  |Just Another Void Dim         |javd                          |3.0.0-build.54+mc1.1|DONE      |Manifest: NOSIGNATURE
+		GameMenuRemoveGFARB-1.18-Forge-1.4.1.jar          |Game Menu Remove GFARB        |gamemenuremovegfarb           |1.4.1               |DONE      |Manifest: NOSIGNATURE
+		ContentTweaker-forge-1.18.2-1.0.0+13.jar          |ContentTweaker                |contenttweaker                |1.0.0+13            |DONE      |Manifest: NOSIGNATURE
+		bettereyes-1.18.2-1.0.jar                         |Better Eyes                   |bettereyes                    |1.18.2-1.0          |DONE      |Manifest: NOSIGNATURE
+		stalwart-dungeons-1.18.2-1.2.8.jar                |Stalwart Dungeons             |stalwart_dungeons             |1.2.8               |DONE      |Manifest: NOSIGNATURE
+		Neat-1.8-31.jar                                   |Neat                          |neat                          |1.8-31              |DONE      |Manifest: NOSIGNATURE
+		nbttool-2.1.0-mc1.18.2.jar                        |NBT Tool                      |nbttool                       |2.1.0-mc1.18.2      |DONE      |Manifest: NOSIGNATURE
+		IronJetpacks-1.18.2-5.1.4.jar                     |Iron Jetpacks                 |ironjetpacks                  |5.1.4               |DONE      |Manifest: NOSIGNATURE
+		laserio-1.4.5.jar                                 |LaserIO                       |laserio                       |1.4.5               |DONE      |Manifest: NOSIGNATURE
+		lavamotron-1.7.jar                                |Lava-Mo-Tron                  |lavamotron                    |1.7                 |DONE      |Manifest: NOSIGNATURE
+		CTM-1.18.2-1.1.5+5.jar                            |ConnectedTexturesMod          |ctm                           |1.18.2-1.1.5+5      |DONE      |Manifest: NOSIGNATURE
+		modernfix-forge-5.18.0+mc1.18.2.jar               |ModernFix                     |modernfix                     |5.18.0+mc1.18.2     |DONE      |Manifest: NOSIGNATURE
+		DimensionalStratosphericalExpansion-1.18.2-0.2.0.j|Stratospherical Expansion     |strato                        |0.2.0               |DONE      |Manifest: NOSIGNATURE
+		YungsApi-1.18.2-Forge-2.2.9.jar                   |YUNG's API                    |yungsapi                      |1.18.2-Forge-2.2.9  |DONE      |Manifest: NOSIGNATURE
+		Powah-3.0.8.jar                                   |Powah                         |powah                         |3.0.8               |DONE      |Manifest: NOSIGNATURE
+		hiddenrecipebook-1.18.2-4.3.jar                   |Hidden Recipe Book            |hiddenrecipebook              |4.3                 |DONE      |Manifest: NOSIGNATURE
+		MaxHealthFix-Forge-1.18.2-5.0.4.jar               |MaxHealthFix                  |maxhealthfix                  |5.0.4               |DONE      |Manifest: eb:c4:b1:67:8b:f9:0c:db:dc:4f:01:b1:8e:61:64:39:4c:10:85:0b:a6:c4:c7:48:f0:fa:95:f2:cb:08:3a:e5
+		WitherSkeletonTweaks-1.18.2-7.1.3.jar             |Wither Skeleton Tweaks        |wstweaks                      |7.1.3               |DONE      |Manifest: NOSIGNATURE
+		ChanceCubes-1.18.2-5.0.2.483.jar                  |Chance Cubes                  |chancecubes                   |1.18.2-5.0.2.483    |DONE      |Manifest: NOSIGNATURE
+		DarkUtilities-Forge-1.18.2-10.1.7.jar             |DarkUtilities                 |darkutils                     |10.1.7              |DONE      |Manifest: NOSIGNATURE
+		Apotheosis-1.18.2-5.8.1.jar                       |Apotheosis                    |apotheosis                    |5.8.1               |DONE      |Manifest: NOSIGNATURE
+		LowDragLib-1.18.2-1.0.7.jar                       |LowDragLib                    |ldlib                         |1.18.2-1.0.7        |DONE      |Manifest: NOSIGNATURE
+		TwerkItMeal-2.2.2.jar                             |TwerkItMeal                   |twerkitmeal                   |2.2.2               |DONE      |Manifest: NOSIGNATURE
+		balm-3.2.6.jar                                    |Balm                          |balm                          |3.2.6               |DONE      |Manifest: NOSIGNATURE
+		WaterStrainer-1.18.2-13.0.0.jar                   |Water Strainer                |waterstrainer                 |1.18.2-13.0.0       |DONE      |Manifest: NOSIGNATURE
+		JustEnoughResources-1.18.2-0.14.1.171.jar         |Just Enough Resources         |jeresources                   |0.14.1.171          |DONE      |Manifest: NOSIGNATURE
+		DeLogger-4.0.0-build.4+mc1.18.2.jar               |DeLogger                      |delogger                      |4.0.0-build.4+mc1.18|DONE      |Manifest: NOSIGNATURE
+		structure_layout_optimizer-forge-1.0.10.jar       |Structure Layout Optimizer    |structure_layout_optimizer    |1.0.10              |DONE      |Manifest: NOSIGNATURE
+		cloth-config-6.5.133-forge.jar                    |Cloth Config v4 API           |cloth_config                  |6.5.133             |DONE      |Manifest: NOSIGNATURE
+		shetiphiancore-forge-1.18.2-3.10.20.jar           |ShetiPhian-Core               |shetiphiancore                |3.10.20             |DONE      |Manifest: NOSIGNATURE
+		embeddium-0.3.18+mc1.18.2.jar                     |Embeddium                     |embeddium                     |0.3.18+mc1.18.2     |DONE      |Manifest: NOSIGNATURE
+		PackMenu-1.18.2-4.1.4.jar                         |PackMenu                      |packmenu                      |4.1.4               |DONE      |Manifest: NOSIGNATURE
+		tenshilib-1.18.2-1.9.6-forge.jar                  |TenshiLib                     |tenshilib                     |1.18.2-1.9.6        |DONE      |Manifest: NOSIGNATURE
+		industrial-foregoing-1.18.2-3.3.1.7-11.jar        |Industrial Foregoing          |industrialforegoing           |3.3.1.7             |DONE      |Manifest: NOSIGNATURE
+		torchmaster-18.2.1.jar                            |Torchmaster                   |torchmaster                   |18.2.1              |DONE      |Manifest: NOSIGNATURE
+		TipTheScales-forge-1.18.2-5.0.6.jar               |TipTheScales                  |tipthescales                  |5.0.6               |DONE      |Manifest: NOSIGNATURE
+		DailyDad-forge-1.18.2-1.3.3.jar                   |Daily Dad                     |dailydad                      |1.3.3               |DONE      |Manifest: NOSIGNATURE
+		ToolStats-Forge-1.18.2-9.0.4.jar                  |ToolStats                     |toolstats                     |9.0.4               |DONE      |Manifest: eb:c4:b1:67:8b:f9:0c:db:dc:4f:01:b1:8e:61:64:39:4c:10:85:0b:a6:c4:c7:48:f0:fa:95:f2:cb:08:3a:e5
+		ironfurnaces-1.18.2-3.3.3.jar                     |Iron Furnaces                 |ironfurnaces                  |3.3.3               |DONE      |Manifest: NOSIGNATURE
+		propertymodifier-1.18.2-0.3.2.jar                 |Property Modifier             |propertymodifier              |0.3.2               |DONE      |Manifest: NOSIGNATURE
+		supermartijn642corelib-1.1.18-forge-mc1.18.jar    |SuperMartijn642's Core Lib    |supermartijn642corelib        |1.1.18              |DONE      |Manifest: NOSIGNATURE
+		spark-1.10.38-forge.jar                           |spark                         |spark                         |1.10.38             |DONE      |Manifest: NOSIGNATURE
+		MysticalAdaptations-1.18.2-1.1.2.jar              |Mystical Adaptations          |mysticaladaptations           |1.18.2-1.1.1        |DONE      |Manifest: NOSIGNATURE
+		portality-1.18.2-3.3.5.jar                        |Portality                     |portality                     |3.3.5               |DONE      |Manifest: NOSIGNATURE
+		curios-forge-1.18.2-5.0.9.2.jar                   |Curios API                    |curios                        |1.18.2-5.0.9.2      |DONE      |Manifest: NOSIGNATURE
+		right-click-harvest-3.2.0+1.18.2-forge.jar        |Right Click Harvest           |rightclickharvest             |3.2.0+1.18.2-forge  |DONE      |Manifest: NOSIGNATURE
+		oculus-mc1.18.2-1.6.4.jar                         |Oculus                        |oculus                        |1.6.4               |DONE      |Manifest: NOSIGNATURE
+		energymeter-1.18.2-3.2.1.jar                      |Energy Meter                  |energymeter                   |1.18.2-3.2.1        |DONE      |Manifest: NOSIGNATURE
+		Measurements-forge-1.18.2-1.3.1.jar               |Measurements                  |measurements                  |1.3.1               |DONE      |Manifest: NOSIGNATURE
+		constructionwand-1.18.2-2.9.jar                   |Construction Wand             |constructionwand              |1.18.2-2.9          |DONE      |Manifest: NOSIGNATURE
+		cfm-7.0.0-pre35-1.18.2.jar                        |MrCrayfish's Furniture Mod    |cfm                           |7.0.0-pre35         |DONE      |Manifest: NOSIGNATURE
+		ItemPhysic_FORGE_v1.7.1_mc1.18.2.jar              |ItemPhysic                    |itemphysic                    |1.7.1               |DONE      |Manifest: NOSIGNATURE
+		JadeAddons-1.18.2-forge-2.5.0.jar                 |Jade Addons                   |jadeaddons                    |2.5.0               |DONE      |Manifest: NOSIGNATURE
+		mobtimizations-forge-1.18.2-1.0.0.jar             |Mobtimizations                |mobtimizations                |1.18.2-1.0.0        |DONE      |Manifest: NOSIGNATURE
+		FastLeafDecay-28.jar                              |FastLeafDecay                 |fastleafdecay                 |28                  |DONE      |Manifest: NOSIGNATURE
+		CodeChickenLib-1.18.2-4.1.4.488-universal.jar     |CodeChicken Lib               |codechickenlib                |4.1.4.488           |DONE      |Manifest: 31:e6:db:63:47:4a:6e:e0:0a:2c:11:d1:76:db:4e:82:ff:56:2d:29:93:d2:e5:02:bd:d3:bd:9d:27:47:a5:71
+		CBMultipart-1.18.2-3.1.1.138-universal.jar        |CBMultipart                   |cb_multipart                  |3.1.1.138           |DONE      |Manifest: 31:e6:db:63:47:4a:6e:e0:0a:2c:11:d1:76:db:4e:82:ff:56:2d:29:93:d2:e5:02:bd:d3:bd:9d:27:47:a5:71
+		CleanView-1.18.2-v1.jar                           |CleanView                     |cleanview                     |1.18.2-v1           |DONE      |Manifest: 5e:ed:25:99:e4:44:14:c0:dd:89:c1:a9:4c:10:b5:0d:e4:b1:52:50:45:82:13:d8:d0:32:89:67:56:57:01:53
+		YungsBetterMineshafts-1.18.2-Forge-2.2.jar        |YUNG's Better Mineshafts      |bettermineshafts              |1.18.2-Forge-2.2    |DONE      |Manifest: NOSIGNATURE
+		geckolib-forge-1.18-3.0.57.jar                    |GeckoLib                      |geckolib3                     |3.0.57              |DONE      |Manifest: NOSIGNATURE
+		rockcandy-1.18.2-1.0.1.jar                        |Rock Candy                    |rockcandy                     |1.18.2-1.0.1        |DONE      |Manifest: NOSIGNATURE
+		clienttweaks-forge-1.18.1-7.1.0.jar               |Client Tweaks                 |clienttweaks                  |7.1.0               |DONE      |Manifest: NOSIGNATURE
+		Fastload-Reforged-mc1.18.2-3.4.0.jar              |Fastload-Reforged             |fastload                      |3.4.0               |DONE      |Manifest: NOSIGNATURE
+		rechiseled-1.1.6-forge-mc1.18.jar                 |Rechiseled                    |rechiseled                    |1.1.6               |DONE      |Manifest: NOSIGNATURE
+		potiondescriptions-1.18.2-1.7-forge.jar           |Potion Descriptions           |potiondescriptions            |1.7                 |DONE      |Manifest: NOSIGNATURE
+		Botania-1.18.2-435.jar                            |Botania                       |botania                       |1.18.2-435          |DONE      |Manifest: NOSIGNATURE
+		EverlastingAbilities-1.18.2-1.8.2.jar             |EverlastingAbilities          |everlastingabilities          |1.8.2               |DONE      |Manifest: NOSIGNATURE
+		VisualWorkbench-v3.3.0-1.18.2-Forge.jar           |Visual Workbench              |visualworkbench               |3.3.0               |DONE      |Manifest: 9a:09:85:98:65:c4:8c:11:c5:49:f6:d6:33:23:39:df:8d:b4:ff:92:84:b8:bd:a5:83:9f:ac:7f:2a:d1:4b:6a
+		AttributeFix-Forge-1.18.2-14.0.4.jar              |AttributeFix                  |attributefix                  |14.0.4              |DONE      |Manifest: eb:c4:b1:67:8b:f9:0c:db:dc:4f:01:b1:8e:61:64:39:4c:10:85:0b:a6:c4:c7:48:f0:fa:95:f2:cb:08:3a:e5
+		libraryferret-forge-1.18.2-4.0.0.jar              |Library ferret                |libraryferret                 |4.0.0               |DONE      |Manifest: NOSIGNATURE
+		cursed_earth-1.0.2.1-1.18.2.jar                   |CursedEarth                   |cursed_earth                  |1.0.2.1-1.18.2      |DONE      |Manifest: NOSIGNATURE
+		bdlib-1.19.3.7-mc1.18.2.jar                       |BdLib                         |bdlib                         |1.19.3.7            |DONE      |Manifest: NOSIGNATURE
+		shutupexperimentalsettings-1.0.5.jar              |Shutup Experimental Settings! |shutupexperimentalsettings    |1.0.5               |DONE      |Manifest: NOSIGNATURE
+		awesomedungeon-forge-1.18.2-3.2.0.jar             |Awesome dungeon               |awesomedungeon                |3.2.0               |DONE      |Manifest: NOSIGNATURE
+		NaturesCompass-1.18.2-1.9.7-forge.jar             |Nature's Compass              |naturescompass                |1.18.2-1.9.7-forge  |DONE      |Manifest: NOSIGNATURE
+		HQM-1.18.2-5.11.3-forge.jar                       |Hardcore Questing Mode        |hardcorequesting              |1.18.2-5.11.3       |DONE      |Manifest: NOSIGNATURE
+		LibX-1.18.2-3.2.19.jar                            |LibX                          |libx                          |1.18.2-3.2.19       |DONE      |Manifest: NOSIGNATURE
+		compactmachines-4.5.0.jar                         |Compact Machines 4            |compactmachines               |4.5.0               |DONE      |Manifest: NOSIGNATURE
+		farmingforblockheads-forge-1.18.2-10.0.2.jar      |Farming for Blockheads        |farmingforblockheads          |10.0.2              |DONE      |Manifest: NOSIGNATURE
+		pneumaticcraft-repressurized-1.18.2-3.6.4-45.jar  |PneumaticCraft: Repressurized |pneumaticcraft                |1.18.2-3.6.4-45     |DONE      |Manifest: NOSIGNATURE
+		starlight-1.0.2+forge.546ae87.jar                 |Starlight                     |starlight                     |1.0.2+forge.83663de |DONE      |Manifest: NOSIGNATURE
+		ClickMachine-1.18.2-6.0.5.jar                     |Click Machine                 |clickmachine                  |6.0.5               |DONE      |Manifest: NOSIGNATURE
+		projecte-integration-1.18.2-5.6.2.jar             |ProjectE Integration          |projecteintegration           |5.6.2               |DONE      |Manifest: NOSIGNATURE
+		JEITweaker-1.18.2-3.0.0.9.jar                     |JEI Tweaker                   |jeitweaker                    |3.0.0.9             |DONE      |Manifest: NOSIGNATURE
+		fusion-1.2.11a-forge-mc1.18.jar                   |Fusion                        |fusion                        |1.2.11+a            |DONE      |Manifest: NOSIGNATURE
+		memoryleakfix-forge-1.17+-1.0.0.jar               |Memory Leak Fix               |memoryleakfix                 |1.0.0               |DONE      |Manifest: NOSIGNATURE
+		CraftTweaker-forge-1.18.2-9.1.213.jar             |CraftTweaker                  |crafttweaker                  |9.1.213             |DONE      |Manifest: NOSIGNATURE
+		inzheFoPCore-v.3.0.0-1.18.2.jar                   |inzheFoPs Core                |inzhefopcore                  |3.0.0               |DONE      |Manifest: NOSIGNATURE
+		ironchest-1.18.2-13.2.11.jar                      |Iron Chests                   |ironchest                     |1.18.2-13.2.11      |DONE      |Manifest: NOSIGNATURE
+		infernalmobs-1.18.6.jar                           |Infernal Mobs                 |infernalmobs                  |1.18.6              |DONE      |Manifest: NOSIGNATURE
+		MythicBotany-1.18.2-2.1.14.jar                    |MythicBotany                  |mythicbotany                  |1.18.2-2.1.14       |DONE      |Manifest: NOSIGNATURE
+		IntegratedCrafting-1.18.2-1.1.6.jar               |IntegratedCrafting            |integratedcrafting            |1.1.6               |DONE      |Manifest: NOSIGNATURE
+		DungeonsArise-1.18.2-2.1.52-release.jar           |When Dungeons Arise           |dungeons_arise                |2.1.52-1.18.2       |DONE      |Manifest: NOSIGNATURE
+		ZeroCore2-1.18.2-2.1.39.jar                       |Zero CORE 2                   |zerocore                      |1.18.2-2.1.39       |DONE      |Manifest: NOSIGNATURE
+		client-1.18.2-20220404.173914-srg.jar             |Minecraft                     |minecraft                     |1.18.2              |DONE      |Manifest: a1:d4:5e:04:4f:d3:d6:e0:7b:37:97:cf:77:b0:de:ad:4a:47:ce:8c:96:49:5f:0a:cf:8c:ae:b2:6d:4b:8a:3f
+		SimpleBackups-1.18.2-1.1.17.jar                   |Simple Backups                |simplebackups                 |1.18.2-1.1.17       |DONE      |Manifest: NOSIGNATURE
+		TerraBlender-forge-1.18.2-1.2.0.126.jar           |TerraBlender                  |terrablender                  |1.2.0.126           |DONE      |Manifest: NOSIGNATURE
+		roughtweaks-1.18.2-1.1.2.jar                      |Rough Tweaks                  |roughtweaks                   |1.18.2-1.1.2        |DONE      |Manifest: NOSIGNATURE
+		MouseTweaks-forge-mc1.18-2.21.jar                 |Mouse Tweaks                  |mousetweaks                   |2.21                |DONE      |Manifest: NOSIGNATURE
+		pamhc2crops-1.18.2-1.0.6.jar                      |Pam's HarvestCraft 2 - Crops  |pamhc2crops                   |1.0.6               |DONE      |Manifest: NOSIGNATURE
+		SkyblockBuilder-1.18.2-3.3.33.jar                 |Skyblock Builder              |skyblockbuilder               |1.18.2-3.3.33       |DONE      |Manifest: NOSIGNATURE
+		CreateTweaker-1.18.2-2.0.0.20.jar                 |CreateTweaker                 |createtweaker                 |2.0.0.20            |DONE      |Manifest: NOSIGNATURE
+		kffmod-3.12.0.jar                                 |Kotlin For Forge              |kotlinforforge                |3.12.0              |DONE      |Manifest: NOSIGNATURE
+		jeiintegration_1.18.2-9.0.0.37.jar                |JEI Integration               |jeiintegration                |9.0.0.37            |DONE      |Manifest: NOSIGNATURE
+		flywheel-forge-1.18.2-0.6.11-107.jar              |Flywheel                      |flywheel                      |0.6.11-107          |DONE      |Manifest: NOSIGNATURE
+		compressedcreativity-1.18.2-0.1.8.jar             |Compressed Creativity         |compressedcreativity          |1.18.2-0.1.8        |DONE      |Manifest: NOSIGNATURE
+		Mantle-1.18.2-1.9.54.jar                          |Mantle                        |mantle                        |1.9.54              |DONE      |Manifest: NOSIGNATURE
+		IntegratedDynamics-1.18.2-1.17.5.jar              |IntegratedDynamics            |integrateddynamics            |1.17.5              |DONE      |Manifest: NOSIGNATURE
+		pamhc2foodcore-1.18.2-1.0.3.jar                   |Pam's HarvestCraft 2 - Food Co|pamhc2foodcore                |1.0.1               |DONE      |Manifest: NOSIGNATURE
+		itemcollectors-1.1.11-forge-mc1.18.jar            |Item Collectors               |itemcollectors                |1.1.11              |DONE      |Manifest: NOSIGNATURE
+		baubley-heart-canisters-1.18.2-1.0.0.jar          |Baubley Heart Canisters       |bhc                           |1.18.2-1.0.0        |DONE      |Manifest: NOSIGNATURE
+		serverconfigupdater-2.2.jar                       |ServerConfig Updater          |serverconfigupdater           |2.2                 |DONE      |Manifest: NOSIGNATURE
+		oauth-1.1.15-1.18.2.jar                           |OAuth                         |oauth                         |1.1.15              |DONE      |Manifest: NOSIGNATURE
+		Cognition-v2.0.4-1.18.2.jar                       |Cognition                     |experienceobelisk             |2.0.4               |DONE      |Manifest: NOSIGNATURE
+		polymorph-forge-1.18.2-0.50.jar                   |Polymorph                     |polymorph                     |1.18.2-0.50         |DONE      |Manifest: NOSIGNATURE
+		AutoRegLib-1.7-53.jar                             |AutoRegLib                    |autoreglib                    |1.7-53              |DONE      |Manifest: NOSIGNATURE
+		autocomposter-1.2.0.jar                           |Auto Composter                |autocomposter                 |1.2.0               |DONE      |Manifest: NOSIGNATURE
+		almostunified-forge-1.18.2-0.3.10.jar             |AlmostUnified                 |almostunified                 |1.18.2-0.3.10       |DONE      |Manifest: NOSIGNATURE
+		entityculling-forge-1.6.1-mc1.18.2.jar            |EntityCulling                 |entityculling                 |1.6.1               |DONE      |Manifest: NOSIGNATURE
+		DoubleSlabs-1.18-5.0.0.jar                        |Double Slabs                  |doubleslabs                   |5.0.0               |DONE      |Manifest: NOSIGNATURE
+		structurize-1.18.2-1.0.448-ALPHA.jar              |Structurize                   |structurize                   |1.18.2-1.0.448-ALPHA|DONE      |Manifest: NOSIGNATURE
+		ImmediatelyFastReforged-1.18.2-1.1.10.jar         |ImmediatelyFast Reforged      |immediatelyfast               |1.18.2-1.1.10       |DONE      |Manifest: NOSIGNATURE
+		connectedglass-1.1.14-forge-mc1.18.jar            |Connected Glass               |connectedglass                |1.1.14              |DONE      |Manifest: NOSIGNATURE
+		thedragonlib-1.18.1-1.0.0.jar                     |TheDragonLib                  |thedragonlib                  |1.18.1-1.0.0        |DONE      |Manifest: NOSIGNATURE
+		PuzzlesLib-v3.5.10-1.18.2-Forge.jar               |Puzzles Lib                   |puzzleslib                    |3.5.10              |DONE      |Manifest: 9a:09:85:98:65:c4:8c:11:c5:49:f6:d6:33:23:39:df:8d:b4:ff:92:84:b8:bd:a5:83:9f:ac:7f:2a:d1:4b:6a
+		Recall_Potion_v1.0.3-1.18.2.jar                   |Recall Potion                 |recall_potion                 |1.0.2               |DONE      |Manifest: NOSIGNATURE
+		extremesoundmuffler-3.30_forge-1.18.2.jar         |Extreme Sound Muffler         |extremesoundmuffler           |3.31_forge-1.18.2   |DONE      |Manifest: NOSIGNATURE
+		CyclopsCore-1.18.2-1.17.10.jar                    |Cyclops Core                  |cyclopscore                   |1.17.10             |DONE      |Manifest: NOSIGNATURE
+		netherportalfix-forge-1.18.2-9.0.1.jar            |NetherPortalFix               |netherportalfix               |9.0.1               |DONE      |Manifest: NOSIGNATURE
+		ExtendedCrafting-1.18.2-4.1.2.jar                 |Extended Crafting             |extendedcrafting              |4.1.2               |DONE      |Manifest: NOSIGNATURE
+		incontrol-1.18-6.1.14.jar                         |InControl                     |incontrol                     |1.18-6.1.14         |DONE      |Manifest: NOSIGNATURE
+		connectivity-1.18.2-3.2.jar                       |Connectivity Mod              |connectivity                  |1.18.2-3.2          |DONE      |Manifest: NOSIGNATURE
+		sophisticatedcore-1.18.2-0.6.4.604.jar            |Sophisticated Core            |sophisticatedcore             |1.18.2-0.6.4.604    |DONE      |Manifest: NOSIGNATURE
+		kleeslabs-forge-1.18.2-11.1.1.jar                 |KleeSlabs                     |kleeslabs                     |11.1.1              |DONE      |Manifest: NOSIGNATURE
+		gpumemleakfix-1.18.2-1.6.jar                      |Gpu memory leak fix           |gpumemleakfix                 |1.18.2-1.6          |DONE      |Manifest: NOSIGNATURE
+		InsaneLib-1.5.3-mc1.18.2.jar                      |InsaneLib                     |insanelib                     |1.5.3               |DONE      |Manifest: NOSIGNATURE
+		chiseled-1.18.2-0.5beta.jar                       |Chiseled                      |chiseled                      |0.5.0               |DONE      |Manifest: NOSIGNATURE
+		Controlling-forge-1.18.2-9.0+23.jar               |Controlling                   |controlling                   |9.0+23              |DONE      |Manifest: NOSIGNATURE
+		Placebo-1.18.2-6.6.7.jar                          |Placebo                       |placebo                       |6.6.7               |DONE      |Manifest: NOSIGNATURE
+		jumpoverfences-forge-1.18.2-1.0.2.jar             |Jump Over Fences              |jumpoverfences                |1.0.2               |DONE      |Manifest: NOSIGNATURE
+		mixinextras-forge-0.4.1.jar                       |MixinExtras                   |mixinextras                   |0.4.1               |DONE      |Manifest: NOSIGNATURE
+		feature_nbt_deadlock_be_gone_forge-2.0.0+1.18.2.ja|Feature NBT Deadlock Be Gone  |feature_nbt_deadlock_be_gone  |2.0.0+1.18.2        |DONE      |Manifest: NOSIGNATURE
+		Bookshelf-Forge-1.18.2-13.3.56.jar                |Bookshelf                     |bookshelf                     |13.3.56             |DONE      |Manifest: eb:c4:b1:67:8b:f9:0c:db:dc:4f:01:b1:8e:61:64:39:4c:10:85:0b:a6:c4:c7:48:f0:fa:95:f2:cb:08:3a:e5
+		sophisticatedbackpacks-1.18.2-3.20.3.1063.jar     |Sophisticated Backpacks       |sophisticatedbackpacks        |1.18.2-3.20.3.1063  |DONE      |Manifest: NOSIGNATURE
+		buildinggadgets-3.13.2-build.21+mc1.18.2.jar      |Building Gadgets              |buildinggadgets               |3.13.2-build.21+mc1.|DONE      |Manifest: NOSIGNATURE
+		FramedBlocks-5.11.5.jar                           |FramedBlocks                  |framedblocks                  |5.11.5              |DONE      |Manifest: NOSIGNATURE
+		forge-1.18.2-40.3.11-universal.jar                |Forge                         |forge                         |40.3.11             |DONE      |Manifest: 84:ce:76:e8:45:35:e4:0e:63:86:df:47:59:80:0f:67:6c:c1:5f:6e:5f:4d:b3:54:47:1a:9f:7f:ed:5e:f2:90
+		cofh_core-1.18.2-9.2.3.47.jar                     |CoFH Core                     |cofh_core                     |9.2.3               |DONE      |Manifest: 75:0b:cc:9b:64:2e:9b:c4:41:d1:95:00:71:ee:87:1a:b3:5e:4b:da:8e:e8:39:00:fd:5d:e5:9c:40:42:33:09
+		thermal_foundation-1.18.2-9.2.2.58.jar            |Thermal Series                |thermal                       |9.2.2               |DONE      |Manifest: 75:0b:cc:9b:64:2e:9b:c4:41:d1:95:00:71:ee:87:1a:b3:5e:4b:da:8e:e8:39:00:fd:5d:e5:9c:40:42:33:09
+		redstone_arsenal-1.18.2-6.2.1.19.jar              |Redstone Arsenal              |redstone_arsenal              |6.2.1               |DONE      |Manifest: 75:0b:cc:9b:64:2e:9b:c4:41:d1:95:00:71:ee:87:1a:b3:5e:4b:da:8e:e8:39:00:fd:5d:e5:9c:40:42:33:09
+		thermal_dynamics-1.18.2-9.2.2.19.jar              |Thermal Dynamics              |thermal_dynamics              |9.2.2               |DONE      |Manifest: 75:0b:cc:9b:64:2e:9b:c4:41:d1:95:00:71:ee:87:1a:b3:5e:4b:da:8e:e8:39:00:fd:5d:e5:9c:40:42:33:09
+		appleskin-forge-mc1.18.2-2.5.1.jar                |AppleSkin                     |appleskin                     |2.5.1+mc1.18.2      |DONE      |Manifest: NOSIGNATURE
+		ProgressiveBosses-3.6.8-mc1.18.2.jar              |Progressive Bosses            |progressivebosses             |3.6.8               |DONE      |Manifest: NOSIGNATURE
+		bygonenether-1.3.2-1.18.2.jar                     |Bygone Nether                 |bygonenether                  |1.3.2               |DONE      |Manifest: NOSIGNATURE
+		MekanismGenerators-1.18.2-10.2.5.465.jar          |Mekanism: Generators          |mekanismgenerators            |10.2.5              |DONE      |Manifest: NOSIGNATURE
+		dragonfight-1.18.2-2.2.jar                        |dragonfight mod               |dragonfight                   |1.18.2-2.2          |DONE      |Manifest: NOSIGNATURE
+		twilightforest-1.18.2-4.1.1494-universal.jar      |The Twilight Forest           |twilightforest                |4.1.1494            |DONE      |Manifest: NOSIGNATURE
+		mob_grinding_utils-1.18.2-0.4.50.jar              |Mob Grinding Utils            |mob_grinding_utils            |1.18.2-0.4.50       |DONE      |Manifest: NOSIGNATURE
+		cobblegenrandomizer-1.18.2-1.2.jar                |CobbleGenRandomizer           |cobblegenrandomizer           |1.18.2-1.2          |DONE      |Manifest: NOSIGNATURE
+		konkrete_forge_1.8.0_MC_1.18-1.18.2.jar           |Konkrete                      |konkrete                      |1.8.0               |DONE      |Manifest: NOSIGNATURE
+		ExperienceBugFix-1.18-1.38.0.2.jar                |Experience Bug Fix            |experiencebugfix              |1.38.0.2            |DONE      |Manifest: NOSIGNATURE
+		OreTweaker-1.18.2-3.4.1.jar                       |Ore Tweaker                   |oretweaker                    |3.4.1               |DONE      |Manifest: NOSIGNATURE
+		entangled-1.3.20-forge-mc1.18.jar                 |Entangled                     |entangled                     |1.3.20              |DONE      |Manifest: NOSIGNATURE
+		CommonCapabilities-1.18.2-2.9.1.jar               |CommonCapabilities            |commoncapabilities            |2.9.1               |DONE      |Manifest: NOSIGNATURE
+		Compressium-1.4.2-build.9+mc1.18.2.jar            |Compressium                   |compressium                   |1.4.2-build.9+mc1.18|DONE      |Manifest: NOSIGNATURE
+		MekanismAdditions-1.18.2-10.2.5.465.jar           |Mekanism: Additions           |mekanismadditions             |10.2.5              |DONE      |Manifest: NOSIGNATURE
+		ProjectRed-1.18.2-4.17.0-beta-4-core.jar          |ProjectRed Core               |projectred_core               |4.17.0-beta-4       |DONE      |Manifest: NOSIGNATURE
+		ProjectRed-1.18.2-4.17.0-beta-4-integration.jar   |ProjectRed Integration        |projectred_integration        |4.17.0-beta-4       |DONE      |Manifest: NOSIGNATURE
+		ProjectRed-1.18.2-4.17.0-beta-4-expansion.jar     |ProjectRed Expansion          |projectred_expansion          |4.17.0-beta-4       |DONE      |Manifest: NOSIGNATURE
+		ProjectRed-1.18.2-4.17.0-beta-4-transmission.jar  |ProjectRed Transmission       |projectred_transmission       |4.17.0-beta-4       |DONE      |Manifest: NOSIGNATURE
+		ProjectRed-1.18.2-4.17.0-beta-4-exploration.jar   |ProjectRed Exploration        |projectred_exploration        |4.17.0-beta-4       |DONE      |Manifest: NOSIGNATURE
+		ProjectRed-1.18.2-4.17.0-beta-4-fabrication.jar   |ProjectRed Fabrication        |projectred_fabrication        |4.17.0-beta-4       |DONE      |Manifest: NOSIGNATURE
+		ProjectRed-1.18.2-4.17.0-beta-4-illumination.jar  |ProjectRed Illumination       |projectred_illumination       |4.17.0-beta-4       |DONE      |Manifest: NOSIGNATURE
+		netherislands-0.2-1.18.2.jar                      |Nether Islands                |netherislands                 |0.2                 |DONE      |Manifest: NOSIGNATURE
+		simplylight-1.18.2-1.4.5-build.43.jar             |Simply Light                  |simplylight                   |1.18.2-1.4.5-build.4|DONE      |Manifest: NOSIGNATURE
+		pamhc2foodextended-1.18.2-1.0.5.jar               |Pam's HarvestCraft 2 - Food Ex|pamhc2foodextended            |1.0                 |DONE      |Manifest: NOSIGNATURE
+		blockui-1.18.2-0.0.71-ALPHA.jar                   |UI Library Mod                |blockui                       |1.18.2-0.0.71-ALPHA |DONE      |Manifest: NOSIGNATURE
+		collective-1.18.2-7.7.jar                         |Collective                    |collective                    |7.7                 |DONE      |Manifest: NOSIGNATURE
+		OreExcavation-1.10.162.jar                        |OreExcavation                 |oreexcavation                 |1.10.162            |DONE      |Manifest: NOSIGNATURE
+		time-in-a-bottle-2.1.0-mc1.18.1.jar               |Time In A Bottle              |tiab                          |2.1.0-mc1.18.1      |DONE      |Manifest: NOSIGNATURE
+		blockcarpentry-1.18-0.5.2.jar                     |BlockCarpentry                |blockcarpentry                |1.18-0.5.2          |DONE      |Manifest: NOSIGNATURE
+		thermal_expansion-1.18.2-9.2.2.24.jar             |Thermal Expansion             |thermal_expansion             |9.2.2               |DONE      |Manifest: 75:0b:cc:9b:64:2e:9b:c4:41:d1:95:00:71:ee:87:1a:b3:5e:4b:da:8e:e8:39:00:fd:5d:e5:9c:40:42:33:09
+		IntegratedTunnels-1.18.2-1.8.22.jar               |IntegratedTunnels             |integratedtunnels             |1.8.22              |DONE      |Manifest: NOSIGNATURE
+		MysticalCustomization-1.18.2-3.1.2.jar            |Mystical Customization        |mysticalcustomization         |3.1.2               |DONE      |Manifest: NOSIGNATURE
+		lostcities-1.18-5.3.29.jar                        |LostCities                    |lostcities                    |1.18-5.3.29         |DONE      |Manifest: NOSIGNATURE
+		libnonymous-2.1.0.jar                             |libnonymous                   |libnonymous                   |2.1.0               |DONE      |Manifest: NOSIGNATURE
+		elevatorid-1.18.2-1.8.4.jar                       |Elevator Mod                  |elevatorid                    |1.18.2-1.8.4        |DONE      |Manifest: NOSIGNATURE
+		GunpowderLib-1.18.2-2.0.2.jar                     |GunpowderLib                  |gunpowderlib                  |1.18.2-2.0.2        |DONE      |Manifest: 2e:cb:db:61:22:2a:6d:79:f4:22:31:8c:34:9b:cf:9f:91:ea:95:c4:bf:bb:8a:de:6e:10:c3:f0:b1:c6:ae:20
+		SimpleSponge-1.18.2-6.1.jar                       |Simple Sponge                 |simplesponge                  |6.1                 |DONE      |Manifest: 2e:cb:db:61:22:2a:6d:79:f4:22:31:8c:34:9b:cf:9f:91:ea:95:c4:bf:bb:8a:de:6e:10:c3:f0:b1:c6:ae:20
+		YungsBetterStrongholds-1.18.2-Forge-2.1.1.jar     |YUNG's Better Strongholds     |betterstrongholds             |1.18.2-Forge-2.1.1  |DONE      |Manifest: NOSIGNATURE
+		Runelic-Forge-1.18.2-11.0.1.jar                   |Runelic                       |runelic                       |11.0.1              |DONE      |Manifest: eb:c4:b1:67:8b:f9:0c:db:dc:4f:01:b1:8e:61:64:39:4c:10:85:0b:a6:c4:c7:48:f0:fa:95:f2:cb:08:3a:e5
+		MekanismTools-1.18.2-10.2.5.465.jar               |Mekanism: Tools               |mekanismtools                 |10.2.5              |DONE      |Manifest: NOSIGNATURE
+		architectury-4.12.94-forge.jar                    |Architectury                  |architectury                  |4.12.94             |DONE      |Manifest: NOSIGNATURE
+		ftb-library-forge-1802.3.11-build.177.jar         |FTB Library                   |ftblibrary                    |1802.3.11-build.177 |DONE      |Manifest: NOSIGNATURE
+		findme-3.0.6-forge.jar                            |FindMe                        |findme                        |3.0.6               |DONE      |Manifest: NOSIGNATURE
+		ftb-teams-forge-1802.2.11-build.107.jar           |FTB Teams                     |ftbteams                      |1802.2.11-build.107 |DONE      |Manifest: NOSIGNATURE
+		AI-Improvements-1.18.2-0.5.2.jar                  |AI-Improvements               |aiimprovements                |0.5.2               |DONE      |Manifest: NOSIGNATURE
+		moreoverlays-1.20.12-mc1.18.2.jar                 |More Overlays Updated         |moreoverlays                  |1.20.12-mc1.18.2    |DONE      |Manifest: NOSIGNATURE
+		ExtremeReactors2-1.18.2-2.0.71.jar                |Extreme Reactors              |bigreactors                   |1.18.2-2.0.71       |DONE      |Manifest: NOSIGNATURE
+		compactcrafting-2.0.0.jar                         |Compact Crafting              |compactcrafting               |2.0.0               |DONE      |Manifest: NOSIGNATURE
+		jei-1.18.2-forge-10.2.1.1005.jar                  |Just Enough Items             |jei                           |10.2.1.1005         |DONE      |Manifest: NOSIGNATURE
+		ProjectE-1.18.2-PE1.0.2.jar                       |ProjectE                      |projecte                      |1.0.2               |DONE      |Manifest: NOSIGNATURE
+		Mekanism-1.18.2-10.2.5.465.jar                    |Mekanism                      |mekanism                      |10.2.5              |DONE      |Manifest: NOSIGNATURE
+		pipez-1.18.2-1.1.5.jar                            |Pipez                         |pipez                         |1.18.2-1.1.5        |DONE      |Manifest: NOSIGNATURE
+		ProjectExpansion-1.18.2-1.1.1.jar                 |Project Expansion             |projectexpansion              |1.18.2-1.1.1        |DONE      |Manifest: 16:32:1c:48:e2:f7:71:f1:1b:23:7f:74:d8:e6:89:43:6a:a8:33:8f:49:17:6a:11:19:cd:66:4b:88:c1:02:19
+		tinkerleveling-0.4.0.jar                          |Tinker Leveling               |tinkerleveling                |0.4.0               |DONE      |Manifest: NOSIGNATURE
+		trashcans-1.0.18-forge-mc1.18.jar                 |Trash Cans                    |trashcans                     |1.0.18              |DONE      |Manifest: NOSIGNATURE
+		The_Undergarden-1.18.2-0.7.1.jar                  |The Undergarden               |undergarden                   |0.7.1               |DONE      |Manifest: NOSIGNATURE
+		TrampleStopper-3.1.0-build.27+mc1.18.2.jar        |Trample Stopper               |tramplestopper                |3.1.0-build.27+mc1.1|DONE      |Manifest: NOSIGNATURE
+		woodenshears-1.18.2-1.2.1.2.jar                   |Wooden Shears                 |woodenshears                  |1.18.2-1.2.1.2      |DONE      |Manifest: NOSIGNATURE
+		twilighttweaks-1.18.2-1.1.jar                     |Twilight Tweaks               |twilighttweaks                |1.0                 |DONE      |Manifest: NOSIGNATURE
+		foodeffecttooltips-1.0.1+forge-1.18.2.jar         |Food Effect Tooltips          |foodeffecttooltips            |1.0.1               |DONE      |Manifest: NOSIGNATURE
+		yeetusexperimentus-1.0.2-build.7+mc1.18.2.jar     |Yeetus Experimentus           |yeetusexperimentus            |1.0.2-build.7+mc1.18|DONE      |Manifest: NOSIGNATURE
+		vtones-1.3.jar                                    |vtones                        |vtones                        |1.3                 |DONE      |Manifest: NOSIGNATURE
+		GameMenuModOption-1.18-Forge-1.14.2.jar           |Game Menu Mod Option          |gamemenumodoption             |1.14.2              |DONE      |Manifest: NOSIGNATURE
+		armorplus-1.18.2-18.3.0.jar                       |ArmorPlus                     |armorplus                     |1.18.2-18.3.0       |DONE      |Manifest: NOSIGNATURE
+		Sky Structures 1.0.0 - 1.18.2.jar                 |Sky Structures                |sky_structures                |1.0.0               |DONE      |Manifest: NOSIGNATURE
+		EpicSiegeMod-14.170.jar                           |Epic Siege Mod                |epicsiegemod                  |14.170              |DONE      |Manifest: NOSIGNATURE
+		DarkModeEverywhere-1.18.2-1.1.3.jar               |DarkModeEverywhere            |darkmodeeverywhere            |1.18.2-1.1.3        |DONE      |Manifest: NOSIGNATURE
+		BHMenu-Forge-1.18.2-2.4.2.jar                     |BHMenu                        |bhmenu                        |2.4.2               |DONE      |Manifest: NOSIGNATURE
+		rhino-forge-1802.2.1-build.255.jar                |Rhino                         |rhino                         |1802.2.1-build.255  |DONE      |Manifest: NOSIGNATURE
+		noisium_legacy-forge-2.3.0+mc1.18.x.jar           |Noisium                       |noisium_legacy                |2.3.0+mc1.18.x      |DONE      |Manifest: NOSIGNATURE
+		Cucumber-1.18.2-5.1.5.jar                         |Cucumber Library              |cucumber                      |5.1.5               |DONE      |Manifest: NOSIGNATURE
+		jmi-forge-1.18.2-0.13-43.jar                      |JourneyMap Integration        |jmi                           |0.13-43             |DONE      |Manifest: NOSIGNATURE
+		Tinkers Reforged 1.18.2-2.0.8.jar                 |Tinkers Reforged              |tinkers_reforged              |2.0.8               |DONE      |Manifest: NOSIGNATURE
+		pamhc2trees-1.18.2-1.0.4.jar                      |Pam's HarvestCraft 2 - Trees  |pamhc2trees                   |1.0.1               |DONE      |Manifest: NOSIGNATURE
+		flatbedrock-1.4.2-build.10+mc1.18.2.jar           |Flat Bedrock                  |flatbedrock                   |1.4.2-build.10+mc1.1|DONE      |Manifest: NOSIGNATURE
+		oculus-flywheel-compat-forge1.18.2+1.0.2.jar      |Oculus Flywheel Compat        |irisflw                       |1.0.2               |DONE      |Manifest: NOSIGNATURE
+		Barsita-1.18.2-1.0.2.jar                          |Barista                       |barista                       |1.0.2               |DONE      |Manifest: NOSIGNATURE
+		sophisticatedstorage-1.18.2-0.9.8.915.jar         |Sophisticated Storage         |sophisticatedstorage          |1.18.2-0.9.8.915    |DONE      |Manifest: NOSIGNATURE
+		item-filters-forge-1802.2.8-build.50.jar          |Item Filters                  |itemfilters                   |1802.2.8-build.50   |DONE      |Manifest: NOSIGNATURE
+		ftb-quests-forge-1802.3.16-build.479.jar          |FTB Quests                    |ftbquests                     |1802.3.16-build.479 |DONE      |Manifest: NOSIGNATURE
+		FTBQuestsOptimizer-forge-1.1.2-1.18.2.jar         |FTBQuestsOptimizer            |ftbqoptimizer                 |1.1.2-1.18.2        |DONE      |Manifest: NOSIGNATURE
+		hutoslib-3.53.jar                                 |HutosLib                      |hutoslib                      |3.53                |DONE      |Manifest: NOSIGNATURE
+		CustomMachinery-forge-1.18.2-0.8.9.jar            |Custom Machinery              |custommachinery               |0.8.9               |DONE      |Manifest: NOSIGNATURE
+		GeckoLibOculusCompat-Forge-1.0.1.jar              |GeckoLibIrisCompat            |geckoanimfix                  |1.0.0               |DONE      |Manifest: NOSIGNATURE
+		create-1.18.2-0.5.1.i.jar                         |Create                        |create                        |0.5.1.i             |DONE      |Manifest: NOSIGNATURE
+		FastSuite-1.18.2-3.0.2.jar                        |Fast Suite                    |fastsuite                     |3.0.2               |DONE      |Manifest: NOSIGNATURE
+		Clumps-forge-1.18.2-8.0.0+17.jar                  |Clumps                        |clumps                        |8.0.0+17            |DONE      |Manifest: NOSIGNATURE
+		journeymap-1.18.2-5.9.8-forge.jar                 |Journeymap                    |journeymap                    |5.9.8               |DONE      |Manifest: NOSIGNATURE
+		artifacts-1.18.2-4.2.4.jar                        |Artifacts                     |artifacts                     |1.18.2-4.2.4        |DONE      |Manifest: NOSIGNATURE
+		configured-2.0.1-1.18.2.jar                       |Configured                    |configured                    |2.0.1               |DONE      |Manifest: NOSIGNATURE
+		EC-Mining-World-1.0.2.jar                         |ec mining world               |ec_mining_world               |1.0.0               |DONE      |Manifest: NOSIGNATURE
+		BasicNetherOres-1.18.2-7.2.0.jar                  |Basic Nether Ores             |bno                           |7.2.0               |DONE      |Manifest: NOSIGNATURE
+		pebbles_1.18.2-1.0.1.jar                          |pebbles                       |pebbles                       |1.0.1               |DONE      |Manifest: NOSIGNATURE
+		charginggadgets-1.7.0.jar                         |Charging Gadgets              |charginggadgets               |1.7.0               |DONE      |Manifest: NOSIGNATURE
+		bonsaitrees3-3.2.1.jar                            |Bonsai Trees 3                |bonsaitrees3                  |3.2.1               |DONE      |Manifest: NOSIGNATURE
+		lazydfu-1.0-1.18+.jar                             |LazyDFU                       |lazydfu                       |0.1.3               |DONE      |Manifest: NOSIGNATURE
+		mcjtylib-1.18-6.0.20.jar                          |McJtyLib                      |mcjtylib                      |1.18-6.0.20         |DONE      |Manifest: NOSIGNATURE
+		rftoolsbase-1.18-3.0.12.jar                       |RFToolsBase                   |rftoolsbase                   |1.18-3.0.12         |DONE      |Manifest: NOSIGNATURE
+		xnet-1.18-4.0.9.jar                               |XNet                          |xnet                          |1.18-4.0.9          |DONE      |Manifest: NOSIGNATURE
+		rftoolsdim-1.18-8.0.11.jar                        |RFToolsDimensions             |rftoolsdim                    |1.18-8.0.11         |DONE      |Manifest: NOSIGNATURE
+		rftoolsbuilder-1.18-4.1.4.jar                     |RFToolsBuilder                |rftoolsbuilder                |1.18-4.1.4          |DONE      |Manifest: NOSIGNATURE
+		XNetGases-1.18.2-3.0.1.jar                        |XNet Gases                    |xnetgases                     |3.0.1               |DONE      |Manifest: NOSIGNATURE
+		rftoolscontrol-1.18-5.0.10.jar                    |RFToolsControl                |rftoolscontrol                |1.18-5.0.10         |DONE      |Manifest: NOSIGNATURE
+		everycomp-1.18.2-1.6.20.jar                       |Every Compat                  |everycomp                     |1.18.2-1.6.20       |DONE      |Manifest: NOSIGNATURE
+		ExplorersCompass-1.18.2-1.3.0-forge.jar           |Explorer's Compass            |explorerscompass              |1.18.2-1.3.0-forge  |DONE      |Manifest: NOSIGNATURE
+		PackagedExCrafting-1.18.2-3.1.0.30.jar            |PackagedExCrafting            |packagedexcrafting            |3.1.0.30            |DONE      |Manifest: NOSIGNATURE
+		ToastControl-1.18.2-6.0.3.jar                     |Toast Control                 |toastcontrol                  |6.0.3               |DONE      |Manifest: NOSIGNATURE
+		EnderStorage-1.18.2-2.9.0.182-universal.jar       |EnderStorage                  |enderstorage                  |2.9.0.182           |DONE      |Manifest: 31:e6:db:63:47:4a:6e:e0:0a:2c:11:d1:76:db:4e:82:ff:56:2d:29:93:d2:e5:02:bd:d3:bd:9d:27:47:a5:71
+		ftb-chunks-forge-1802.3.19-build.362.jar          |FTB Chunks                    |ftbchunks                     |1802.3.19-build.362 |DONE      |Manifest: NOSIGNATURE
+		ArmoreableMobs-forge-1.18.2-1.0.7.jar             |Armoreable Mods               |armoreablemobs                |1.0.7               |DONE      |Manifest: NOSIGNATURE
+		BrandonsCore-1.18.2-3.1.10.283-universal.jar      |Brandon's Core                |brandonscore                  |3.1.10.283          |DONE      |Manifest: 53:bb:a0:11:bd:61:e2:1a:e2:cb:fd:f8:4f:e4:cd:a5:cc:12:f4:43:f0:78:68:3b:e1:62:c6:78:3b:27:ff:fe
+		Draconic-Evolution-1.18.2-3.0.31.531-universal.jar|Draconic Evolution            |draconicevolution             |3.0.31.531          |DONE      |Manifest: 53:bb:a0:11:bd:61:e2:1a:e2:cb:fd:f8:4f:e4:cd:a5:cc:12:f4:43:f0:78:68:3b:e1:62:c6:78:3b:27:ff:fe
+		jeimultiblocks-1.18.2-0.0.2.jar                   |Just Enough Immersive Multiblo|jeimultiblocks                |0.0.2               |DONE      |Manifest: NOSIGNATURE
+		ImmersiveEngineering-1.18.2-8.4.0-161.jar         |Immersive Engineering         |immersiveengineering          |1.18.2-8.4.0-161    |DONE      |Manifest: 44:39:94:cf:1d:8c:be:3c:7f:a9:ee:f4:1e:63:a5:ac:61:f9:c2:87:d5:5b:d9:d6:8c:b5:3e:96:5d:8e:3f:b7
+		selene-1.18.2-1.17.17.jar                         |Selene                        |selene                        |1.18.2-1.17.17      |DONE      |Manifest: NOSIGNATURE
+		MysticalAgriculture-1.18.2-5.1.5.jar              |Mystical Agriculture          |mysticalagriculture           |5.1.5               |DONE      |Manifest: NOSIGNATURE
+		MysticalAgradditions-1.18.2-5.1.4.jar             |Mystical Agradditions         |mysticalagradditions          |5.1.4               |DONE      |Manifest: NOSIGNATURE
+		matc-1.2.1.jar                                    |Mystical Agriculture Tiered Cr|matc                          |1.2.1               |DONE      |Manifest: NOSIGNATURE
+		craftingtweaks-forge-1.18.2-14.0.9.jar            |CraftingTweaks                |craftingtweaks                |14.0.9              |DONE      |Manifest: NOSIGNATURE
+		TConstruct-1.18.2-3.7.2.167.jar                   |Tinkers' Construct            |tconstruct                    |3.7.2.167           |DONE      |Manifest: NOSIGNATURE
+		BrassAmberBattleTowers-1.18.2-2.3.12.jar          |Brass-Amber BattleTowers      |ba_bt                         |1.18.2-2.3.12       |DONE      |Manifest: NOSIGNATURE
+		rftoolsutility-1.18-4.0.24.jar                    |RFToolsUtility                |rftoolsutility                |1.18-4.0.24         |DONE      |Manifest: NOSIGNATURE
+		stonier_stones- 2.0.1 [forge-1.18.2].jar          |Stonier Stones                |stonier_stones                |2.0.1               |DONE      |Manifest: NOSIGNATURE
+		fxcontrol-1.18-3.0.10.jar                         |FxControl                     |fxcontrol                     |1.18-3.0.10         |DONE      |Manifest: NOSIGNATURE
+		EnchantmentDescriptions-Forge-1.18.2-10.0.12.jar  |EnchantmentDescriptions       |enchdesc                      |10.0.12             |DONE      |Manifest: eb:c4:b1:67:8b:f9:0c:db:dc:4f:01:b1:8e:61:64:39:4c:10:85:0b:a6:c4:c7:48:f0:fa:95:f2:cb:08:3a:e5
+		sebastrnlib-1.0.2.jar                             |Sebastrn Lib                  |sebastrnlib                   |1.0.2               |DONE      |Manifest: NOSIGNATURE
+		appliedcooking-1.0.3.jar                          |Applied Cooking               |appliedcooking                |1.0.3               |DONE      |Manifest: NOSIGNATURE
+		cookingforblockheads-forge-1.18.2-12.2.0.jar      |CookingForBlockheads          |cookingforblockheads          |12.2.0              |DONE      |Manifest: NOSIGNATURE
+		Patchouli-1.18.2-71.1.jar                         |Patchouli                     |patchouli                     |1.18.2-71.1         |DONE      |Manifest: NOSIGNATURE
+		titanium-1.18.2-3.5.11-47.jar                     |Titanium                      |titanium                      |3.5.11              |DONE      |Manifest: NOSIGNATURE
+		Avaritia-1.18.2-4.0.1.6-universal.jar             |Avaritia                      |avaritia                      |4.0.1.1             |DONE      |Manifest: NOSIGNATURE
+		enigmaticgraves-1.18.2-1.7.10.jar                 |Enigmatic Graves              |enigmaticgraves               |1.7.10              |DONE      |Manifest: NOSIGNATURE
+		Jade-1.18.2-forge-5.3.2.jar                       |Jade                          |jade                          |5.3.2               |DONE      |Manifest: NOSIGNATURE
+		appliedenergistics2-forge-11.7.6.jar              |Applied Energistics 2         |ae2                           |11.7.6              |DONE      |Manifest: NOSIGNATURE
+		AEInfinityBooster-1.18.2-1.1.0+9.jar              |AEInfinityBooster             |aeinfinitybooster             |1.18.2-1.1.0+9      |DONE      |Manifest: NOSIGNATURE
+		equivalentintegrations-1.0-beta.jar               |Equivalent Integrations Reforg|equivalentintegrations        |1.0-beta            |DONE      |Manifest: NOSIGNATURE
+		ae2ao-8.1.1-1.18.jar                              |AE2AO                         |ae2ao                         |8.1.1               |DONE      |Manifest: NOSIGNATURE
+		AE2WTLib-11.6.3.jar                               |AE2WTLib                      |ae2wtlib                      |11.6.3              |DONE      |Manifest: NOSIGNATURE
+		AE2-Things-1.0.7.jar                              |AE2 Things                    |ae2things                     |1.0.7               |DONE      |Manifest: NOSIGNATURE
+		AEAdditions-1.18.2-3.2.8.jar                      |AE Additions                  |ae2additions                  |3.2.8               |DONE      |Manifest: NOSIGNATURE
+		CullLessLeaves-Reforged-1.18.2-1.0.5.jar          |Cull Less Leaves Reforged     |culllessleaves                |1.18.2-1.0.5        |DONE      |Manifest: NOSIGNATURE
+		CreativeCore_FORGE_v2.11.27_mc1.18.2.jar          |CreativeCore                  |creativecore                  |2.11.27             |DONE      |Manifest: NOSIGNATURE
+		PackagedAuto-1.18.2-3.1.17.65.jar                 |PackagedAuto                  |packagedauto                  |3.1.17.65           |DONE      |Manifest: NOSIGNATURE
+		Custom-Machinery-Mekanism-1.2.0.jar               |Custom Machinery Mekanism     |custommachinerymekanism       |1.2.0               |DONE      |Manifest: NOSIGNATURE
+		Iceberg-1.18.2-forge-1.0.49.jar                   |Iceberg                       |iceberg                       |1.0.49              |DONE      |Manifest: NOSIGNATURE
+		reliquary-1.18.2-2.0.19.1161.jar                  |Reliquary                     |reliquary                     |1.18.2-2.0.19.1161  |DONE      |Manifest: NOSIGNATURE
+		Quark-3.2-358.jar                                 |Quark                         |quark                         |3.2-358             |DONE      |Manifest: NOSIGNATURE
+		materialis-1.18.2-2.8.6.jar                       |Materialis                    |materialis                    |1.18.2-2.8.6        |DONE      |Manifest: NOSIGNATURE
+		PigPen-Forge-1.18.2-8.0.1.jar                     |PigPen                        |pigpen                        |8.0.1               |DONE      |Manifest: NOSIGNATURE
+		StorageDrawers-1.18.2-10.3.0.jar                  |Storage Drawers               |storagedrawers                |10.3.0              |DONE      |Manifest: NOSIGNATURE
+		FluxNetworks-1.18.2-7.0.9.15.jar                  |Flux Networks                 |fluxnetworks                  |7.0.9.15            |DONE      |Manifest: NOSIGNATURE
+		DiagonalFences-v3.2.3-1.18.2-Forge.jar            |Diagonal Fences               |diagonalfences                |3.2.3               |DONE      |Manifest: 9a:09:85:98:65:c4:8c:11:c5:49:f6:d6:33:23:39:df:8d:b4:ff:92:84:b8:bd:a5:83:9f:ac:7f:2a:d1:4b:6a
+		Applied-Botanics-1.0.4.jar                        |Applied Botanics              |appbot                        |1.0.4               |DONE      |Manifest: NOSIGNATURE
+		inventoryhud.forge.1.18.2-3.4.26.jar              |Inventory HUD+                |inventoryhud                  |3.4.26              |DONE      |Manifest: NOSIGNATURE
+		fogoverrides-1.18.2-1.1.3.jar                     |Fog Overrides                 |fogoverrides                  |1.18.2-1.1.3        |DONE      |Manifest: NOSIGNATURE
+		SkyGUIs-1.18.2-1.2.3.jar                          |Sky GUIs                      |skyguis                       |1.18.2-1.2.3        |DONE      |Manifest: NOSIGNATURE
+		coroutil-forge-1.18.2-1.3.6.jar                   |CoroUtil                      |coroutil                      |1.18.2-1.3.6        |DONE      |Manifest: NOSIGNATURE
+		infinitylib-2.1.4.jar                             |InfinityLib                   |infinitylib                   |1.18.2-2.1.4        |DONE      |Manifest: NOSIGNATURE
+		agricraft-1.18.2-3.1.6.jar                        |AgriCraft                     |agricraft                     |1.18.2-3.1.6        |DONE      |Manifest: NOSIGNATURE
+		ferritecore-4.2.2-forge.jar                       |Ferrite Core                  |ferritecore                   |4.2.2               |DONE      |Manifest: 41:ce:50:66:d1:a0:05:ce:a1:0e:02:85:9b:46:64:e0:bf:2e:cf:60:30:9a:fe:0c:27:e0:63:66:9a:84:ce:8a
+		Creative-Tweaks-2.0.0-1.18.2.jar                  |Creative Tweaks               |creativetweaks                |2.0.0               |DONE      |Manifest: NOSIGNATURE
+		craftingcraft-forge-1.18.2-12.0.0.jar             |CraftingCraft                 |craftingcraft                 |12.0.0              |DONE      |Manifest: NOSIGNATURE
+		floating_islands_1.2.0.jar                        |Floating Islands              |floating_islands              |1.1.2               |DONE      |Manifest: NOSIGNATURE
+		expandability-6.0.0.jar                           |ExpandAbility                 |expandability                 |6.0.0               |DONE      |Manifest: NOSIGNATURE
+		BotanicalMachinery-1.18.2-1.0.3.jar               |Botanical Machinery           |botanicalmachinery            |1.18.2-1.0.3        |DONE      |Manifest: NOSIGNATURE
+		overloadedarmorbar-1.18.2-6.1.jar                 |Overloaded Armor Bar          |overloadedarmorbar            |1.18.2-6.1          |DONE      |Manifest: NOSIGNATURE
+		ChiselsBits-forge-1.18.2-1.2.116-universal.jar    |Chisels & bits                |chiselsandbits                |1.2.116             |DONE      |Manifest: NOSIGNATURE
+		manaliquidizer-1.18.2-1.0.1.jar                   |Mana Liquidizer               |manaliquidizer                |1.18.2-1.0.1        |DONE      |Manifest: NOSIGNATURE
+		OpenLoader-Forge-1.18.2-12.0.1.jar                |OpenLoader                    |openloader                    |12.0.1              |DONE      |Manifest: eb:c4:b1:67:8b:f9:0c:db:dc:4f:01:b1:8e:61:64:39:4c:10:85:0b:a6:c4:c7:48:f0:fa:95:f2:cb:08:3a:e5
+		createaddition-1.18.2-1.0.0.jar                   |Create Crafts & Additions     |createaddition                |1.18.2-1.0.0        |DONE      |Manifest: NOSIGNATURE
+	Flywheel Backend: GL33 Instanced Arrays
+	Crash Report UUID: 63088de6-8613-4c86-8679-933a258d1c4e
+	FML: 40.3
+	Forge: net.minecraftforge:40.3.11
+	FramedBlocks BlockEntity Warning: Not applicable
