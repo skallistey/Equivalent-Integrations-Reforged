@@ -19,6 +19,7 @@ import moze_intel.projecte.api.capabilities.item.IItemEmcHolder;
 import moze_intel.projecte.api.event.PlayerAttemptLearnEvent;
 import net.minecraftforge.common.MinecraftForge;
 import moze_intel.projecte.utils.EMCHelper;
+import moze_intel.projecte.utils.PlayerHelper;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
@@ -73,6 +74,12 @@ public final class VirtualEmcItemHandler implements IItemHandler {
     }
 
     private IKnowledgeProvider provider() {
+        ServerPlayer player = onlineOwner();
+        if (player != null) {
+            // Do not let a missing/detaching capability escape through ProjectE's
+            // proxy, which internally uses orElseThrow for online players.
+            return onlineKnowledge(player);
+        }
         return ProjectEAPI.getTransmutationProxy().getKnowledgeProviderFor(owner);
     }
 
@@ -81,7 +88,12 @@ public final class VirtualEmcItemHandler implements IItemHandler {
         knowledgeIndexDirty = false;
 
         List<ItemInfo> refreshed = new ArrayList<>();
-        for (ItemInfo info : provider().getKnowledge()) {
+        IKnowledgeProvider knowledge = provider();
+        if (knowledge == null) {
+            knowledgeIndex = refreshed;
+            return;
+        }
+        for (ItemInfo info : knowledge.getKnowledge()) {
             ItemStack stack = info.createStack();
             if (stack.isEmpty() || !EMCHelper.doesItemHaveEmc(stack)) continue;
             if (machine.isForbidNbt() && info.hasNBT()) continue;
@@ -175,6 +187,7 @@ public final class VirtualEmcItemHandler implements IItemHandler {
         if (value.signum() > 0) {
             knowledge.setEmc(knowledge.getEmc().add(value));
             knowledge.syncEmc(player);
+            PlayerHelper.updateScore(player, PlayerHelper.SCOREBOARD_EMC, knowledge.getEmc());
         }
     }
 
@@ -210,6 +223,7 @@ public final class VirtualEmcItemHandler implements IItemHandler {
                 if (currentEmc.signum() > 0) {
                     knowledge.setEmc(BigInteger.ZERO);
                     knowledge.syncEmc(player);
+                    PlayerHelper.updateScore(player, PlayerHelper.SCOREBOARD_EMC, BigInteger.ZERO);
                 }
                 return;
             }
@@ -221,6 +235,7 @@ public final class VirtualEmcItemHandler implements IItemHandler {
         if (newEmc.signum() < 0) newEmc = BigInteger.ZERO;
         knowledge.setEmc(newEmc);
         knowledge.syncEmc(player);
+        PlayerHelper.updateScore(player, PlayerHelper.SCOREBOARD_EMC, newEmc);
     }
 
     @Override
@@ -355,8 +370,9 @@ public final class VirtualEmcItemHandler implements IItemHandler {
                 || !EMCHelper.doesItemHaveEmc(stack)) {
             return false;
         }
-        return provider().hasKnowledge(ProjectEEmcAdapter.getPersistentInfo(single(stack)))
-                || !machine.getInventory().getStackInSlot(1).isEmpty();
+        IKnowledgeProvider knowledge = provider();
+        return knowledge != null && (knowledge.hasKnowledge(ProjectEEmcAdapter.getPersistentInfo(single(stack)))
+                || !machine.getInventory().getStackInSlot(1).isEmpty());
     }
 
     private static ItemStack single(ItemStack stack) {
