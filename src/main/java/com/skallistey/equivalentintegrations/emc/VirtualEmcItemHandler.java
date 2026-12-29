@@ -91,6 +91,7 @@ public final class VirtualEmcItemHandler implements IItemHandler {
         IKnowledgeProvider knowledge = provider();
         if (knowledge == null) {
             knowledgeIndex = refreshed;
+            knowledgeIndexDirty = true;
             return;
         }
         for (ItemInfo info : knowledge.getKnowledge()) {
