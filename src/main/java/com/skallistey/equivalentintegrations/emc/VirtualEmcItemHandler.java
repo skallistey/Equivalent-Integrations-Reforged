@@ -12,7 +12,12 @@ import java.util.UUID;
 import moze_intel.projecte.api.ItemInfo;
 import moze_intel.projecte.api.ProjectEAPI;
 import moze_intel.projecte.api.capabilities.IKnowledgeProvider;
-import moze_intel.projecte.gameObjs.container.inventory.TransmutationInventory;
+import moze_intel.projecte.api.capabilities.PECapabilities;
+import moze_intel.projecte.api.capabilities.IKnowledgeProvider.TargetUpdateType;
+import moze_intel.projecte.api.capabilities.block_entity.IEmcStorage.EmcAction;
+import moze_intel.projecte.api.capabilities.item.IItemEmcHolder;
+import moze_intel.projecte.api.event.PlayerAttemptLearnEvent;
+import net.minecraftforge.common.MinecraftForge;
 import moze_intel.projecte.utils.EMCHelper;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
@@ -111,10 +116,111 @@ public final class VirtualEmcItemHandler implements IItemHandler {
         return server == null ? null : server.getPlayerList().getPlayer(owner);
     }
 
-    private TransmutationInventory transmutation(ServerPlayer player) {
-        // This is the same ProjectE inventory used by its Transmutation Table.
-        // It includes EMC stored in Klein Stars and applies ProjectE sync behavior.
-        return new TransmutationInventory(player);
+    /**
+     * Resolve the online player's ProjectE capability without throwing when it
+     * is unavailable (for example during capability teardown or an early tick).
+     */
+    private IKnowledgeProvider onlineKnowledge(ServerPlayer player) {
+        return player == null ? null
+                : player.getCapability(PECapabilities.KNOWLEDGE_CAPABILITY).resolve().orElse(null);
+    }
+
+    /**
+     * Mirrors ProjectE's available-EMC calculation using its public provider and
+     * EMC-holder APIs. This includes EMC stored in Klein Stars in the input slots.
+     */
+    private BigInteger availableEmc(IKnowledgeProvider knowledge) {
+        if (knowledge == null) return BigInteger.ZERO;
+        BigInteger available = knowledge.getEmc();
+        IItemHandler inputAndLocks = knowledge.getInputAndLocks();
+        for (int slot = 0; slot < inputAndLocks.getSlots(); slot++) {
+            if (slot == 8) continue; // ProjectE's lock slot is not spendable EMC.
+            ItemStack stack = inputAndLocks.getStackInSlot(slot);
+            if (stack.isEmpty()) continue;
+            IItemEmcHolder holder = stack.getCapability(PECapabilities.EMC_HOLDER_ITEM_CAPABILITY)
+                    .resolve().orElse(null);
+            if (holder != null) {
+                available = available.add(BigInteger.valueOf(holder.getStoredEmc(stack)));
+            }
+        }
+        return available;
+    }
+
+    /** Adds EMC using the same provider/Klein-Star order as ProjectE's table. */
+    private void addEmc(ServerPlayer player, IKnowledgeProvider knowledge, BigInteger value) {
+        if (value.signum() <= 0) {
+            if (value.signum() < 0) removeEmc(player, knowledge, value.negate());
+            return;
+        }
+        IItemHandler inputAndLocks = knowledge.getInputAndLocks();
+        List<Integer> changedSlots = new ArrayList<>();
+        for (int slot = 0; slot < inputAndLocks.getSlots() && value.signum() > 0; slot++) {
+            if (slot == 8) continue;
+            ItemStack stack = inputAndLocks.getStackInSlot(slot);
+            if (stack.isEmpty()) continue;
+            IItemEmcHolder holder = stack.getCapability(PECapabilities.EMC_HOLDER_ITEM_CAPABILITY)
+                    .resolve().orElse(null);
+            if (holder == null) continue;
+            long request = value.min(BigInteger.valueOf(Long.MAX_VALUE)).longValue();
+            long inserted = holder.insertEmc(stack, request, EmcAction.EXECUTE);
+            if (inserted > 0) {
+                changedSlots.add(slot);
+                value = value.subtract(BigInteger.valueOf(inserted));
+            }
+        }
+        if (!changedSlots.isEmpty()) {
+            knowledge.syncInputAndLocks(player, changedSlots,
+                    value.signum() == 0 ? TargetUpdateType.ALL : TargetUpdateType.NONE);
+        }
+        if (value.signum() > 0) {
+            knowledge.setEmc(knowledge.getEmc().add(value));
+            knowledge.syncEmc(player);
+        }
+    }
+
+    /** Removes EMC from the provider first, then drains Klein Stars as ProjectE does. */
+    private void removeEmc(ServerPlayer player, IKnowledgeProvider knowledge, BigInteger value) {
+        if (value.signum() <= 0) {
+            if (value.signum() < 0) addEmc(player, knowledge, value.negate());
+            return;
+        }
+        BigInteger currentEmc = knowledge.getEmc();
+        if (value.compareTo(currentEmc) > 0) {
+            BigInteger remaining = value.subtract(currentEmc);
+            IItemHandler inputAndLocks = knowledge.getInputAndLocks();
+            List<Integer> changedSlots = new ArrayList<>();
+            for (int slot = 0; slot < inputAndLocks.getSlots() && remaining.signum() > 0; slot++) {
+                if (slot == 8) continue;
+                ItemStack stack = inputAndLocks.getStackInSlot(slot);
+                if (stack.isEmpty()) continue;
+                IItemEmcHolder holder = stack.getCapability(PECapabilities.EMC_HOLDER_ITEM_CAPABILITY)
+                        .resolve().orElse(null);
+                if (holder == null) continue;
+                long request = remaining.min(BigInteger.valueOf(Long.MAX_VALUE)).longValue();
+                long extracted = holder.extractEmc(stack, request, EmcAction.EXECUTE);
+                if (extracted > 0) {
+                    changedSlots.add(slot);
+                    remaining = remaining.subtract(BigInteger.valueOf(extracted));
+                }
+            }
+            if (remaining.signum() == 0) {
+                if (!changedSlots.isEmpty()) {
+                    knowledge.syncInputAndLocks(player, changedSlots, TargetUpdateType.IF_NEEDED);
+                }
+                if (currentEmc.signum() > 0) {
+                    knowledge.setEmc(BigInteger.ZERO);
+                    knowledge.syncEmc(player);
+                }
+                return;
+            }
+            if (!changedSlots.isEmpty()) {
+                knowledge.syncInputAndLocks(player, changedSlots, TargetUpdateType.NONE);
+            }
+        }
+        BigInteger newEmc = currentEmc.subtract(value);
+        if (newEmc.signum() < 0) newEmc = BigInteger.ZERO;
+        knowledge.setEmc(newEmc);
+        knowledge.syncEmc(player);
     }
 
     @Override
@@ -136,7 +242,9 @@ public final class VirtualEmcItemHandler implements IItemHandler {
         long itemEmc = EMCHelper.getEmcValue(result);
         if (itemEmc <= 0) return ItemStack.EMPTY;
 
-        BigInteger available = transmutation(player).getAvailableEmc();
+        IKnowledgeProvider knowledge = onlineKnowledge(player);
+        if (knowledge == null) return ItemStack.EMPTY;
+        BigInteger available = availableEmc(knowledge);
         int count = available.divide(BigInteger.valueOf(itemEmc))
                 .min(BigInteger.valueOf(result.getMaxStackSize()))
                 .min(BigInteger.valueOf(ModCommonConfig.MAXIMUM_EXPOSED_STACK_SIZE.get()))
@@ -156,7 +264,8 @@ public final class VirtualEmcItemHandler implements IItemHandler {
 
         ItemStack single = single(stack);
         ItemInfo persistent = ProjectEEmcAdapter.getPersistentInfo(single);
-        IKnowledgeProvider knowledge = provider();
+        IKnowledgeProvider knowledge = onlineKnowledge(player);
+        if (knowledge == null) return stack;
         boolean known = knowledge.hasKnowledge(persistent);
         boolean canLearn = !machine.getInventory().getStackInSlot(1).isEmpty();
         if (!known && !canLearn) return stack;
@@ -171,11 +280,15 @@ public final class VirtualEmcItemHandler implements IItemHandler {
             return ItemStack.EMPTY;
         }
 
-        TransmutationInventory table = transmutation(player);
-        // Reuse ProjectE's exact learning event, persistent-NBT normalization,
-        // knowledge mutation, Klein Star charging and EMC synchronization.
-        table.handleKnowledge(single);
-        table.addEmc(credit);
+        // Match ProjectE's learn event and provider synchronization without
+        // constructing its GUI inventory (which assumes the capability is present).
+        if (!known && !MinecraftForge.EVENT_BUS.post(
+                new PlayerAttemptLearnEvent(player, ItemInfo.fromStack(single), persistent))) {
+            if (knowledge.addKnowledge(persistent)) {
+                knowledge.syncKnowledgeChange(player, persistent, true);
+            }
+        }
+        addEmc(player, knowledge, credit);
         if (!known) invalidateKnowledge();
         return ItemStack.EMPTY;
     }
@@ -194,8 +307,9 @@ public final class VirtualEmcItemHandler implements IItemHandler {
         long itemEmc = EMCHelper.getEmcValue(desired);
         if (itemEmc <= 0) return ItemStack.EMPTY;
 
-        TransmutationInventory table = transmutation(player);
-        BigInteger available = table.getAvailableEmc();
+        IKnowledgeProvider knowledge = onlineKnowledge(player);
+        if (knowledge == null) return ItemStack.EMPTY;
+        BigInteger available = availableEmc(knowledge);
         BigInteger unitValue = BigInteger.valueOf(itemEmc);
         int count = Math.min(amount, desired.getMaxStackSize());
         count = Math.min(count, ModCommonConfig.MAXIMUM_EXPOSED_STACK_SIZE.get());
@@ -220,7 +334,7 @@ public final class VirtualEmcItemHandler implements IItemHandler {
         if (!simulate) {
             // ProjectE performs the actual withdrawal and drains Klein Stars
             // using the same rules as its Transmutation Table.
-            table.removeEmc(totalCost);
+            removeEmc(player, knowledge, totalCost);
         }
 
         ItemStack result = desired.copy();
