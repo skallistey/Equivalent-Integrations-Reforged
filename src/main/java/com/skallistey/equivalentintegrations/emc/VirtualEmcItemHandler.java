@@ -31,7 +31,7 @@ import com.skallistey.equivalentintegrations.block.TransmutationMachineBlockEnti
 import com.skallistey.equivalentintegrations.config.ModCommonConfig;
 
 /**
- * Thin Forge inventory adapter over ProjectE's own transmutation inventory.
+ * Thin Forge inventory adapter over ProjectE's public knowledge and EMC APIs.
  *
  * <p>The only retained data is the slot-to-knowledge index required by
  * IItemHandler's indexed API. EMC values and available EMC are never cached:
