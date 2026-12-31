@@ -56,9 +56,10 @@ jobs:
 
           EI_JAR="$(find build/libs -maxdepth 1 -type f -name '*.jar' ! -name '*-sources.jar' ! -name '*-javadoc.jar' | head -n 1)"
           test -n "$EI_JAR"
+          EI_FILENAME="$(basename "$EI_JAR")"
           # Remove stale versions from the checked-in modpack before staging the current build.
           find "$MODS_DIR" -maxdepth 1 -type f -iname "equivalentintegrations*.jar" -delete
-          cp "$EI_JAR" "$MODS_DIR/equivalentintegrations-1.0-beta.jar"
+          cp "$EI_JAR" "$MODS_DIR/$EI_FILENAME"
 
           download_cf 226410 4860857 "ProjectE-1.18.2-PE1.0.2.jar"
           download_cf 223794 4733112 "appliedenergistics2-forge-11.7.6.jar"
@@ -66,7 +67,7 @@ jobs:
           download_cf 238222 3940240 "jei-1.18.2-9.7.1.255.jar"
 
           declare -A expected=(
-            ["equivalentintegrations-1.0-beta.jar"]="equivalentintegrations"
+            ["$EI_FILENAME"]="equivalentintegrations"
             ["ProjectE-1.18.2-PE1.0.2.jar"]="projecte"
             ["appliedenergistics2-forge-11.7.6.jar"]="ae2"
             ["refinedstorage-1.10.6.jar"]="refinedstorage"
@@ -77,7 +78,7 @@ jobs:
             jar="$MODS_DIR/$file"
             test -s "$jar"
             unzip -tq "$jar" >/dev/null
-            if ! unzip -p "$jar" META-INF/mods.toml | grep -Eq "^[[:space:]]*modId[[:space:]]*=[[:space:]]*\"${expected[$file]}\""; then
+            if ! unzip -p "$jar" META-INF/mods.toml | grep -Eq "^[[:space:]]*modId[[:space:]]*=[[:space:]]*\\\"${expected[$file]}\\\""; then
               echo "Wrong or invalid mod JAR: $file (expected modId ${expected[$file]})" >&2
               exit 1
             fi
