@@ -78,7 +78,7 @@ jobs:
             jar="$MODS_DIR/$file"
             test -s "$jar"
             unzip -tq "$jar" >/dev/null
-            if ! unzip -p "$jar" META-INF/mods.toml | grep -Eq "^[[:space:]]*modId[[:space:]]*=[[:space:]]*\\\"${expected[$file]}\\\""; then
+            if ! unzip -p "$jar" META-INF/mods.toml | grep -Eq "^[[:space:]]*modId[[:space:]]*=[[:space:]]*\"${expected[$file]}\""; then
               echo "Wrong or invalid mod JAR: $file (expected modId ${expected[$file]})" >&2
               exit 1
             fi
